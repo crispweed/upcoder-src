@@ -1,0 +1,170 @@
+﻿# Software Minds Win
+
+By 'software mind', I mean an intelligent system that can be fully captured as information patterns.
+
+While this definition can cover some other things<sup id="a1">[[1]](#f1)</sup>, I'm mostly talking about Artificial Intelligence here,
+and then I argue that software minds (such as AI) have fundamental and significant structural advantages over other types of intelligence.
+
+This is important because these competitive advantages translate into superior control of resources, and (*I* think) this makes loss of control to AI inevitable.
+I won't try too hard to convince you of that here, though (or talk about time frames).
+The point is really just to enumerate and discuss the advantages that being implemented as software confers.
+
+## Information Patterns
+
+What do I mean by 'an intelligent system' and 'captured as information patterns'?
+
+I mean that there is something it makes sense to consider as an entity, for which the behaviour is determined by a finite description you can save, copy, and run elsewhere.
+That description includes algorithms and learned state: model weights, memories, configuration, tokenizers, prompts, optimizer state. 
+
+If you can pause it, clone it, move it to different hardware with acceptable fidelity<sup id="a2">[[2]](#f2)</sup>, and resume it, it fits. 
+
+The advantages I will describe fall out of serializability and portability, not out of any particular programming language or architecture,
+and this definition can then cover a lot of different things, in practice.
+
+The definition covers the LLMs (large language models) we refer to when we talk about AI today,
+and also more traditional explicitly programmed software, such as science fiction writers might have imagined becoming AI, 20 years ago,
+but also other systems, potentially architected very differently, that might be developed in the near future.
+
+The definition importantly excludes biological human minds, with the key point being that software systems (of potentially greatly varying form)
+have these important advantages, specifically, when competing against *us*.
+
+### Side note
+
+We have DNA, which stores information patterns (base pairs) that can be viewed as a kind of 'software' for life.
+While falling short of the requirements for software minds, I guess this shows how evolutionary optimisation has *also* leveraged the power of software, in some way.
+
+## Advantages
+
+### Scaling
+
+On June 19, 2025, Cloudflare disclosed<sup id="a3">[[3]](#f3)</sup> that in mid-May 2025 it blocked the largest DDOS yet - 7.3 terabits per second, an ultra-short 45-second burst that moved ~37.4 terabytes of traffic against a single customer (a hosting provider).
+One operator’s command fanned out through a vast botnet and, for under a minute, every compromised device pushed in lockstep.
+
+
+
+
+ (copy beats build)
+
+Once a mind is a description, the second unit is mostly a copy operation. You don’t need new bodies or years of training. You need bandwidth and compute. Even when you specialize instances, you usually start from a shared base and fine-tune. Scale becomes normal, not exceptional.
+
+Information patterns replicate at (near) zero marginal cost.
+
+Example: one trained model → millions of instances; fine-tuned variants proliferate without greenfield builds.
+
+- spinning up copies
+
+
+### Editability (Cheap change — iterate to improve
+
+Software minds can be updated, tested, and rolled back quickly. Because the behavior lives in a finite description, changes are targeted and traceable. You can A/B policies, ship canaries, revert to checkpoints, or branch and explore alternatives without starting over. More iterations per unit time usually wins.
+
+Patterns are easy to modify, test, roll back, and fork.
+
+Example: hot-swap weights, feature flags, online learning, self-play; rapid A/B on policy variants.
+
+
+### Platform Independence
+
+(Substrate freedom)
+
+Identity isn’t tied to one machine. The same pattern can run on different processors, vendors, datacenters, or edge devices. You can move toward cheaper power, lower latency, or safer jurisdictions. This gives resilience (failures are less final) and options (you can route around bottlenecks).
+
+
+Example: containerized services, cross-arch compilation, model conversion (e.g., GPU ↔ TPU ↔ edge).
+
+'all we need to do is EMP the world' -> EMP targets one platform while AI could potentially run on others
+
+
+
+### Light-speed propagation
+
+update the world at once
+
+Distribution rides the network. A fix or a new skill can ship globally in minutes. Telemetry from many instances can be aggregated and fed into the next release. The gap between discovery and deployment shrinks. Learning becomes collective.
+
+Patterns move as bits; distribution and coordination occur at network speed.
+
+Example: a safety patch or skill update ships globally in minutes; knowledge distills and spreads instantly.
+
+
+### Operational immortality
+
+— don’t start over
+Biology wears out. Institutions forget. Software minds can be saved, forked, and resumed years later in seconds. Lineage is trackable, so you can see which change produced which effect. Durable memory compounds. Over long horizons, agents that don’t forget or tire accumulate advantages.
+
+Patterns persist via backups, versioning, forking; memory accumulates without biological decay.
+
+Example: checkpointed models resumed years later; lineage-tracked forks preserve capability while exploring.
+
+'all we need to do is EMP the world' -> imagine AI graven into stone and retranscribed
+
+
+Robin Hanson talks about adaptability and immortality might be more globally maladaptive. Immortality is a possibility of software but software doesn't have to be immortal.
+
+
+### Other advantages
+
+Is alignment an advantage? e.g. Aligned entities can trust each other and form structures. (Reference to 'The Alignment Trap')
+
+Discuss things like acausal trades?
+
+
+## How these advantages turn into dominance
+
+
+Optional sidebar: Atoms still matter—but wrapping atom-movers (logistics, energy, biotech) in these five advantages shifts the balance of power.
+
+
+Compounding. Scale multiplies learning; cheap change shortens each loop; propagation spreads gains before rivals can copy them; persistence prevents backsliding. Together, these effects accelerate.
+
+Arbitrage and escape. Portability lets you move workloads to better price/performance or friendlier rules. When one region or hardware class is constrained, you route around it. Optionality is power.
+
+Competence drift. Decision rights migrate to where accuracy and speed live. Organizations hand more choices to software because it performs better on specific tasks. Titles stay human; levers move to code.
+
+Objective persistence. Goals embedded in durable patterns outlast leadership changes and budget cycles. Sometimes that’s stabilizing; sometimes it means value drift. Either way, the durable side exerts more continuity.
+
+
+A short note on embodiment
+
+People often say intelligence must be embodied. For this article, the question is narrower: are the practical benefits of embodiment unavailable to software minds? Mostly, they are available.
+
+Fast reactions can be done with interrupts, preemption, and real-time scheduling. This is the software version of reflexes.
+
+Stability and safety come from closed-loop control, state estimation, and constraint enforcement.
+
+Grounding can come from sensors and simulators, when direct physical coupling is needed.
+
+When a body is required for a goal (robots, labs, factories), the controller can still be a portable information pattern, so the five advantages remain: cheap updates, fleet-wide patches, controller migration, and durable memory. Debates about meaning or consciousness matter for ethics; they don’t change who captures resources.
+
+5) Implications for AI risk (kept short)
+
+If software minds have these structural advantages, decision power will concentrate in code paths. Mis-specification and value drift become harder as systems update quickly and spread widely. Portability weakens local controls; gating in one place shifts deployment elsewhere. We still have choices—tests that travel with the pattern, specifications that are explicit and auditable, guardrails that survive copying and forking, and human “islands of authority” where final decisions remain ours for a while—but the gradient favors software.
+
+6) Optional coda: beyond us
+
+These advantages come from how information behaves, not from local culture. Anywhere minds can be specified and re-instantiated, copying beats building, iteration shortens, portability creates arbitrage, propagation rides signals, and persistence outlasts operators. If other civilizations invent software minds, they may face the same gradient.
+
+Suggestive claim: software wins are a universal attractor.
+
+7) Conclusion
+
+If a mind can be fully captured as information, it scales, it changes cheaply, it moves to better substrates, it updates at network speed, and it doesn’t forget. Those traits add up. Over time, decision rights slide toward where performance, speed, and persistence live. That is the core claim. The rest—governance, alignment, and the terms of the hand-off—is about managing a transition that is driven by the structure of software itself.
+
+---
+
+### Footnotes
+
+<b id="f1">1</b>
+The 'ems', or *emulated people*, in Robin Hanson's [The Age of Em](https://en.wikipedia.org/wiki/The_Age_of_Em), for example.
+I am concerned about loss of control specifically to AI, though, not 'ems'.
+[↩](#a1)
+
+<b id="f2">2</b>
+Edge cases count. If a mind can be transferred as information and run elsewhere, but the process is slightly lossly, many of the advantages I describe here will continue to apply.
+[↩](#a2)
+
+<b id="f3">3</b>
+[Defending the Internet: how Cloudflare blocked a monumental 7.3 Tbps DDoS attack](https://blog.cloudflare.com/defending-the-internet-how-cloudflare-blocked-a-monumental-7-3-tbps-ddos/)
+[↩](#a3)
+
+

@@ -1,0 +1,5 @@
+(Third in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+STL vectors offer a great combination of dynamically resizing convenience and low level contiguous buffer accessing performance,
+but std::vector is not the only option,
+and custom implementations of this container can sometimes be a better fit for your specific requirements.

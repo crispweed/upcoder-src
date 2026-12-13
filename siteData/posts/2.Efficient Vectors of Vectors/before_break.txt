@@ -1,0 +1,11 @@
+(Second in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+STL style vectors are convenient because they hide the details of internal buffer management, and present a simplified interface,
+but sometimes convenience can be a trap!
+
+In my previous post I touched briefly on STL vectors with non-simple element types,
+and mentioned the 'vector of vectors' construct in particular as a specific source of memory woes.
+
+In this post I'll talk about this construct in more detail,
+explain a bit about why there is an issue,
+and go on to suggest a fairly straightforward alternative for many situations.

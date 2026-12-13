@@ -1,0 +1,13 @@
+Circular includes (or circular include relationships) can be a significant issue for legacy code.
+
+Actually, for even the most convoluted legacy code bases, we can hope that the code at least builds,
+and doesn't have circular include relationships in its current working state.
+The issue is than, more specifically, the *possibility* for circular include relationships to arise.
+
+When code structure is 'complicated' changes that ought to be straightforward can trigger circular include relationships
+and result in errors that are difficult to diagnose and tricky to fix.
+
+This can happen without the programmer making the change really doing anything wrong,
+and leads to fear of certain kinds of code changes, which, in turn, leads to increased code stagnation.
+
+In this post we'll look at how this works, and steps we can take to avoid this happening. 

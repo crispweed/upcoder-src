@@ -1,0 +1,19 @@
+
+
+During some recent memory optimisation work I had a look at
+the internal memory representation PathEngine uses for
+[ground meshes](http://www.pathengine.com/Contents/Overview/FundamentalConcepts/GroundMeshes/page.php),
+and in particular for the connectivity information for these meshes.
+
+In most cases this is not an issue
+either because the ground meshes are not large enough for this to be significant,
+or because most of the ground mesh detail is actually from terrain data
+and can then be stripped out of the actual working ground mesh represention with PathEngine's
+terrain callbacks mechanism.
+
+In this case, however, the client was not able to apply terrain callbacks,
+and has ground meshes that are heavyweight enough for ground mesh memory sizes to become a worthwhile optimisation target.
+
+It turns out that there's a quite a lot of academic work on efficient mesh connectivity representation,
+(some of which is quite impressive),
+but none of this quite met the requirements, and I ended up rolling my own!

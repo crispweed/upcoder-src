@@ -1,0 +1,20 @@
+
+(First in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+STL style vectors are a pretty useful construct.
+
+I remember coming to C++ (and the STL) from a background in lower level programming, and finding STL vectors a bit surprising,
+with the idea of *amortized constant time* complexity and so on.
+
+And then it was actually something of a minor revolution just to be able to set up a contiguous data buffer, without any significant programming effort,
+and *without knowing the maximum required buffer size in advance*.
+
+Before we had C++ and the STL I remember a common source of errors being dynamically generated data overflowing fixed buffers,
+which is something we just don't see any more, thanks in no small part to the humble vector (and brethren).
+
+But convenience can come at a cost, and there's some stuff you need to be careful about
+when applying STL vectors in performance critical situations.
+
+In this post I'll discuss the
+main ways in which STL style vectors are applied in PathEngine,
+and look at some of the key performance and memory points coming out of this.

@@ -1,0 +1,15 @@
+If you find yourself working on a legacy code base with little or no automated test coverage, you're likely to encounter the following
+chicken and egg situation:
+
+It's dangerous to change the code without any test coverage but.. you *need* to make 
+changes in order to be able to get any test coverage in the first place. 
+
+(You'll probably need to pull the code apart into more manageable pieces, for example, for unit testing,
+and add automation and instrumentation for integration tests.)
+
+So it can be difficult to get started.
+And we should jump on any opportunity to help us make code changes with more confidence.
+
+In this post I argue that we can think of the simple process of performing a full build of your code as a kind of initial 'first level'
+of automated testing, and discuss some steps that can be taken (once we adopt this point of view) to get the most out of this
+and make our lifes easier when we come to make subsequent code changes. 

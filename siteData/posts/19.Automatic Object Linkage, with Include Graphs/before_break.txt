@@ -1,0 +1,16 @@
+In this post I describe an alternative approach to
+sharing source code elements between multiple build targets.
+
+It's based on a custom build process I implemented at PathEngine
+for our C and C++ code-base
+(but the core ideas could also be relevant to other languages with compilation to object files).
+
+We'll need to enforce some constraints on the way the source code is set up,
+notably with regards to header file organisation,
+but can then automatically determine what to include in the link operation for each build target,
+based on a graph of include relationships extracted from the source files.
+
+The resulting dynamic, fine grained, object-file centric approach to 
+code sharing avoids the need for 
+problematic static library decomposition,
+and the associated 'false dependencies'. 

@@ -1,0 +1,13 @@
+Designing an API with creation and destruction of objects can be tricky,
+particularly if the objects have dependency relationships. 
+
+How do we ensure that constructed API objects get destroyed at the appropriate time (and are not 'leaked')?
+How do we prevent code from attempting to access objects after destruction?
+And how do we do all this in situations where some objects depend on the existence of other objects? 
+
+In this post I talk about how I approached this in [PathEngine](http://pathengine.com)
+(a pathfinding library, in C++).
+
+When I first designed the PathEngine API, I chose an approach based on larger objects each owning a set of smaller 'contained' objects.
+That kind of worked out, but it turns out there's another, much better way to do this.
+And so it was that I recently found myself going through the SDK and *turning the whole thing upside down*.

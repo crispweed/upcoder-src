@@ -1,0 +1,1 @@
+Some (opinionated) guidelines for include file organisation in C/C++.

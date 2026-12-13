@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% load markupBodyFilter %}
+
+{% block content %}
+    {% for post in posts %}
+    <div class="summaryBlock">
+        <div class="time">{{ post.created }}</div>
+        <div class="titleBlock">
+            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}">
+                <h1 class="title">{{ post.title }}</h1>
+            </a>
+            {% if post.tagline %}
+            <h1 class="tagline">({{ post.tagline }})</h1>
+            {% endif %}
+        </div>
+        <div class="summary">
+            <div class="body">{{ post.before_break|markupBodyFilter }}</div>
+            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}">Post</a>{% if post.has_comments %},
+            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}#comments">Comments</a>{% endif %}
+        </div>
+        {% if not forloop.last %}<hr>{% endif %}
+    </div>
+    {% endfor %}
+{% endblock %}
+
+{% block just-before-body-end %}
+{% endblock %}

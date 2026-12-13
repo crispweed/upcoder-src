@@ -1,0 +1,14 @@
+I remember that when the STL came out, vectors were quite a surprising new way
+to approach dynamic arrays.
+In this post we'll look at some of the implications of applying the vector 'paradigm' to
+a more involved data structure, the dynamic mesh.
+
+We do a load of mesh processing at [PathEngine](http://pathengine.com),
+both *during content-processing* and *at SDK run-time*.
+
+Sometimes this involves modifying the mesh, and we need dynamic mesh
+data structures to support this.
+
+We started out using a traditional pointer-based, 'list-like' mesh data structure,
+but switched to a 'vector-like' approach,
+based on contiguous buffers, and from iterators to direct indexing..

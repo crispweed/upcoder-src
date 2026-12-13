@@ -1,0 +1,4 @@
+
+Wherein I experiment a bit with the nostdlib option for GCC, and linux syscalls,
+and have to come to terms with the fact that the C++ language and the C++ standard library
+are now basically stuck together in one big lump. :(

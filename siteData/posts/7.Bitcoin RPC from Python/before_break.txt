@@ -1,0 +1,9 @@
+The reference bitcoin client includes a powerful API and RPC interface.
+
+In this post I show you how to call into this from Python
+(which is something that turns out to be almost trivially easy to set up).
+
+Python can work well as a kind of (overpowered) scripting language for automating
+complicated tasks through the bitcoin reference client, but this is also a great way to get started out
+if you're interested in writing more involved software that works with bitcoin transactions or the bitcoin blockchain.
+

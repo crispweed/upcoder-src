@@ -1,0 +1,24 @@
+﻿
+paragraph
+
+    code block outside of a list
+    code block outside of a list
+
+- Main list
+     ```
+     code block
+     ```
+    - sub list
+         ```
+         code block
+         second code block
+         ```
+        - sub<sup>2</sup>
+             ```
+             code block
+             ```
+            - sub<sup>3</sup> list
+                 ```
+                 code block
+                 ```
+

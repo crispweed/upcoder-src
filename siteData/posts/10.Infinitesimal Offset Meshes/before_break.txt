@@ -1,0 +1,13 @@
+
+In PathEngine, we do a lot of stuff on the surfaces of ground meshes.
+
+One example is tracking the ground position for a moving agent,
+which is implemented as traversal along a 2D line through a mesh.
+
+When coding stuff like this the need to
+check and handle special case conditions like vertex crossings, or traversal exactly along an edge,
+can add a lot of complexity.
+
+In this post I talk about a technique we use in PathEngine,
+based on an *infinitesimally offset mesh model*, to eliminate
+these kinds of special case conditions and simplify our mesh based geometry.

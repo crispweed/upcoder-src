@@ -1,0 +1,43 @@
+
+<!-- break -->
+
+# Mesh connectivity 101 #
+
+%%square-mesh-elements.png%%
+
+Given an ground mesh, PathEngine needs to be able to do things like:
+
+* get the first edge for a face
+* get the next edge around a face
+* get the vertex for a given edge
+* get an edge's 'twin' (edge 4 is the twin of edge 2 in the diagram above, and vice versa)
+* get the face for an edge
+
+Traversal through related elements in a mesh is a common requirement,
+with some well known representations for this being the
+'[winged edge'](http://en.wikipedia.org/wiki/Winged_edge)' (and similar 'half edge') data structures.
+
+# Existing representation #
+
+This data was already being stored pretty efficiently, and in most cases would not be an issue,
+but I needed to optimise for a specific client use case involving
+but our client has some fairly heavyweight ground meshes, as is not able to
+use some of the stuff that we usually use to reduce ground mesh data size [TODO link to terrain callback stuff?],
+and so this came up again as a potentially
+
+I found the subsequent investigation and the finally implemented data structure quite interesting, so I thought I'd share some of this here!
+
+In PathEngine we store connectivity data separately from actual mesh related data such as vertex points and face attributes
+(which avoids dependencies and helps keep things modular).
+
+When I talk about meshes, then, I'm actually talking about this connectivity data.
+
+In general meshes need to support a certain fairly standard set of connected mesh elements and operations,
+
+[http://en.wikipedia.org/wiki/Winged_edge]
+
+
+
+
+Ground meshes are triangle meshes, and the connectivity data is stored separately from things like vertex points and face attributes.
+

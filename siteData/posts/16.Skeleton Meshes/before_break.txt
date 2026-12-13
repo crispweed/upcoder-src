@@ -1,0 +1,13 @@
+This post explores a slightly unusual design choice for some key data structures at [PathEngine](http://pathengine.com).
+
+More specifically, it's about
+[polygon mesh](https://en.wikipedia.org/wiki/Polygon_mesh) data structures (in C++),
+and follows on from a previous post
+[about polygon meshes 'in the style of std::vector'](http://upcoder.com/13/vector-meshes).
+
+One of the consequences of a vector-like approach is
+that mesh elements can be referenced by index,
+and then accessing elements by index means we can *break stuff apart*.
+
+It's a story of violated object oriented programming principles, broken encapsulation,
+and unsafe code, but the code we end up with is then *more functional* and a lot more fun to work with!

@@ -1,0 +1,12 @@
+(Number 5 in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+This is a response to comments on
+a previous post,
+[roll your own vector](http://upcoder.com/3/roll-your-own-vector),
+and has also been rewritten and updated fairly significantly since first posted.
+
+In [roll your own vector](http://upcoder.com/3/roll-your-own-vector) I talked about a change
+we made to the initialisation semantics for PathEngine's custom vector class.
+In my first followup post I looked more closely at possibilities for replacing resize() with reserve() (which can avoid the initialisation issue in many cases),
+but so far I'm been concentrating pretty much exclusively on zero initialisation for *built-in types*.
+In this post I come back to look at the issue of initialisation semantics for *class* element types.

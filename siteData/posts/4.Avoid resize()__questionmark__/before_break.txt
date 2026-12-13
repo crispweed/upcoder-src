@@ -1,0 +1,13 @@
+(Number 4 in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+This post is essentially a response to feedback to
+[this](http://upcoder.com/3/roll-your-own-vector) previous post.
+
+In that post I talked about a change we made to the initialisation semantics for PathEngine's custom vector class,
+and described a specific use case where this can make a difference, with that use case involving calls to the vector resize() method.
+
+In the comments for that post, Herb Sutter says:
+
+> Thomas, I think the point is that "reserve + push_back/emplace_back" is the recommended style and the one people do use. Really resize() is not used often in the code I've seen; you use resize() only when you want that many extra default-constructed elements, since that's what it's for.
+
+In this post I'll be looking into our use case in a bit more detail, and in particular whether or not a resize() call is actually required.

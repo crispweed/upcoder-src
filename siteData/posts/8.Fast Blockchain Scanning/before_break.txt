@@ -1,0 +1,9 @@
+(Another post about bitcoin RPC from Python.)
+
+For certain bitcoin applications you'll need to perform some kind of processing on *all of the transactions* coming through on the bitcoin block chain.
+In a bitcoin wallet application, for example, you need to check each new transaction to identify any outputs which are spendable by the wallet, and add the corresponding amounts to the wallet balance.
+
+In this post we'll look at how to do this with bitcoin RPC calls.
+
+Theres one obvious way to achieve this, but the obvious approach requires a full transaction index, and also works out to be quite inefficient.
+I'll show you a less obvious, and more efficient way to do this, without the transaction index requirement.

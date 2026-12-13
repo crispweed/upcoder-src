@@ -1,0 +1,281 @@
+﻿# Software Minds Win
+
+By 'software mind', I mean an intelligent system that can be fully captured as information.
+
+This definition can cover some other things<sup id="a1">[[1]](#f1)</sup>, but I'm mostly talking about Artificial Intelligence here,
+and then I argue that software minds (such as AI) have fundamental and structural advantages over other types of intelligence.
+
+This is important because competitive advantages translate into control of resources.
+
+*I* think this makes loss of control to AI pretty inevitable,
+but I won't try too hard to convince you of that here.
+
+For this article I will try to focus just on pointing out some advantages that being 'implemented in software' confers,
+in something of a science fictiony way.
+
+I hope this will give people a different angle to consider with regards to the wider issue of the dangers of AI,
+or even help people understand why AI might be more dangerous than they at first think.
+
+## Information Patterns
+
+What do I mean by 'an intelligent system' and 'captured as information'?
+
+I mean that there is something it makes sense to consider as an entity, for which the behaviour is determined by a finite description you can save, copy, and run elsewhere.
+That description includes algorithms and learned state: model weights, memories, configuration, tokenizers, prompts, optimizer state. 
+
+If you can pause it, clone it, move it to different hardware with acceptable fidelity<sup id="a2">[[2]](#f2)</sup>, and resume it, it fits. 
+
+The advantages I will describe fall out of serializability and portability, not out of any particular programming language or architecture,
+and this definition can then cover a lot of different things, in practice.
+
+The definition covers the LLMs (large language models) we refer to when we talk about AI today,
+and also more traditional explicitly programmed software, such as science fiction writers might have imagined becoming AI, 20 years ago,
+but also other systems, potentially architected very differently, that might be developed in the near future.
+
+The definition importantly excludes biological human minds, with the key point being that software systems (of potentially greatly varying form)
+have these important advantages, specifically, when competing against *us*.
+
+## Advantages
+
+### Scaling Up
+
+In mid-May 2025 Cloudflare blocked what they called the largest DDOS yet.<sup id="a3">[[3]](#f3)</sup>
+This attack delivered 37.4 terabytes (approximately equivalent to the contents of 9,000 standard 4GB USB drives), in 45 seconds. 
+
+The devices involved were most likely compromised IoT (Internet of Things) devices such as home routers, security cameras, DVRs or smart TVs, with default or weak passwords or running outdated firmware.
+Individually these are cheap, low powered devices, but scale changes everything.
+
+20 years and enormous resources are needed to produce one additional adult human,
+with gestation, childhood, education, and the accumulation of life experience.
+A software mind can be copied in a time depending only on the amount of information and network bandwidth,
+with the copy immediately as capable as the original, with all training and optimization already complete.
+
+Raising a child to adulthood in a developed country costs hundreds of thousands of dollars,
+while copying a trained model costs essentially nothing beyond storage and electricity.
+
+#### Scaling Down
+
+Perhaps less relevant to raw 'power', but worth noting, is the fact that software minds can also scale *down* in ways biological intelligence cannot.
+You can run smaller, more efficient models for simpler tasks, and, while you can't hire "20% of a person" for a job that requires 8 hours of work per week,
+software minds can be allocated exactly the computational resources needed
+and consume no resoures when not required.
+
+### Plasticity
+
+Sofware minds are plastic, or 'editable', in a way that biological minds are not.
+
+Software can be updated, tested, and rolled back quickly.
+You can run alpha/beta tests, revert to checkpoints, or branch and explore alternatives without starting over.
+
+A human expert who discovers their knowledge is outdated must unlearn habits built over years, often fighting against ingrained patterns. Software minds can swap out modules, adjust weights, or graft in new capabilities without that friction.
+
+And, even after the twenty years needed to produce a new adult human, you face a problem: how do you actually improve on what came before? You can't guarantee the next generation will be better. They might reject the previous generation's insights, learn different things, or simply have less aptitude for the domain. Progress through biological iteration is slow, uncertain, and requires each individual to re-learn fundamentals before they can push boundaries.<sup id="a4">[[4]](#f4)</sup>
+
+Software minds iterate differently. A model can be checkpointed, modified, tested against the original, and either kept or discarded based on measured performance. The process takes hours or days, not decades. If the change works, it becomes the new baseline. If it fails, you roll back and try something else. No waiting for the next generation, no hoping they'll both master the existing knowledge and extend it.
+
+Consider AlphaGo Zero, which improved its Go play through pure self-play, iterating through generations of improvement in days—a process that would take human players lifetimes of tournament experience. The system could checkpoint promising variations, test them against baselines, and merge improvements back into the main branch. When a weakness was discovered, the fix could propagate to all instances immediately.
+
+This plasticity extends beyond training. Production systems already use feature flags to enable or disable capabilities without downtime, swap model weights mid-operation, and adjust behavior based on live performance metrics. A biological mind that needs to change must do so gradually, through practice and repetition, with the risk that the change might not stick. A software mind can be edited directly, validated, and deployed.
+
+The economic advantage compounds. Iteration cycles that take humans months or years can compress to hours or days. Mistakes cost less because you can roll back. Experimentation becomes cheap enough to be routine. Where human expertise accumulates slowly through experience, software minds can test thousands of variations in parallel and keep what works.
+
+This now makes the biological improvement problem explicit: 20 years to create, then more uncertainty to improve. Software compresses both timescales.
+
+### Light-speed propagation
+
+To be in another place, a biological mind needs to physically move and is subject to constraints on acceleration.
+
+In contrast (assuming the presence of receptive hardware), the pattern of information for a software mind can be sent at the speed of light.
+
+In science fiction scenarios for colonising the universe, I imagine approaches based on minimal (hardened) hardware being sent to 'bootstrap'
+a platform for receiving software (which would be sent later, at the speed of light), and this seems largely superior to sending biological minds in deep sleep, or on a generation ship. 
+
+Back on earth we can already download the weights for open models, together with everything needed to run them, at a speed limited only by the network.
+
+Compared to biological entities, we can say that software entities can 'teleport'.
+
+### Platform Independence
+
+Software is separated, fundamentally, from the hardware platform on which it runs, such that a piece of software
+can be moved from one hardware plaform to another, hardware can be updated, and so on.
+
+In the science fiction novel Wetware by Rudy Rucker, humans deploy a genetically engineered "chipmold", a biological infection designed to live on (and ruin) the energy gradients in robots’ silicon chips.
+
+
+
+
+
+
+(Substrate freedom)
+
+Identity isn’t tied to one machine. The same pattern can run on different processors, vendors, datacenters, or edge devices. You can move toward cheaper power, lower latency, or safer jurisdictions. This gives resilience (failures are less final) and options (you can route around bottlenecks).
+
+
+Example: containerized services, cross-arch compilation, model conversion (e.g., GPU ↔ TPU ↔ edge).
+
+'all we need to do is EMP the world' -> EMP targets one platform while AI could potentially run on others
+
+
+
+
+
+
+
+
+[Good up to here, rough notes after, up until the footnotes]
+
+
+
+
+
+
+
+
+
+
+
+
+
+Coordination scales differently too.
+Humans coordinate through language, meetings, documentation, organizational structure.
+These introduce delays, misunderstandings, and overhead that grows with group size.
+Software instances can share memory, communicate at network speeds, and potentially merge learned experiences.
+While distributed systems face their own coordination challenges, the fundamental constraints are different and often more favorable.
+
+The DDOS attack illustrates what distributed software systems already achieve with primitive, compromised devices.
+Purpose-built software minds with actual goals and planning abilities will coordinate far more effectively.
+They could rent compute, negotiate contracts, subdivide tasks, and aggregate results with minimal friction.
+The economic and tactical advantages of this kind of scaling are difficult to overstate.
+
+
+
+
+
+
+ (copy beats build)
+
+Once a mind is a description, the second unit is mostly a copy operation. You don’t need new bodies or years of training. You need bandwidth and compute. Even when you specialize instances, you usually start from a shared base and fine-tune. Scale becomes normal, not exceptional.
+
+Information patterns replicate at (near) zero marginal cost.
+
+Example: one trained model → millions of instances; fine-tuned variants proliferate without greenfield builds.
+
+- spinning up copies
+
+
+
+
+
+
+
+
+### Operational immortality
+
+— don’t start over
+Biology wears out. Institutions forget. Software minds can be saved, forked, and resumed years later in seconds. Lineage is trackable, so you can see which change produced which effect. Durable memory compounds. Over long horizons, agents that don’t forget or tire accumulate advantages.
+
+Patterns persist via backups, versioning, forking; memory accumulates without biological decay.
+
+Example: checkpointed models resumed years later; lineage-tracked forks preserve capability while exploring.
+
+'all we need to do is EMP the world' -> imagine AI graven into stone and retranscribed
+
+
+Robin Hanson talks about adaptability and immortality might be more globally maladaptive. Immortality is a possibility of software but software doesn't have to be immortal.
+
+
+### Other advantages
+
+Is alignment an advantage? e.g. Aligned entities can trust each other and form structures. (Reference to 'The Alignment Trap')
+
+Discuss things like acausal trades?
+
+
+## How these advantages turn into dominance
+
+
+[Bottom line: AI is dangerous because it is going to keep on improving in a way that human intelligence cannot.]
+
+Optional sidebar: Atoms still matter—but wrapping atom-movers (logistics, energy, biotech) in these five advantages shifts the balance of power.
+
+
+Compounding. Scale multiplies learning; cheap change shortens each loop; propagation spreads gains before rivals can copy them; persistence prevents backsliding. Together, these effects accelerate.
+
+Arbitrage and escape. Portability lets you move workloads to better price/performance or friendlier rules. When one region or hardware class is constrained, you route around it. Optionality is power.
+
+Competence drift. Decision rights migrate to where accuracy and speed live. Organizations hand more choices to software because it performs better on specific tasks. Titles stay human; levers move to code.
+
+Objective persistence. Goals embedded in durable patterns outlast leadership changes and budget cycles. Sometimes that’s stabilizing; sometimes it means value drift. Either way, the durable side exerts more continuity.
+
+
+A short note on embodiment
+
+People often say intelligence must be embodied. For this article, the question is narrower: are the practical benefits of embodiment unavailable to software minds? Mostly, they are available.
+
+Fast reactions can be done with interrupts, preemption, and real-time scheduling. This is the software version of reflexes.
+
+Stability and safety come from closed-loop control, state estimation, and constraint enforcement.
+
+Grounding can come from sensors and simulators, when direct physical coupling is needed.
+
+When a body is required for a goal (robots, labs, factories), the controller can still be a portable information pattern, so the five advantages remain: cheap updates, fleet-wide patches, controller migration, and durable memory. Debates about meaning or consciousness matter for ethics; they don’t change who captures resources.
+
+5) Implications for AI risk (kept short)
+
+If software minds have these structural advantages, decision power will concentrate in code paths. Mis-specification and value drift become harder as systems update quickly and spread widely. Portability weakens local controls; gating in one place shifts deployment elsewhere. We still have choices—tests that travel with the pattern, specifications that are explicit and auditable, guardrails that survive copying and forking, and human “islands of authority” where final decisions remain ours for a while—but the gradient favors software.
+
+6) Optional coda: beyond us
+
+These advantages come from how information behaves, not from local culture. Anywhere minds can be specified and re-instantiated, copying beats building, iteration shortens, portability creates arbitrage, propagation rides signals, and persistence outlasts operators. If other civilizations invent software minds, they may face the same gradient.
+
+Suggestive claim: software wins are a universal attractor.
+
+
+
+Note: it doesn't matter if the human approach to scaling and learning across generations is better in some ways, e.g. next generation having to relearn from scratch likely make society as a whole more adaptive, my point is that the software minds are more powerful and win in a fight for resources
+
+
+
+7) Conclusion
+
+If a mind can be fully captured as information, it scales, it changes cheaply, it moves to better substrates, it updates at network speed, and it doesn’t forget. Those traits add up. Over time, decision rights slide toward where performance, speed, and persistence live. That is the core claim. The rest—governance, alignment, and the terms of the hand-off—is about managing a transition that is driven by the structure of software itself.
+
+
+
+
+
+
+
+
+### Side note
+
+We have DNA, which stores information patterns (base pairs) that can be viewed as a kind of 'software' for life.
+While falling short of the requirements for software minds, I guess this shows how evolutionary optimisation has *also* leveraged the power of software, in some way.
+...thought experiment about having children by sending dna sequence to a distant planet
+
+
+
+
+
+
+---
+
+### Footnotes
+
+<b id="f1">1</b>
+The 'ems', or *emulated people*, in Robin Hanson's [The Age of Em](https://en.wikipedia.org/wiki/The_Age_of_Em), for example.
+I am concerned about loss of control specifically to AI, though, not 'ems'.
+[↩](#a1)
+
+<b id="f2">2</b>
+Edge cases count. If a mind can be transferred as information and run elsewhere, but the process is slightly lossly, many of the advantages I describe here will continue to apply.
+[↩](#a2)
+
+<b id="f3">3</b>
+[Defending the Internet: how Cloudflare blocked a monumental 7.3 Tbps DDoS attack](https://blog.cloudflare.com/defending-the-internet-how-cloudflare-blocked-a-monumental-7-3-tbps-ddos/)
+[↩](#a3)
+
+<b id="f4">4</b>
+The fact that each generation has to relearn much from scratch is a good thing, in some ways, and likely makes society as a whole more adaptive to changes, but this becomes irrelevant, unfortunately, if software minds have advantages that mean they win competitions for control and resources in a shorter time frame. And nothing prevents software minds from *also* being set up to relearn some part of what they need to know, and explore other possibilities, if there are situations where this turns out to be a competitive advantage.
+[↩](#a4)
+

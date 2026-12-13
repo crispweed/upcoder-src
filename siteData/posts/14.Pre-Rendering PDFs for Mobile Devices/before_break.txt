@@ -1,0 +1,10 @@
+So I wanted to look up some local travel info, the other day.
+
+There's a detailed PDF file available with exactly the information
+I need, but my smart-phone really struggles with this heavy-weight PDF.
+
+Luckily, it turns out to be easy to pre-render the PDF to a big old jpeg
+and view this image with my phone's built-in image viewer.
+
+This is so straightforward and convenient, I might as well share the
+details for the process here.

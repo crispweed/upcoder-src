@@ -1,0 +1,4 @@
+I always mistrusted the whole trusted keys hierarchy side of SSL and I've seen a lot of posts recently expressing a similar view.
+
+It seems like there's a technical solution for identifying man in the middle attacks, however.
+Could we use this to avoid the need for that trusted keys hierarchy?

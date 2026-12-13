@@ -1,0 +1,19 @@
+Brendan Gregg:www.brendangregg.com/blog
+Dan Luu:danluu.com
+Random ASCII:randomascii.wordpress.com
+Coding Horror:www.codinghorror.com/blog
+Nick Desaulniers:nickdesaulniers.github.io
+Coder Corner:www.codercorner.com/blog
+Game Angst:gameangst.com
+Bitsquid:bitsquid.blogspot.com
+Casual Effects:casual-effects.blogspot.com
+Digesting Duck:digestingduck.blogspot.com
+c0de517e:c0de517e.blogspot.fr
+Atila on Code:atilanevesoncode.wordpress.com
+James Hague:prog21.dadgum.com
+Eli Bendersky:eli.thegreenplace.net
+Armin Ronacher:lucumr.pocoo.org
+Ned Batchelder:nedbatchelder.com/blog
+Hackers Gonna Hack:www.jeffknupp.com/blog/archives
+Mechanical Elephant:mechanical-elephant.com
+Bartosz Milewski:bartoszmilewski.com

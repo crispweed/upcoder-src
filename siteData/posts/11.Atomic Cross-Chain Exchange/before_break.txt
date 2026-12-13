@@ -1,0 +1,16 @@
+Cryptocurrencies are great for *decentralised payments*.
+Once you have bitcoin
+you can pay arbitrary destinations
+without the need to trust in, or get the approval of, any third party.
+
+But what about if you want to *exchange* your bitcoin for something else,
+say another cryptocurrency?
+
+This normally means registering with a third party exchange service, and
+trusting that third party service not to lose your funds during the exchange.
+It's not ideal, and doesn't really fit with the whole decentralised *thing*!
+
+It turns out that proper atomic exchange between two cryptocurrencies isn't
+fundamentally hard,
+as long as you have the right building blocks,
+and this is something that I think should then be *standardised* across different cryptocurrencies.

@@ -1,0 +1,15 @@
+Over the years, I've learnt to be suspicious of any dynamic allocation in performance critical code,
+and moving allocations back up the call stack can often yield significant speedups.
+
+But I'm guilty of being a little religious about this, on some occasions, and this hasn't always been for the best.
+
+Dynamic allocation helps a lot with writing flexible and robust code.
+Changing code to remove dynamic allocations can make the code more complicated, brittle, and harder to maintain,
+and sometimes generalised memory allocation is really just the best tool for the job.
+
+The first rule of optimisation is to measure.
+In this post I show how to measure when and where
+dynamic allocation is actually a significant overhead (and a worthwhile optimisation target),
+in a simple platform independent way.
+
+(Sample code is in C++ but the core idea is straightforward and can be applied in other languages.)

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{% block title %}UpCoder coding blog{% endblock %}</title>
+    <!--<link rel="stylesheet" href="/static/css/minified.css" type="text/css"/>-->
+    <link rel="stylesheet" href="/static/css/framework.css" type="text/css"/>
+    <link rel="stylesheet" href="/static/css/blog.css" type="text/css"/>
+    <link rel="stylesheet" href="/static/css/pygments_native.css" type="text/css"/>
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed"/>
+</head>
+
+<body>
+    <div id="header">
+        {% block nav-global %}
+            <span class="blogName"><a style="display:inline" href="/">UpCoder</a></span>
+            <span class="tagLine">{{ tagLine }}</span>
+            <span>c++, python, game AI, bitcoin</span>
+        {% endblock %}
+    </div>
+    <div class="colmask rightmenu">
+        <div class="colleft">
+            <div class="main-content">
+                {% block content %}{% endblock %}
+            </div>
+            <div class="sidebar">
+                <p>
+                    <a class="feed" href="/feed">RSS feed</a>
+                </p>
+                <p>
+                Posts (most recent first)
+                </p>
+                <p>
+                {% for ref in postRefs %}
+                    <a href="{% url 'PathEngine.Blog.views.singlePostFullText' ref.1 ref.2 %}">{{ ref.0 }}</a> <br/>
+                {% endfor %}
+                </p>
+                <p>
+                Series
+                </p>
+                <p>
+                {% for ref in seriesRefs %}
+                    <a href="{% url 'PathEngine.Blog.views.listOfPostsInSeries' ref.1 ref.2 %}">{{ ref.0 }}</a> <br/>
+                {% endfor %}
+                </p>
+                <p>
+                Blogs I follow
+                </p>
+                <p>
+                {% for blogLink in blogLinks %}
+                    <a href="http://{{ blogLink.1 }}">{{ blogLink.0 }}</a> <br/>
+                {% endfor %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div id="footer">
+    {% block footer %}
+    {% endblock %}
+    </div>
+    {% block just-before-body-end %}
+    {% endblock %}
+</body>
+</html>

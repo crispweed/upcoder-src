@@ -1,0 +1,17 @@
+(Number 6 in a [series of posts](http://upcoder.com/series/1/vectors-and-vector-based-containers/) about Vectors and Vector based containers.)
+
+A few posts back I talked about the idea of 'rolling your own' STL-style vector class,
+based on my experiences with this at PathEngine.
+
+In [that original post](http://upcoder.com/3/roll-your-own-vector/)
+and [these](http://upcoder.com/4/avoid-resize/) [two](http://upcoder.com/5/zero-initialisation-for-classes) follow-ups
+I talked about the general approach and also some specific performance tweaks that actually helped *in practice for our vector use cases*.
+
+I haven't talked about custom memory allocation yet, however.
+This is something that's been cited in a number of places as a key reason for switching away from std::vector
+so I'll come back now and look at the approach we took for this (which is pretty simple, but nonstandard, and also *pre C++11*),
+and assess some of the implications of using this kind of non-standard approach.
+
+I approach this from the point of view of a custom vector implementation, but I'll be talking about some issues with memory customisation that also apply more
+generally.
+
