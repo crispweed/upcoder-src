@@ -39,8 +39,8 @@ at all is the hard part.
 # Signing a message
 
 To sign more than one bit, use a pair of secrets for each. Lamport's scheme appears in Diffie and
-Hellman's "New Directions in Cryptography" (1976), the paper that introduced public-key
-cryptography, in just this form: a pair of secrets for each bit of the message, with their images
+Hellman's "New Directions in Cryptography" (1976), the paper that brought public-key cryptography
+into the open, in just this form: a pair of secrets for each bit of the message, with their images
 under a one-way function published. They note that "the receiver is incapable of forging a change
 in even one bit".
 
@@ -117,7 +117,7 @@ A forger can now try messages until one's digest matches at the fixed positions 
 signatures that's about 128 positions, so about 2<sup>128</sup> tries, which is still far out of
 reach, but the margin has halved. Each further signature halves the number of fixed positions
 again: after three signatures about 64 remain, and after four about 32. Trying 2<sup>32</sup>
-messages takes minutes on a laptop.
+messages takes under an hour on one core of an ordinary computer, even in Python.
 
 So the rule is strict: a Lamport key signs one message, and is then thrown away. That makes it a
 *one-time* signature. Keeping that rule, while signing more than one message, is what the rest of
@@ -129,7 +129,7 @@ relies on that.
 
 # Smaller signatures with hash chains
 
-Robert Winternitz found a way to make one-time signatures much smaller, in 1979. Rather than sign
+In 1979, Robert Winternitz found a way to make one-time signatures much smaller. Rather than sign
 one bit with each secret, sign several, using a chain of hashes.
 
 Take 4 bits at a time, a digit from 0 to 15. The signer picks a secret and hashes it 15 times in a
@@ -153,9 +153,10 @@ backwards along its chain, which is reversing the hash again.
 
 That makes 67 chains in all, and a signature of 67 values, about 2 KB, a quarter of Lamport's. The
 price is more hashing: generating the key computes every chain to its end, a thousand hashes, and
-signing and verifying share that between them. Winternitz never published this himself. It is
-known from Ralph Merkle's paper "A Certified Digital Signature", written in 1979, and the same
-chains, with these same numbers, are at the heart of SLH-DSA.
+signing and verifying share that between them. The idea comes to us through Ralph Merkle's paper
+"A Certified Digital Signature", finished in December 1979, which says that Winternitz, of
+Stanford's mathematics department, suggested it "shortly before publication". The same chains,
+with these same numbers, are at the heart of SLH-DSA.
 
 # Why this matters now
 
