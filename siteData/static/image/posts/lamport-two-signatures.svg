@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+        orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+  </defs>
+  <rect width="800" height="210" fill="#ffffff"/>
+  <text x="20" y="38" font-family="Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">first digest</text>
+  <text x="20" y="68" font-family="Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">second digest</text>
+  <text x="20" y="113" font-family="Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">private key</text>
+  <text x="20" y="160" font-family="Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">forged bit</text>
+  <text x="180" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">1</text>
+  <text x="180" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <text x="180" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="147" y="95" width="30" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="162.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="183" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="198.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="180" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">must be 1</text>
+  <text x="255" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">2</text>
+  <text x="255" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <text x="255" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="222" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="237.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="258" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="273.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="255" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#b05000">either</text>
+  <text x="330" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">3</text>
+  <text x="330" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <text x="330" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <rect x="297" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="312.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="333" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="348.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="330" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#b05000">either</text>
+  <text x="405" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">4</text>
+  <text x="405" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <text x="405" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="372" y="95" width="30" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="387.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="408" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="423.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="405" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">must be 1</text>
+  <text x="480" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">5</text>
+  <text x="480" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <text x="480" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <rect x="447" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="462.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="483" y="95" width="30" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="498.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="480" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">must be 0</text>
+  <text x="555" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">6</text>
+  <text x="555" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <text x="555" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="522" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="537.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="558" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="573.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="555" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#b05000">either</text>
+  <text x="630" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">7</text>
+  <text x="630" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <text x="630" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="597" y="95" width="30" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="612.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="633" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="648.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="630" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">must be 1</text>
+  <text x="705" y="20" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#777777">8</text>
+  <text x="705" y="42" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">0</text>
+  <text x="705" y="72" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222">1</text>
+  <rect x="672" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="687.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s0</text>
+  <rect x="708" y="95" width="30" height="28" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="723.0" y="113.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">s1</text>
+  <text x="705" y="160" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#b05000">either</text>
+  <text x="770" y="115" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">…</text>
+  <rect x="147" y="178" width="30" height="22" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="162.0" y="193.0" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555"></text>
+  <text x="185" y="194" font-family="Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">revealed by one signature or the other</text>
+</svg>
