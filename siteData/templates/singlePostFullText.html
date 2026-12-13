@@ -11,6 +11,15 @@
     <div class="body">
         {{ post.body|markup }}
     </div>
+    {#- Whitespace control keeps pages without a source as they were. #}
+    {%- if post.source_path is not none %}
+    <p class="source">
+        <a href="{{ post.source_url }}">Markdown source</a>
+        {%- if post.signature_path is not none %}
+        (<a href="{{ post.signature_url }}">signature</a>)
+        {%- endif %}
+    </p>
+    {%- endif %}
     {% if post.comments is not none %}
     <div class="comments" id="comments">
         <p style="background:#ffdec6; border-width: 2px; border-style: solid; border-color:#a20000; padding:10px">

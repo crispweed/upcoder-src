@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Signatures are kept exactly as made, whether binary or ASCII-armoured.
+*.sig binary

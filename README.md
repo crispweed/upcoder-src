@@ -37,10 +37,16 @@ Each post is a directory in `siteData/posts/`, named `<id>.<title>`, such as
 title is the one shown on the site, with characters a directory name can't hold written as
 `__questionmark__` (?), `__forwardslash__` (/) and `__colon__` (:). The directory holds:
 
-- `before_break.txt` and `after_break.txt`: the body, in Markdown, split where the front page cuts
-  it off. Top level headings are written with `#`. Code blocks are fenced with three backticks and
-  a language name, such as `cpp`, for highlighting. `%%name.png%%` puts in an image from
-  `siteData/static/image/posts/`.
+- `post.md`: the body, in Markdown. A line `<!-- more -->` on its own marks where the front page
+  cuts the post off; there must be exactly one. Top level headings are written with `#`. Code
+  blocks are fenced with three backticks and a language name, such as `cpp`, for highlighting.
+  `%%name.png%%` puts in an image from `siteData/static/image/posts/`. The file is served beside
+  the post's page, as it is, and the page links to it.
+- `post.md.sig`, optionally: a detached signature of `post.md`, served beside it and linked from
+  the page. Sign the file as checked out (with LF line endings), and sign it again whenever it
+  changes, since the generator doesn't check the signature.
+- `before_break.txt` and `after_break.txt`, in older posts, instead of `post.md`: the body split
+  at the break, in two files. These posts have no source or signature served.
 - `published_date.txt`: when the post was published, in local (Paris) time, in the form
   `2024-10-27_13.25.00`. **A post without this file is unpublished**: it appears in previews, but
   not on the site. Adding it is what publishes the post.
@@ -72,8 +78,8 @@ Then serve it:
 ```
 
 and browse to `http://localhost:8006/`. Stop the server with Ctrl+C. Unpublished posts are dated
-with the time of generation. A post directory without `before_break.txt` is skipped, with a
-message.
+with the time of generation. An unpublished post directory without `post.md` or `before_break.txt`
+is skipped, with a message.
 
 ## Publishing
 

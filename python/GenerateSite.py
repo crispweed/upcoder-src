@@ -88,7 +88,13 @@ def Generate(output_dir, include_unpublished):
 
     for post in posts:
         page = Render('singlePostFullText.html', post=post, tag_line=POST_TAG_LINE)
-        _WriteFile(_PageFile(output_dir, post.url), page)
+        page_file = _PageFile(output_dir, post.url)
+        _WriteFile(page_file, page)
+        # Copied byte for byte, since a signature is over the exact bytes of the source.
+        for source_file in (post.source_path, post.signature_path):
+            if source_file is not None:
+                shutil.copyfile(source_file,
+                                path.join(path.dirname(page_file), path.basename(source_file)))
 
     posts_by_id = {post.id: post for post in posts}
     for series in series_list:

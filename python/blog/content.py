@@ -16,6 +16,17 @@ _TITLE_ESCAPES = (
 
 _PUBLISHED_DATE_FORMAT = '%Y-%m-%d_%H.%M.%S'
 
+# A post's body is either one Markdown file, served beside the page with its detached signature if
+# it has one, or the older pair of files split at the front page's break.
+_SOURCE_FILE = 'post.md'
+_SIGNATURE_FILE = 'post.md.sig'
+_BEFORE_BREAK_FILE = 'before_break.txt'
+_AFTER_BREAK_FILE = 'after_break.txt'
+
+# A line of its own in post.md, where the front page cuts the post off. As an HTML comment, it
+# shows nothing if it ever reaches a Markdown renderer.
+_BREAK_MARKER = '<!-- more -->'
+
 
 def Slugify(text):
     """URL slug for a title, as Django's slugify made them, since published URLs depend on it."""
@@ -36,6 +47,9 @@ class Post:
     # Naive local time (Europe/Paris).
     created: datetime.datetime
     published: bool
+    # Files served beside the page, exactly as they are. None where the post has no such file.
+    source_path: str | None
+    signature_path: str | None
 
     @property
     def slug(self):
@@ -44,6 +58,14 @@ class Post:
     @property
     def url(self):
         return '/{}/{}'.format(self.id, self.slug)
+
+    @property
+    def source_url(self):
+        return '{}/{}'.format(self.url, _SOURCE_FILE)
+
+    @property
+    def signature_url(self):
+        return '{}/{}'.format(self.url, _SIGNATURE_FILE)
 
     @property
     def body(self):
@@ -81,6 +103,19 @@ def _ReadOptionalText(file_path):
     return None
 
 
+def _SplitAtBreak(text, post_dir):
+    lines = text.splitlines(keepends=True)
+    breaks = [i for i, line in enumerate(lines) if line.rstrip() == _BREAK_MARKER]
+    assert len(breaks) == 1, 'expected one {} line in {}'.format(_BREAK_MARKER,
+                                                                 path.join(post_dir, _SOURCE_FILE))
+    return ''.join(lines[:breaks[0]]), ''.join(lines[breaks[0] + 1:])
+
+
+def _HasBody(post_dir):
+    return (path.exists(path.join(post_dir, _SOURCE_FILE))
+            or path.exists(path.join(post_dir, _BEFORE_BREAK_FILE)))
+
+
 def LoadPosts(site_data_dir, include_unpublished):
     """Posts in order of creation. Unpublished posts are dated now."""
     posts = []
@@ -97,22 +132,37 @@ def LoadPosts(site_data_dir, include_unpublished):
         if not published:
             if not include_unpublished:
                 continue
-            if not path.exists(path.join(post_dir, 'before_break.txt')):
-                print('Skipping unpublished post without before_break.txt: ' + entry)
+            if not _HasBody(post_dir):
+                print('Skipping unpublished post without {} or {}: {}'.format(
+                    _SOURCE_FILE, _BEFORE_BREAK_FILE, entry))
                 continue
         if published:
             created = datetime.datetime.strptime(published_date.strip()[:19], _PUBLISHED_DATE_FORMAT)
         else:
             created = datetime.datetime.now().replace(microsecond=0)
+        source_path = path.join(post_dir, _SOURCE_FILE)
+        signature_path = path.join(post_dir, _SIGNATURE_FILE)
+        if path.exists(source_path):
+            assert not path.exists(path.join(post_dir, _BEFORE_BREAK_FILE)), \
+                'both {} and {} in {}'.format(_SOURCE_FILE, _BEFORE_BREAK_FILE, post_dir)
+            before_break, after_break = _SplitAtBreak(_ReadText(source_path), post_dir)
+        else:
+            assert not path.exists(signature_path), \
+                '{} without {} in {}'.format(_SIGNATURE_FILE, _SOURCE_FILE, post_dir)
+            source_path = None
+            before_break = _ReadText(path.join(post_dir, _BEFORE_BREAK_FILE))
+            after_break = _ReadText(path.join(post_dir, _AFTER_BREAK_FILE))
         posts.append(Post(
             id=post_id,
             title=title,
             tagline=_ReadOptionalText(path.join(post_dir, 'tagline.txt')),
-            before_break=_ReadText(path.join(post_dir, 'before_break.txt')),
-            after_break=_ReadText(path.join(post_dir, 'after_break.txt')),
+            before_break=before_break,
+            after_break=after_break,
             comments=_ReadOptionalText(path.join(post_dir, 'comments.xml')),
             created=created,
             published=published,
+            source_path=source_path,
+            signature_path=signature_path if path.exists(signature_path) else None,
         ))
     posts.sort(key=lambda post: post.created)
     return posts
