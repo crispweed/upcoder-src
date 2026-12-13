@@ -40,7 +40,10 @@ title is the one shown on the site, with characters a directory name can't hold 
 - `post.md`: the body, in Markdown. A line `<!-- more -->` on its own marks where the front page
   cuts the post off; there must be exactly one. Top level headings are written with `#`. Code
   blocks are fenced with three backticks and a language name, such as `cpp`, for highlighting.
-  `%%name.png%%` puts in an image from `siteData/static/image/posts/`. The file is served beside
+  `%%name.svg|description%%` puts in an image from `siteData/static/image/posts/`, with the
+  description as its alternative text, for readers who can't see it. The description may wrap
+  over several lines, but can't contain square brackets. Without one, as in older posts, the
+  alternative text is "(inline image)". The file is served beside
   the post's page, as it is, and the page links to it.
 - `post.md.sig`, optionally: a detached signature of `post.md`, served beside it and linked from
   the page. Sign the file as checked out (with LF line endings), and sign it again whenever it
