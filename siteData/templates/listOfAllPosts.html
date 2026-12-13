@@ -1,13 +1,11 @@
 {% extends "base.html" %}
 
-{% load markupBodyFilter %}
-
 {% block content %}
     {% for post in posts %}
     <div class="summaryBlock">
-        <div class="time">{{ post.created }}</div>
+        <div class="time">{{ post.created|datetime }}</div>
         <div class="titleBlock">
-            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}">
+            <a href="{{ post.url }}">
                 <h1 class="title">{{ post.title }}</h1>
             </a>
             {% if post.tagline %}
@@ -15,14 +13,14 @@
             {% endif %}
         </div>
         <div class="summary">
-            <div class="body">{{ post.before_break|markupBodyFilter }}</div>
-            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}">Post</a>{% if post.has_comments %},
-            <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}#comments">Comments</a>{% endif %}
+            <div class="body">{{ post.before_break|markup }}</div>
+            <a href="{{ post.url }}">Post</a>{% if post.comments is not none %},
+            <a href="{{ post.url }}#comments">Comments</a>{% endif %}
         </div>
-        {% if not forloop.last %}<hr>{% endif %}
+        {% if not loop.last %}<hr>{% endif %}
     </div>
     {% endfor %}
 {% endblock %}
 
-{% block just-before-body-end %}
+{% block just_before_body_end %}
 {% endblock %}

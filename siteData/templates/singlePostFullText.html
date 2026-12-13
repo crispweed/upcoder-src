@@ -1,9 +1,7 @@
 {% extends "base.html" %}
 
-{% load markupBodyFilter %}
-
 {% block content %}
-    <div class="time">{{ post.created }}</div>
+    <div class="time">{{ post.created|datetime }}</div>
     <div class="titleBlock">
     <h1 class="title">{{ post.title }}</h1>
     {% if post.tagline %}
@@ -11,9 +9,9 @@
     {% endif %}
     </div>
     <div class="body">
-        {{ post.before_break|add:post.after_break|markupBodyFilter }}
+        {{ post.body|markup }}
     </div>
-    {% if post.has_comments %}
+    {% if post.comments is not none %}
     <div class="comments" id="comments">
         <p style="background:#ffdec6; border-width: 2px; border-style: solid; border-color:#a20000; padding:10px">
         <span style="color:#a20000; font-size:2em;">Comments</span>

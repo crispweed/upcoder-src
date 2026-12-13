@@ -1,0 +1,55 @@
+"""The site's RSS 2.0 feed, in the form Django's syndication framework produced it."""
+
+import email.utils
+import io
+import zoneinfo
+from xml.sax.saxutils import XMLGenerator
+
+from blog.markup import MarkupBody
+
+SITE_URL = 'https://upcoder.com'
+FEED_URL = SITE_URL + '/feed'
+_ITEM_COUNT = 5
+# Post dates are local times here.
+_TIME_ZONE = zoneinfo.ZoneInfo('Europe/Paris')
+
+
+def _Rfc2822(naive_local_time):
+    return email.utils.format_datetime(naive_local_time.replace(tzinfo=_TIME_ZONE))
+
+
+def _AddElement(generator, name, text):
+    generator.startElement(name, {})
+    generator.characters(text)
+    generator.endElement(name)
+
+
+def FeedXml(posts):
+    """The feed's bytes, for the most recent posts, leaving out the About the Author page."""
+    items = [post for post in reversed(posts) if post.id != 0][:_ITEM_COUNT]
+    out = io.BytesIO()
+    generator = XMLGenerator(out, 'utf-8', short_empty_elements=False)
+    generator.startDocument()
+    generator.startElement('rss', {'version': '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom'})
+    generator.startElement('channel', {})
+    _AddElement(generator, 'title', 'Upcoder')
+    _AddElement(generator, 'link', FEED_URL)
+    _AddElement(generator, 'description', 'Upcoder blog posts')
+    generator.startElement('atom:link', {'rel': 'self', 'href': FEED_URL})
+    generator.endElement('atom:link')
+    _AddElement(generator, 'language', 'en-us')
+    if items:
+        _AddElement(generator, 'lastBuildDate', _Rfc2822(max(post.created for post in items)))
+    for post in items:
+        link = SITE_URL + post.url
+        generator.startElement('item', {})
+        _AddElement(generator, 'title', post.title)
+        _AddElement(generator, 'link', link)
+        _AddElement(generator, 'description', MarkupBody(post.body, SITE_URL))
+        _AddElement(generator, 'pubDate', _Rfc2822(post.created))
+        _AddElement(generator, 'guid', link)
+        generator.endElement('item')
+    generator.endElement('channel')
+    generator.endElement('rss')
+    generator.endDocument()
+    return out.getvalue()

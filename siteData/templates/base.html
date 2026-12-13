@@ -14,9 +14,9 @@
 
 <body>
     <div id="header">
-        {% block nav-global %}
+        {% block nav_global %}
             <span class="blogName"><a style="display:inline" href="/">UpCoder</a></span>
-            <span class="tagLine">{{ tagLine }}</span>
+            <span class="tagLine">{{ tag_line }}</span>
             <span>c++, python, game AI, bitcoin</span>
         {% endblock %}
     </div>
@@ -33,24 +33,24 @@
                 Posts (most recent first)
                 </p>
                 <p>
-                {% for ref in postRefs %}
-                    <a href="{% url 'PathEngine.Blog.views.singlePostFullText' ref.1 ref.2 %}">{{ ref.0 }}</a> <br/>
+                {% for post in sidebar_posts %}
+                    <a href="{{ post.url }}">{{ post.title }}</a> <br/>
                 {% endfor %}
                 </p>
                 <p>
                 Series
                 </p>
                 <p>
-                {% for ref in seriesRefs %}
-                    <a href="{% url 'PathEngine.Blog.views.listOfPostsInSeries' ref.1 ref.2 %}">{{ ref.0 }}</a> <br/>
+                {% for series in sidebar_series %}
+                    <a href="{{ series.url }}">{{ series.title }}</a> <br/>
                 {% endfor %}
                 </p>
                 <p>
                 Blogs I follow
                 </p>
                 <p>
-                {% for blogLink in blogLinks %}
-                    <a href="http://{{ blogLink.1 }}">{{ blogLink.0 }}</a> <br/>
+                {% for name, address in blog_roll %}
+                    <a href="http://{{ address }}">{{ name }}</a> <br/>
                 {% endfor %}
                 </p>
             </div>
@@ -60,7 +60,7 @@
     {% block footer %}
     {% endblock %}
     </div>
-    {% block just-before-body-end %}
+    {% block just_before_body_end %}
     {% endblock %}
 </body>
 </html>

@@ -1,14 +1,12 @@
 {% extends "base.html" %}
 
-{% load markupBodyFilter %}
-
 {% block content %}
-    <div class="pageTitle"><h1>{{ seriesTitle }} series:</h1></div>
+    <div class="pageTitle"><h1>{{ series.title }} series:</h1></div>
     <div class="postList">
         {% for post in posts %}
             <div class="postListLine">
-                {{forloop.counter}}, <span class="time">{{ post.created.date }}</span> -
-                <a href="{% url 'PathEngine.Blog.views.singlePostFullText' post.id post.title_slug %}">
+                {{loop.index}}, <span class="time">{{ post.created|date }}</span> -
+                <a href="{{ post.url }}">
                     {{ post.title }} {% if post.tagline %}({{ post.tagline }}){% endif %}
                 </a>
             </div>
@@ -16,5 +14,5 @@
     </div>
 {% endblock %}
 
-{% block just-before-body-end %}
+{% block just_before_body_end %}
 {% endblock %}

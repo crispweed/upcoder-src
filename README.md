@@ -1,0 +1,128 @@
+# UpCoder Blog Source
+
+The source of the UpCoder blog (upcoder.com): the posts and other content, the page templates, and
+a Python script that generates the static site from them. The generated site lives in a separate
+repository, `crispweed/upcoder`, which Cloudflare Pages serves. Pushing that repository's `main`
+publishes the site.
+
+The usual cycle is:
+
+1. Write or edit a post in `siteData/`.
+2. Preview it locally.
+3. Generate the site into a clone of the upcoder repository, check the diff, and commit and push it.
+
+## Setting Up
+
+This is done once per machine.
+
+1. Clone this repository and the upcoder repository side by side, in the same parent directory, as
+   `upcoder-src` and `upcoder`. The generator writes into `../upcoder`.
+2. Check that Python 3.10 or later is installed: `python --version`.
+3. From the root of `upcoder-src`, create a virtual environment in `.venv/`, which Git ignores,
+   and install the pinned packages into it:
+
+   ```
+   python -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+   When `requirements.txt` changes, run the second command again.
+
+Commands below are run from the root of `upcoder-src`, in PowerShell.
+
+## Writing a Post
+
+Each post is a directory in `siteData/posts/`, named `<id>.<title>`, such as
+`21.Is There a Power Play Overhang__questionmark__`. The id is the number in the post's URL. The
+title is the one shown on the site, with characters a directory name can't hold written as
+`__questionmark__` (?), `__forwardslash__` (/) and `__colon__` (:). The directory holds:
+
+- `before_break.txt` and `after_break.txt`: the body, in Markdown, split where the front page cuts
+  it off. Top level headings are written with `#`. Code blocks are fenced with three backticks and
+  a language name, such as `cpp`, for highlighting. `%%name.png%%` puts in an image from
+  `siteData/static/image/posts/`.
+- `published_date.txt`: when the post was published, in local (Paris) time, in the form
+  `2024-10-27_13.25.00`. **A post without this file is unpublished**: it appears in previews, but
+  not on the site. Adding it is what publishes the post.
+- `tagline.txt`, optionally: a subtitle, shown in brackets after the title.
+- `comments.xml`, optionally: archived comments from when the blog had them, shown as they are.
+
+Other content:
+
+- `siteData/series/<id>.<title>.txt`: a series of posts, listing the post ids one per line.
+- `siteData/blog_roll.txt`: the blogs listed in the sidebar, as `name:address` lines, with the
+  address leaving out `http://`.
+- `siteData/static/`: CSS and images, copied into the site as they are.
+- `siteData/templates/`: the page templates, in Jinja2.
+- `imageSource/`: the sources of the post images. Export a changed image to
+  `siteData/static/image/posts/` by hand.
+
+## Previewing
+
+Generate a preview, including unpublished posts, into `preview/`, which Git ignores:
+
+```
+.venv\Scripts\python.exe python/GenerateSite.py --preview
+```
+
+Then serve it:
+
+```
+.venv\Scripts\python.exe -m http.server -d preview 8006
+```
+
+and browse to `http://localhost:8006/`. Stop the server with Ctrl+C. Unpublished posts are dated
+with the time of generation. A post directory without `before_break.txt` is skipped, with a
+message.
+
+## Publishing
+
+1. Make sure the upcoder clone is up to date and has no changes of its own:
+
+   ```
+   git -C ../upcoder pull
+   git -C ../upcoder status
+   ```
+
+2. Generate the site into it:
+
+   ```
+   .venv\Scripts\python.exe python/GenerateSite.py
+   ```
+
+3. Review what changed. Regenerating without content changes gives no diff, so everything in it
+   should be explained by what you changed in `siteData/`:
+
+   ```
+   git -C ../upcoder status
+   git -C ../upcoder diff
+   ```
+
+4. Commit and push. Pushing publishes the site:
+
+   ```
+   git -C ../upcoder add --all
+   git -C ../upcoder commit -m "Publish <what changed>"
+   git -C ../upcoder push
+   ```
+
+The generator writes the pages, `feed` and `static/`. It doesn't delete anything, and it leaves the
+upcoder repository's own files alone: `_headers`, which serves `feed` as RSS; `_redirects`; and
+`CNAME`. If a post is renamed or unpublished, delete its old directory in the upcoder clone by
+hand.
+
+Also commit this repository's changes to `siteData/`, so that the source matches what's published.
+
+## Notes on the Generator
+
+`python/GenerateSite.py` is the entry point, with the `blog` package beside it, which loads the
+content, converts Markdown and writes the RSS feed.
+
+- **URLs must stay stable.** Posts are at `/<id>/<slug>/` and series at `/series/<id>/<slug>/`,
+  with slugs made from titles the way Django's `slugify` made them, since the site was first
+  generated with Django. Changing how slugs are made would break existing links.
+- **Line endings are LF**, as `.gitattributes` says. The generator reads its sources with line
+  endings normalised and always writes LF, so its output doesn't depend on the machine.
+- **Package versions are pinned**, since a new version of Markdown or Pygments can change the
+  generated HTML. After upgrading one, regenerate and check the diff in the upcoder clone before
+  publishing.
