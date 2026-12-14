@@ -13,6 +13,12 @@ scheme.
 
 <!-- more -->
 
+!!! note "About this series"
+    These posts come from my trying to understand a setup that Claude suggested to me, for signing
+    things with keys that should stay safe once quantum computers arrive. Its root key uses SLH-DSA,
+    and I wanted to know how that works before relying on it. Claude has helped a lot with the
+    explanations here.
+
 # A one-way function
 
 All we need is a cryptographic hash function, such as SHA-256. It takes input of any length and

@@ -27,7 +27,8 @@ def MarkupBody(text, url_prefix=''):
     """HTML for a post body. url_prefix goes before image URLs, for use outside the site."""
     return markdown.markdown(
         _ExpandImageReferences(text, url_prefix),
-        extensions=['codehilite', 'fenced_code', 'toc'],
+        # Admonitions are boxed notes set apart from the main text, such as a note on a series.
+        extensions=['admonition', 'codehilite', 'fenced_code', 'toc'],
         # Posts use '#' for their top level of heading, which goes under the page's h1 title.
         extension_configs={'toc': {'baselevel': 2}},
     )

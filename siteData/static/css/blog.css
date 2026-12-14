@@ -118,6 +118,21 @@ h3
     color: #292011;
 }
 
+/* boxed notes, set apart from the main text (Markdown admonitions) */
+.body div.admonition
+{
+    border: 1px solid #c9bfd6;
+    border-left: 4px solid #673a7b;
+    background: #f4f1f8;
+    padding: 0.1em 1em;
+    margin: 1.2em 0;
+}
+.body div.admonition p.admonition-title
+{
+    font-weight: bold;
+    color: #673a7b;
+}
+
 .postList
 {
     padding-left: 30px;

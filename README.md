@@ -45,6 +45,10 @@ title is the one shown on the site, with characters a directory name can't hold 
   over several lines, but can't contain square brackets. Without one, as in older posts, the
   alternative text is "(inline image)". The file is served beside
   the post's page, as it is, and the page links to it.
+
+  A note set apart from the main text in a box, such as one about the series a post belongs to,
+  is written as an admonition: a line `!!! note "Title"`, followed by the note's paragraphs
+  indented by four spaces. The note ends at the first line that isn't indented.
 - `post.md.sig`, optionally: a detached signature of `post.md`, served beside it and linked from
   the page. Sign the file as checked out (with LF line endings), and sign it again whenever it
   changes, since the generator doesn't check the signature.
