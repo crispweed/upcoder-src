@@ -209,7 +209,7 @@
   <text x="722" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
   <circle cx="760" cy="190" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
   <text x="760" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
-  <text x="20" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">checksum 26 → 33</text>
+  <text x="20" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">sum 26 → 33</text>
   <text x="190" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">public key</text>
   <text x="760" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">secret</text>
   <text x="20" y="295" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">1 → 2</text>

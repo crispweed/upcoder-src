@@ -102,7 +102,7 @@ def Checksum(forgery):
         (None, 12, 12, False),
         (None, 0, 0, False),
         (None, 9, 9, False),
-        ("checksum 26 → 33" if forgery else "checksum 26", 1, 2, True),
+        ("sum 26 → 33" if forgery else "sum 26", 1, 2, True),
         (None, 10, 1, True),
     ]
     row_ys = [70, 110, 150, 190, 290, 345]
