@@ -68,21 +68,27 @@ Other content:
 
 ## Previewing
 
-Generate a preview, including unpublished posts, into `preview/`, which Git ignores:
+Generate a preview, including unpublished posts, into `preview/`, which Git ignores, and serve it:
+
+```
+.venv\Scripts\python.exe python/ServePreview.py
+```
+
+and browse to `http://localhost:8006/`. Stop it with Ctrl+C.
+
+While it runs, it regenerates the preview within a second or so of any change in `siteData/`, so
+refreshing a page shows the change. It tells the browser not to cache anything, so a plain refresh
+shows changed images too. A change to the generator's own code needs a restart. If generating
+fails, it prints the error and goes on serving the last preview.
+
+To generate the preview without serving it:
 
 ```
 .venv\Scripts\python.exe python/GenerateSite.py --preview
 ```
 
-Then serve it:
-
-```
-.venv\Scripts\python.exe -m http.server -d preview 8006
-```
-
-and browse to `http://localhost:8006/`. Stop the server with Ctrl+C. Unpublished posts are dated
-with the time of generation. An unpublished post directory without `post.md` or `before_break.txt`
-is skipped, with a message.
+Unpublished posts are dated with the time of generation. An unpublished post directory without
+`post.md` or `before_break.txt` is skipped, with a message.
 
 ## Publishing
 

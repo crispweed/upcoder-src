@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+    <marker id="easy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e8b57"/>
+    </marker>
+    <marker id="hard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c03030"/>
+    </marker>
+  </defs>
+  <rect width="800" height="370" fill="#ffffff"/>
+  <text x="20" y="30" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">message</text>
+  <text x="190" y="30" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">secret</text>
+  <text x="760" y="30" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">public key</text>
+  <text x="20" y="75" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">5</text>
+  <line x1="200" y1="70" x2="217" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="238" y1="70" x2="255" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="276" y1="70" x2="293" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="314" y1="70" x2="331" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="70" x2="369" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="70" x2="407" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="428" y1="70" x2="445" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="466" y1="70" x2="483" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="504" y1="70" x2="521" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="70" x2="559" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="70" x2="597" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="618" y1="70" x2="635" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="656" y1="70" x2="673" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="694" y1="70" x2="711" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="732" y1="70" x2="749" y2="70" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="70" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="70" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="70" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="74" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+  <text x="20" y="115" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">12</text>
+  <line x1="200" y1="110" x2="217" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="238" y1="110" x2="255" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="276" y1="110" x2="293" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="314" y1="110" x2="331" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="110" x2="369" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="110" x2="407" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="428" y1="110" x2="445" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="466" y1="110" x2="483" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="504" y1="110" x2="521" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="110" x2="559" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="110" x2="597" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="618" y1="110" x2="635" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="656" y1="110" x2="673" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="694" y1="110" x2="711" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="732" y1="110" x2="749" y2="110" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="110" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="110" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="110" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="114" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+  <text x="20" y="155" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">0</text>
+  <line x1="200" y1="150" x2="217" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="238" y1="150" x2="255" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="276" y1="150" x2="293" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="314" y1="150" x2="331" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="150" x2="369" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="150" x2="407" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="428" y1="150" x2="445" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="466" y1="150" x2="483" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="504" y1="150" x2="521" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="150" x2="559" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="150" x2="597" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="618" y1="150" x2="635" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="656" y1="150" x2="673" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="694" y1="150" x2="711" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="732" y1="150" x2="749" y2="150" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="150" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="150" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="150" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="154" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+  <text x="20" y="195" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">9</text>
+  <line x1="200" y1="190" x2="217" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="238" y1="190" x2="255" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="276" y1="190" x2="293" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="314" y1="190" x2="331" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="352" y1="190" x2="369" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="190" x2="407" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="428" y1="190" x2="445" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="466" y1="190" x2="483" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="504" y1="190" x2="521" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="542" y1="190" x2="559" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="190" x2="597" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="618" y1="190" x2="635" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="656" y1="190" x2="673" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="694" y1="190" x2="711" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="732" y1="190" x2="749" y2="190" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="190" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="190" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="190" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="194" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+  <text x="20" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">checksum 26</text>
+  <text x="190" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">public key</text>
+  <text x="760" y="250" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">secret</text>
+  <text x="20" y="295" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">1</text>
+  <line x1="218" y1="290" x2="201" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="256" y1="290" x2="239" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="294" y1="290" x2="277" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="332" y1="290" x2="315" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="370" y1="290" x2="353" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="408" y1="290" x2="391" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="446" y1="290" x2="429" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="484" y1="290" x2="467" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="522" y1="290" x2="505" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="560" y1="290" x2="543" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="598" y1="290" x2="581" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="636" y1="290" x2="619" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="674" y1="290" x2="657" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="712" y1="290" x2="695" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="750" y1="290" x2="733" y2="290" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="290" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="290" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="290" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="294" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+  <text x="20" y="350" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">10</text>
+  <line x1="218" y1="345" x2="201" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="256" y1="345" x2="239" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="294" y1="345" x2="277" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="332" y1="345" x2="315" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="370" y1="345" x2="353" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="408" y1="345" x2="391" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="446" y1="345" x2="429" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="484" y1="345" x2="467" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="522" y1="345" x2="505" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="560" y1="345" x2="543" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="598" y1="345" x2="581" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="636" y1="345" x2="619" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="674" y1="345" x2="657" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="712" y1="345" x2="695" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="750" y1="345" x2="733" y2="345" stroke="#444444" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <circle cx="190" cy="345" r="10" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <text x="190" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">0</text>
+  <circle cx="228" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="228" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">1</text>
+  <circle cx="266" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="266" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">2</text>
+  <circle cx="304" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="304" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">3</text>
+  <circle cx="342" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="342" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">4</text>
+  <circle cx="380" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="380" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">5</text>
+  <circle cx="418" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="418" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">6</text>
+  <circle cx="456" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="456" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">7</text>
+  <circle cx="494" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="494" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">8</text>
+  <circle cx="532" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="532" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">9</text>
+  <circle cx="570" cy="345" r="10" fill="#f0a040" stroke="#444444" stroke-width="1.2"/>
+  <text x="570" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">10</text>
+  <circle cx="608" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="608" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">11</text>
+  <circle cx="646" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="646" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">12</text>
+  <circle cx="684" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="684" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">13</text>
+  <circle cx="722" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="722" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">14</text>
+  <circle cx="760" cy="345" r="10" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="760" y="349" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">15</text>
+</svg>
