@@ -20,7 +20,7 @@ scheme.
     The suggested setup is built around 'hash based signatures', which I found interesting.
     These posts follow me, working through and trying to understand the different parts of the setup.
     
-    I'm using Claude a lot while drafting the blog posts, but with heavy editing to get something that actually makes sense and seems clear to me. Ihis approach seems to work really well as a way to understand the subject better myself, but also get something out there that can be useful for other people.
+    I'm using Claude a lot while drafting the blog posts, but with heavy editing to get something that actually makes sense and seems clear to me. This approach seems to work really well as a way to understand the subject better myself, but also get something out there that can be useful for other people.
 
 # A one-way function
 
