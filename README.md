@@ -132,6 +132,8 @@ hand.
 
 Also commit this repository's changes to `siteData/`, so that the source matches what's published.
 
+For where to announce a new post once it's published, see `ANNOUNCING.md`.
+
 ## Notes on the Generator
 
 `python/GenerateSite.py` is the entry point, with the `blog` package beside it, which loads the
