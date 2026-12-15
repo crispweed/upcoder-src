@@ -1,10 +1,10 @@
-"""Renders an SVG image as a PNG for a post's link preview, using Microsoft Edge in headless mode.
+r"""Renders an SVG image as a PNG for a post's link preview, using Microsoft Edge in headless mode.
 
 Sites that show a preview of a shared link, such as LinkedIn, don't accept SVG, and show images at
 an aspect ratio of about 1.91 to 1. This centres the image on a white background of that shape.
-Run with Python 3 from the repository root, for example:
+Run from the repository root, for example:
 
-    python imageSource/RenderPreviewImage.py siteData/static/image/posts/lamport-signature.svg siteData/static/image/posts/lamport-signature-preview.png
+    .venv\Scripts\python.exe python/RenderPreviewImage.py siteData/static/image/posts/lamport-signature.svg siteData/static/image/posts/lamport-signature-preview.png
 
 Then name the PNG in the post's preview_image.txt.
 """

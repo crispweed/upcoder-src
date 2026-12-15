@@ -61,8 +61,8 @@ title is the one shown on the site, with characters a directory name can't hold 
 - `preview_image.txt`, optionally: the name of a PNG or JPEG in `siteData/static/image/posts/`,
   shown where a link to the post is shared, such as on LinkedIn. Those sites don't accept SVG,
   and show images at about 1.91 to 1, so make one from an SVG diagram with
-  `python imageSource/RenderPreviewImage.py <image.svg> <preview.png>`, which needs Microsoft
-  Edge. The shared link's description is the post's first paragraph.
+  `.venv\Scripts\python.exe python/RenderPreviewImage.py <image.svg> <preview.png>`, which needs
+  Microsoft Edge. The shared link's description is the post's first paragraph.
 - `comments.xml`, optionally: archived comments from when the blog had them, shown as they are.
 
 Other content:
