@@ -15,10 +15,12 @@ scheme.
 <!-- more -->
 
 !!! note "About this series"
-    These posts follow my efforts to understand a setup suggested by Claude for robust digital signatures,
-    and I've also used Claude while drafting the posts.
-    The end result is something that helped me understand the subject a lot better, and can also, I think,
-    be useful for others.
+    I asked Claude about setting up robust digital signatures, after recent rumours of crypto breaks.
+
+    The suggested setup is built around 'hash based signatures', which I found interesting.
+    These posts follow me, working through and trying to understand the different parts of the setup.
+    
+    I'm using Claude a lot while drafting the blog posts, but with heavy editing to get something that actually makes sense and seems clear to me. Ihis approach seems to work really well as a way to understand the subject better myself, but also get something out there that can be useful for other people.
 
 # A one-way function
 
@@ -245,3 +247,4 @@ is, and it's the foundation of SLH-DSA, the hash-based signature standard NIST p
 
 A key that signs only once isn't much use on its own. The next post is about how Merkle turned
 one-time keys into a single public key for many messages: by hashing them together in a tree.
+(To catch it when it comes out you could follow my [RSS Feed](/feed).)
