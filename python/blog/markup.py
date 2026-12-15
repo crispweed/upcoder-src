@@ -1,5 +1,6 @@
 """Converts post bodies, written in Markdown, to HTML."""
 
+import html
 import re
 
 import markdown
@@ -32,3 +33,20 @@ def MarkupBody(text, url_prefix=''):
         # Posts use '#' for their top level of heading, which goes under the page's h1 title.
         extension_configs={'toc': {'baselevel': 2}},
     )
+
+
+_PARAGRAPH = re.compile(r'<p>(.*?)</p>', re.DOTALL)
+_TAG = re.compile(r'<[^>]*>')
+# Link previews show only two or three lines of a description.
+_SUMMARY_LENGTH = 300
+
+
+def PlainTextSummary(text):
+    """The first paragraph of a post body, as plain text, for link previews."""
+    match = _PARAGRAPH.search(MarkupBody(text))
+    if match is None:
+        return ''
+    summary = ' '.join(html.unescape(_TAG.sub('', match.group(1))).split())
+    if len(summary) > _SUMMARY_LENGTH:
+        summary = summary[:_SUMMARY_LENGTH].rsplit(' ', 1)[0] + '…'
+    return summary

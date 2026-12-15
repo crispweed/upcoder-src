@@ -1,5 +1,24 @@
 {% extends "base.html" %}
 
+{% block title %}{{ post.title }} - UpCoder{% endblock %}
+
+{#- Open Graph and Twitter card tags, for previews where a link to the post is shared. #}
+{% block head_meta %}
+    {%- set description = post.before_break|summary %}
+    <meta name="description" content="{{ description }}"/>
+    <meta property="og:type" content="article"/>
+    <meta property="og:site_name" content="UpCoder"/>
+    <meta property="og:title" content="{{ post.title }}"/>
+    <meta property="og:description" content="{{ description }}"/>
+    <meta property="og:url" content="{{ site_url }}{{ post.url }}/"/>
+    {%- if post.preview_image is not none %}
+    <meta property="og:image" content="{{ site_url }}/static/image/posts/{{ post.preview_image }}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    {%- else %}
+    <meta name="twitter:card" content="summary"/>
+    {%- endif %}
+{%- endblock %}
+
 {% block content %}
     <div class="time">{{ post.created|datetime }}</div>
     <div class="titleBlock">

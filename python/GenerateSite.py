@@ -14,8 +14,8 @@ import jinja2
 from markupsafe import Markup
 
 from blog.content import LoadBlogRoll, LoadPosts, LoadSeries
-from blog.feed import FeedXml
-from blog.markup import MarkupBody
+from blog.feed import SITE_URL, FeedXml
+from blog.markup import MarkupBody, PlainTextSummary
 
 REPO_ROOT = path.dirname(path.dirname(path.abspath(__file__)))
 SITE_DATA_DIR = path.join(REPO_ROOT, 'siteData')
@@ -57,6 +57,9 @@ def _MakeEnvironment():
         undefined=jinja2.StrictUndefined,
     )
     environment.filters['markup'] = lambda text: Markup(MarkupBody(text))
+    environment.filters['summary'] = PlainTextSummary
+    # Link previews need absolute URLs.
+    environment.globals['site_url'] = SITE_URL
     environment.filters['date'] = FormatDate
     environment.filters['datetime'] = FormatDateTime
     return environment

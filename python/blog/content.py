@@ -23,6 +23,9 @@ _SIGNATURE_FILE = 'post.md.sig'
 _BEFORE_BREAK_FILE = 'before_break.txt'
 _AFTER_BREAK_FILE = 'after_break.txt'
 
+_PREVIEW_IMAGE_FILE = 'preview_image.txt'
+_PREVIEW_IMAGE_TYPES = ('.png', '.jpg', '.jpeg')
+
 # A line of its own in post.md, where the front page cuts the post off. As an HTML comment, it
 # shows nothing if it ever reaches a Markdown renderer.
 _BREAK_MARKER = '<!-- more -->'
@@ -50,6 +53,9 @@ class Post:
     # Files served beside the page, exactly as they are. None where the post has no such file.
     source_path: str | None
     signature_path: str | None
+    # File name in static/image/posts of the image shown when a link to the post is shared. None
+    # where the post has none.
+    preview_image: str | None
 
     @property
     def slug(self):
@@ -152,6 +158,14 @@ def LoadPosts(site_data_dir, include_unpublished):
             source_path = None
             before_break = _ReadText(path.join(post_dir, _BEFORE_BREAK_FILE))
             after_break = _ReadText(path.join(post_dir, _AFTER_BREAK_FILE))
+        preview_image = _ReadOptionalText(path.join(post_dir, _PREVIEW_IMAGE_FILE))
+        if preview_image is not None:
+            preview_image = preview_image.strip()
+            image_path = path.join(site_data_dir, 'static', 'image', 'posts', preview_image)
+            assert path.isfile(image_path), 'no preview image at ' + image_path
+            # Sites showing link previews, such as LinkedIn, don't accept SVG.
+            assert path.splitext(preview_image)[1].lower() in _PREVIEW_IMAGE_TYPES, \
+                'preview image not PNG or JPEG: ' + image_path
         posts.append(Post(
             id=post_id,
             title=title,
@@ -163,6 +177,7 @@ def LoadPosts(site_data_dir, include_unpublished):
             published=published,
             source_path=source_path,
             signature_path=signature_path if path.exists(signature_path) else None,
+            preview_image=preview_image,
         ))
     posts.sort(key=lambda post: post.created)
     return posts

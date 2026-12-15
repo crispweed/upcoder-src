@@ -58,6 +58,11 @@ title is the one shown on the site, with characters a directory name can't hold 
   `2024-10-27_13.25.00`. **A post without this file is unpublished**: it appears in previews, but
   not on the site. Adding it is what publishes the post.
 - `tagline.txt`, optionally: a subtitle, shown in brackets after the title.
+- `preview_image.txt`, optionally: the name of a PNG or JPEG in `siteData/static/image/posts/`,
+  shown where a link to the post is shared, such as on LinkedIn. Those sites don't accept SVG,
+  and show images at about 1.91 to 1, so make one from an SVG diagram with
+  `python imageSource/RenderPreviewImage.py <image.svg> <preview.png>`, which needs Microsoft
+  Edge. The shared link's description is the post's first paragraph.
 - `comments.xml`, optionally: archived comments from when the blog had them, shown as they are.
 
 Other content:
