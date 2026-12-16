@@ -1,4 +1,4 @@
-"""Generates the Merkle tree diagrams for "One Key for Many Messages": merkle-tree.svg and
+"""Generates the diagrams for "Merkle Trees: One Key for Many Signatures": merkle-tree.svg and
 merkle-path.svg, in the style of the Winternitz diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
