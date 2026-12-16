@@ -9,7 +9,7 @@ coffee house in Berkeley, and Lamport immediately proposed a solution. He later 
 the first digital signature algorithm". Half a century on, a descendant of that idea, SLH-DSA, is
 the signature standard we trust most to survive quantum computers.
 
-This is the first of a short series of posts on how that works, starting with Lamport's
+This is the first of a series of posts on how that works, starting with Lamport's
 scheme.
 
 <!-- more -->
@@ -121,7 +121,7 @@ So the rule is strict: a Lamport key signs one message, and is then thrown away.
 this series is about.
 
 The way security wears down is worth remembering, though. A second signature doesn't give the key
-away at once. It erodes it, gradually at first. (The standard we'll get to at the end of this series
+away at once. It erodes it, gradually at first. (The standard we'll get to later in this series
 relies on that.)
 
 # Smaller signatures with hash chains
