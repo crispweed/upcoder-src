@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+  </defs>
+  <rect width="800" height="470" fill="#ffffff"/>
+  <line x1="197.1" y1="256.8" x2="222.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="262.9" y1="256.8" x2="238.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="357.1" y1="256.8" x2="382.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="422.9" y1="256.8" x2="398.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="517.1" y1="256.8" x2="542.0" y2="210.0" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="582.9" y1="256.8" x2="558.0" y2="210.0" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="677.1" y1="256.8" x2="702.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="742.9" y1="256.8" x2="718.0" y2="210.0" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="240.9" y1="184.7" x2="297.6" y2="131.6" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="379.1" y1="184.7" x2="322.4" y2="131.6" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="560.9" y1="184.7" x2="617.6" y2="131.6" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="699.1" y1="184.7" x2="642.4" y2="131.6" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="323.7" y1="114.0" x2="454.4" y2="56.8" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="616.3" y1="114.0" x2="485.6" y2="56.8" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="190.0" y1="324" x2="190.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="158.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="190.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 0</text>
+  <line x1="270.0" y1="324" x2="270.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="238.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="270.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 1</text>
+  <line x1="350.0" y1="324" x2="350.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="318.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="350.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 2</text>
+  <line x1="430.0" y1="324" x2="430.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="398.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="430.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 3</text>
+  <line x1="510.0" y1="324" x2="510.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="478.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="510.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 4</text>
+  <line x1="590.0" y1="324" x2="590.0" y2="287" stroke="#444444" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="558.0" y="324" width="64" height="32" rx="5" fill="#f0a040" stroke="#444444" stroke-width="2.4"/>
+  <text x="590.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 5</text>
+  <line x1="670.0" y1="324" x2="670.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="638.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="670.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 6</text>
+  <line x1="750.0" y1="324" x2="750.0" y2="287" stroke="#bbbbbb" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="718.0" y="324" width="64" height="32" rx="5" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <text x="750.0" y="345" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555555">key 7</text>
+  <circle cx="190.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="270.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="350.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="430.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="510.0" cy="270" r="15" fill="#a8d5b5" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="590.0" cy="270" r="15" fill="#fdf0dc" stroke="#f0a040" stroke-width="2.4"/>
+  <circle cx="670.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="750.0" cy="270" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="230.0" cy="195" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="390.0" cy="195" r="15" fill="#ffffff" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="550.0" cy="195" r="15" fill="#fdf0dc" stroke="#f0a040" stroke-width="2.4"/>
+  <circle cx="710.0" cy="195" r="15" fill="#a8d5b5" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="310.0" cy="120" r="15" fill="#a8d5b5" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="630.0" cy="120" r="15" fill="#fdf0dc" stroke="#f0a040" stroke-width="2.4"/>
+  <circle cx="470.0" cy="50" r="15" fill="#fdf0dc" stroke="#f0a040" stroke-width="2.4"/>
+  <text x="495.0" y="55" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222">compare with the public key</text>
+  <text x="20" y="275" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">leaves</text>
+  <text x="20" y="336" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">one-time</text>
+  <text x="20" y="352" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">public keys</text>
+  <rect x="190" y="389" width="22" height="16" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1"/>
+  <text x="224" y="402" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">the one-time public key, from the signature</text>
+  <rect x="190" y="415" width="22" height="16" rx="3" fill="#a8d5b5" stroke="#444444" stroke-width="1"/>
+  <text x="224" y="428" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">the authentication path, from the signature</text>
+  <rect x="190" y="441" width="22" height="16" rx="3" fill="#fdf0dc" stroke="#f0a040" stroke-width="2"/>
+  <text x="224" y="454" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">computed by the verifier</text>
+</svg>
