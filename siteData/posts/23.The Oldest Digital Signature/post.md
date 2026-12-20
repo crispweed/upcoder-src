@@ -252,3 +252,6 @@ A key that signs only once isn't much use on its own. The next post,
 [Merkle Trees: One Key for Many Signatures](/24/merkle-trees-one-key-for-many-signatures/), is about
 how Ralph Merkle turned one-time keys into a single public key for many messages, by hashing them
 together in a tree.
+
+There are some comments on this post
+[on Hacker News](https://news.ycombinator.com/item?id=50904975).
