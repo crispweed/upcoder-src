@@ -88,10 +88,8 @@ back, and there are some very ordinary ways for that to happen:
 - **Reverting a virtual machine** to an earlier snapshot. The counter is reverted too.
 
 Nothing goes visibly wrong when this happens. The signatures are all still valid. But two different
-messages have been signed with the same one-time key, and with Winternitz's chains, once is enough to
-be dangerous. A forger can start each chain from whichever of the two revealed values is further back.
-That typically leaves them somewhere between 2<sup>40</sup> and 2<sup>60</sup> messages to try, before
-they find one they can sign. That's within reach of a determined attacker.
+messages have been signed with the same one-time key. As we saw in the last post, with Winternitz's
+chains that's enough to put forgery within reach of a determined attacker.
 
 With RSA or Ed25519, the private key never changes, and you can back it up and copy it as you like.
 Here, a backup is a trap.

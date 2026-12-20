@@ -106,27 +106,9 @@ that means finding two messages with the same digest. So either way, forging mea
 hash function, and nothing else. There's no number theory, and no mathematical structure for an
 attacker to work on.
 
-# Only once
-
-The catch is that a key can sign only one message.
-
-A second message digest differs in about half its bits, and at each of those its signature reveals the other secret of
-the pair. There, a forger holds both secrets, and can sign either bit.
-They need only try messages until digest bits match at the positions still fixed. Each signature halves the number of
-those: about 128 remain after two signatures, but only about 32 after four, and trying
-2<sup>32</sup> messages by brute force takes under an hour on one core of an ordinary computer.
-
-So the rule is strict: a Lamport key signs one message, and is then thrown away. That makes it a
-*one-time* signature. Keeping that rule, while signing more than one message, is what the rest of
-this series is about.
-
-The way security wears down is worth remembering, though. A second signature doesn't give the key
-away at once. It erodes it, gradually at first. (The standard we'll get to later in this series
-relies on that.)
-
 # Smaller signatures with hash chains
 
-In 1979, Robert Winternitz found a way to make one-time signatures much smaller. Rather than sign
+In 1979, Robert Winternitz found a way to make these signatures much smaller. Rather than sign
 one bit with each secret, a chain of hashes can sign several bits in one go.
 
 Let's start by looking at what a chain of hashes gives us, if we take 4 bits at a time,
@@ -227,6 +209,28 @@ with these same numbers, are at the heart of SLH-DSA.
 !!! note "SLH-DSA turns this around"
     SLH-DSA signs 960 minus the sum, on ordinary forward chains.
     The mechanism is essentially the same, though.
+
+# Only once
+
+The catch, with both of these schemes, is that a key can sign only one message.
+
+Take Lamport's scheme first. A second message digest differs in about half its bits, and at each of
+those its signature reveals the other secret of the pair. There, a forger holds both secrets, and can
+sign either bit. They need only try messages until digest bits match at the positions still fixed.
+Each signature halves the number of those: about 128 remain after two signatures, but only about 32
+after four, and trying 2<sup>32</sup> messages by brute force takes under an hour on one core of an
+ordinary computer.
+
+So a second signature doesn't give a Lamport key away at once. It erodes it, gradually at first. (The
+standard we'll get to later in this series relies on a signature that wears down gradually like this.)
+
+With Winternitz's chains, a second signature does much more damage. Each chain now has two revealed
+values, and a forger can hash forwards from whichever is further back. That lets them sign many more
+digits on each chain, and puts finding a message they can sign within reach of a determined attacker.
+
+So the rule is strict: a key signs one message, and is then thrown away. That makes these *one-time*
+signatures. Keeping that rule, while signing more than one message, is what the rest of this series
+is about.
 
 # Why this matters now
 
