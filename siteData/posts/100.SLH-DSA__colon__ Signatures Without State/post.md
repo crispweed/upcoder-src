@@ -1,4 +1,4 @@
-The [previous post in this series](/100/merkle-trees-one-key-for-many-signatures/) hashed many one-time
+The [previous post in this series](/24/merkle-trees-one-key-for-many-signatures/) hashed many one-time
 keys together into a tree, so that one public key, the tree's root, covers them all. But the signer
 has to remember which one-time keys are used, and never use one twice. A restored backup, or a copy
 of the key on a second server, can quietly break it.

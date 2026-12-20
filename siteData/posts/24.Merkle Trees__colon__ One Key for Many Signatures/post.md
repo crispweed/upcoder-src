@@ -1,5 +1,6 @@
-The [first post in this series](/23/the-oldest-digital-signature/) built a digital signature out of
-nothing but a hash function. But each key can sign only one message.
+[The first post](/23/the-oldest-digital-signature/) in
+[this series](/series/4/hash-based-signatures/) built a digital signature out of nothing but a hash
+function. But each key can sign only one message.
 
 In 1979 Ralph Merkle found a neat way around that. *Merkle trees* give us a single, short public key for
 a million signatures, or more.
@@ -98,8 +99,8 @@ out of date as soon as we sign something else, and dangerous to use.
 
 !!! note "Stateful signatures"
     Schemes like this are called *stateful*. Two are standardised, XMSS and LMS, and they are used for
-    jobs such as signing firmware. NIST approves them only inside hardware modules that don't let the
-    private key out, which prevents these mistakes, but also prevents ordinary backups.
+    jobs such as signing firmware. NIST currently approves them only inside hardware modules that don't
+    let the private key out, which prevents these mistakes, but also prevents ordinary backups.
 
 # Can we get rid of the counter?
 
@@ -127,6 +128,6 @@ building it, how can we know its root? And without its root, we have no public k
 That's the puzzle for the next post: **how do you publish the root of a tree that's too big to ever
 build?**
 
-It sounds impossible, but SLH-DSA, the hash-based signature standard NIST published in 2024, does
-exactly that.
-(To catch it when it comes out you could follow my [RSS Feed](/feed).)
+SLH-DSA, the hash-based signature standard NIST published in 2024, does exactly that.
+
+(To catch the next post when it comes out, you could follow my [RSS Feed](/feed).)

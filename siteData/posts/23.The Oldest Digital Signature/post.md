@@ -9,8 +9,8 @@ coffee house in Berkeley, and Lamport immediately proposed a solution. He later 
 the first digital signature algorithm". Half a century on, a descendant of that idea, SLH-DSA, is
 the signature standard we trust most to survive quantum computers.
 
-This is the first of a series of posts on how that works, starting with Lamport's
-scheme.
+This is the first of [a series of posts](/series/4/hash-based-signatures/) on how that works,
+starting with Lamport's scheme.
 
 <!-- more -->
 
@@ -249,6 +249,7 @@ is, and it's the foundation of SLH-DSA, the hash-based signature standard NIST p
 
 # Next
 
-A key that signs only once isn't much use on its own. The next post is about how Merkle turned
-one-time keys into a single public key for many messages: by hashing them together in a tree.
-(To catch it when it comes out you could follow my [RSS Feed](/feed).)
+A key that signs only once isn't much use on its own. The next post,
+[Merkle Trees: One Key for Many Signatures](/24/merkle-trees-one-key-for-many-signatures/), is about
+how Ralph Merkle turned one-time keys into a single public key for many messages, by hashing them
+together in a tree.
