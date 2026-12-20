@@ -85,6 +85,8 @@ def Tree(key_fill, node_fill, edge_color, root_label, highlighted_key=None):
             stroke, stroke_width = (SIGNED, 2.4) if fill == COMPUTED else (LINE, 1.2)
             body.append(f'  <circle cx="{NodeX(level, index)}" cy="{y}" r="{R}" fill="{fill}" '
                         f'stroke="{stroke}" stroke-width="{stroke_width}"/>')
+    for i in range(LEAVES):
+        body.append(Text(NodeX(0, i), LEVEL_YS[0] + 4, i, size=12, fill=NODE_TEXT))
     root_x = NodeX(len(LEVEL_YS) - 1, 0)
     body.append(Text(root_x + R + 10, LEVEL_YS[-1] + 5, root_label, anchor="start", weight="bold"))
     body.append(Text(20, LEVEL_YS[0] + 5, "leaves", anchor="start", style="italic", fill=NODE_TEXT))

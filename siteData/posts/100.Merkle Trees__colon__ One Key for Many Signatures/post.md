@@ -1,9 +1,8 @@
 The [first post in this series](/23/the-oldest-digital-signature/) built a digital signature out of
 nothing but a hash function. But each key can sign only one message.
 
-In 1979, Ralph Merkle found a neat way around that, which gives us a single, short public key for
-a million signatures, or more. It comes with a catch, though: restoring your private key from a backup
-can be enough to break it.
+In 1979 Ralph Merkle found a neat way around that. *Merkle trees* give us a single, short public key for
+a million signatures, or more.
 
 <!-- more -->
 
@@ -22,38 +21,40 @@ their public keys. But with the one-time keys from the last post, a thousand pub
 at least 2 MB, and everyone who wants to check our signatures needs the whole list.
 
 Merkle's answer is to hash the list down to a single value, with a tree. Each one-time public key is
-hashed to give a *leaf*. The leaves are hashed together in pairs, then the results in pairs, and so on,
-until a single hash is left, the *root*:
+hashed to give a *leaf*, a single 32-byte value that stands in for it. The leaves are hashed together in
+pairs, then the results in pairs, and so on, until a single hash is left, the *root*:
 
 %%merkle-tree.svg|A binary tree, built from the bottom up. Along the bottom are eight one-time public
-keys, numbered 0 to 7. Each is hashed to a leaf. Pairs of leaves are hashed together to give four
+keys, numbered 0 to 7. Each is hashed to a leaf with the same number. Pairs of leaves are hashed together to give four
 nodes, pairs of those give two, and those two give the root at the top, which is the public
 key.%%
 
-The root is all we publish. It's 32 bytes, however many one-time keys there are below it.
+The root is our public key, and all we publish. It's 32 bytes, however many one-time keys there are
+below it.
 
 # Signing with the tree
 
 To sign a message, the signer takes a one-time key that hasn't been used, say key 5, and signs with
-it as before. The signature includes key 5's one-time public key, so anyone can check that part. What
-they also need is proof that key 5 really belongs to the tree.
+it as before. The signature includes key 5's one-time public key, so anyone can check that part. They
+can also hash that public key, to get leaf 5. What they still need is proof that leaf 5 belongs to the
+tree.
 
 The signer doesn't have to send the whole tree for that, just one hash for each level. These are
 called the *authentication path*:
 
 %%merkle-path.svg|The same tree, as a verifier sees it when checking a signature made with key 5.
-Key 5's one-time public key comes with the signature. The verifier hashes it to get its leaf. The
+Key 5's one-time public key comes with the signature. The verifier hashes it to get leaf 5. The
 signature also carries three hashes, the authentication path: leaf 4, the node above leaves 6 and 7,
-and the node above leaves 0 to 3. Hashing the leaf with leaf 4 gives the node above leaves 4 and 5.
+and the node above leaves 0 to 3. Hashing leaf 5 with leaf 4 gives the node above leaves 4 and 5.
 Hashing that with the node above 6 and 7 gives the node above 4 to 7. Hashing that with the node
 above 0 to 3 gives the root, which the verifier compares with the public key. The rest of the tree
 isn't needed.%%
 
-The verifier starts from key 5's leaf, and hashes it with each of these in turn, climbing to the top.
-If they arrive at the root, key 5 is in the tree.
+The verifier starts from leaf 5, and hashes it with each of these in turn, climbing to the top.
+If they arrive at the root, leaf 5 is in the tree, so key 5 is one of ours.
 
-A forger could make a one-time key of their own, but to get it accepted they would need a path from it
-to the same root. That means finding two different inputs with the same hash, which is just what a
+A forger could make a one-time key of their own, but to get it accepted they would need a path from its
+leaf to the same root. That means finding two different inputs with the same hash, which is just what a
 good hash function rules out. So we still depend on nothing but the hash.
 
 # A million signatures
@@ -63,8 +64,8 @@ Each level we add doubles the number of one-time keys, but adds only one hash to
 
 Winternitz's chains work particularly well here. The verifier hashes each value in the signature on to
 the end of its chain, and those ends are the one-time public key. So the signature doesn't need to
-include the public key separately. That leaves 2,144 bytes for the one-time signature, and 640 for the
-path: under 3 KB in all.
+include that key separately. That leaves 2,144 bytes for the one-time signature, and 640 for the path:
+under 3 KB in all.
 
 The private key can be tiny. The one-time keys don't have to be stored, since they can all be generated
 from a single secret seed, whenever they're needed.
