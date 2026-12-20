@@ -8,12 +8,11 @@ a million signatures, or more.
 <!-- more -->
 
 !!! note "About this series"
-    I asked Claude about setting up robust digital signatures, after recent rumours of crypto breaks.
+    I'm exploring an approach to robust digital signatures, with help from Claude, after recent rumours of crypto breaks.
+    It's built around 'hash based signatures', which I found interesting, and these posts follow me working through the details and trying to understand them.
 
-    The suggested setup is built around 'hash based signatures', which I found interesting.
-    These posts follow me, working through and trying to understand the different parts of the setup.
-
-    I'm using Claude a lot while drafting the blog posts, but with heavy editing to get something that actually makes sense and seems clear to me. This approach seems to work really well as a way to understand the subject better myself, but also get something out there that can be useful for other people.
+    I'm also using Claude to draft the posts, with a lot of reworking and editing to get to something that communicates the subject well and reads cleanly.
+    (I think this works out really well. It helps me understand the subject better myself, and the posts end up much better than either Claude or I would have written alone.)
 
 # One key for many messages
 
