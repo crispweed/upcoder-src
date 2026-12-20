@@ -91,8 +91,10 @@ Nothing goes visibly wrong when this happens. The signatures are all still valid
 messages have been signed with the same one-time key. As we saw in the last post, with Winternitz's
 chains that's enough to put forgery within reach of a determined attacker.
 
-With RSA or Ed25519, the private key never changes, and you can back it up and copy it as you like.
-Here, a backup is a trap.
+Compare this with RSA or Ed25519. There, the private key is just a fixed piece of data. We can back it
+up, restore it, or copy it to another server, and it goes on working safely. Here, the counter is
+effectively part of the private key, and it changes with every signature. So any copy of the key is
+out of date as soon as we sign something else, and dangerous to use.
 
 !!! note "Stateful signatures"
     Schemes like this are called *stateful*. Two are standardised, XMSS and LMS, and they are used for
