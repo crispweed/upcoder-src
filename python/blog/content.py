@@ -30,6 +30,19 @@ _PREVIEW_IMAGE_TYPES = ('.png', '.jpg', '.jpeg')
 # shows nothing if it ever reaches a Markdown renderer.
 _BREAK_MARKER = '<!-- more -->'
 
+# The header of a signed text, which says inside the signed bytes what the text is. README.md
+# describes it. The value is what a field must match in a post, besides the subject, which must be
+# the post's title.
+_SIGNED_TEXT_PREFIX = 'signed-text '
+_SIGNED_TEXT_LINE = 'signed-text v1'
+_SIGNED_TEXT_FIELDS = (
+    ('Type', r'post'),
+    ('From', r'\S.*'),
+    ('To', r'public'),
+    ('Date', r'\d{4}-\d{2}-\d{2}'),
+    ('Subject', r'\S.*'),
+)
+
 
 def Slugify(text):
     """URL slug for a title, as Django's slugify made them, since published URLs depend on it."""
@@ -109,6 +122,29 @@ def _ReadOptionalText(file_path):
     return None
 
 
+def _HasSignedTextHeader(text):
+    return text.startswith(_SIGNED_TEXT_PREFIX)
+
+
+def _RemoveSignedTextHeader(text, title, post_dir):
+    """The body after the header, which must be well formed. A mistake in it would otherwise only
+    come to light once it had been signed."""
+    where = ' in ' + path.join(post_dir, _SOURCE_FILE)
+    header, separator, body = text.partition('\n\n')
+    assert separator, 'no blank line after the signed-text header' + where
+    lines = header.split('\n')
+    assert lines[0] == _SIGNED_TEXT_LINE, 'expected "{}"{}'.format(_SIGNED_TEXT_LINE, where)
+    names = [name for name, _ in _SIGNED_TEXT_FIELDS]
+    assert [line.partition(': ')[0] for line in lines[1:]] == names, \
+        'expected the header fields {}, in that order{}'.format(', '.join(names), where)
+    for line, (name, pattern) in zip(lines[1:], _SIGNED_TEXT_FIELDS):
+        value = line.partition(': ')[2]
+        assert re.fullmatch(pattern, value), 'unexpected {} "{}"{}'.format(name, value, where)
+        if name == 'Subject':
+            assert value == title, 'Subject "{}" is not the title "{}"{}'.format(value, title, where)
+    return body
+
+
 def _SplitAtBreak(text, post_dir):
     lines = text.splitlines(keepends=True)
     breaks = [i for i, line in enumerate(lines) if line.rstrip() == _BREAK_MARKER]
@@ -151,7 +187,14 @@ def LoadPosts(site_data_dir, include_unpublished):
         if path.exists(source_path):
             assert not path.exists(path.join(post_dir, _BEFORE_BREAK_FILE)), \
                 'both {} and {} in {}'.format(_SOURCE_FILE, _BEFORE_BREAK_FILE, post_dir)
-            before_break, after_break = _SplitAtBreak(_ReadText(source_path), post_dir)
+            text = _ReadText(source_path)
+            if _HasSignedTextHeader(text):
+                text = _RemoveSignedTextHeader(text, title, post_dir)
+            else:
+                assert not path.exists(signature_path), \
+                    '{} for a {} with no signed-text header in {}'.format(
+                        _SIGNATURE_FILE, _SOURCE_FILE, post_dir)
+            before_break, after_break = _SplitAtBreak(text, post_dir)
         else:
             assert not path.exists(signature_path), \
                 '{} without {} in {}'.format(_SIGNATURE_FILE, _SOURCE_FILE, post_dir)

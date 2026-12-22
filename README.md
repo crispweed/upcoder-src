@@ -49,9 +49,29 @@ title is the one shown on the site, with characters a directory name can't hold 
   A note set apart from the main text in a box, such as one about the series a post belongs to,
   is written as an admonition: a line `!!! note "Title"`, followed by the note's paragraphs
   indented by four spaces. The note ends at the first line that isn't indented.
+
+  A post to be signed starts with a header, which puts what the post is inside the signed bytes:
+
+  ```
+  signed-text v1
+  Type: post
+  From: <name> <https://upcoder.com>
+  To: public
+  Date: <date of signing, as YYYY-MM-DD>
+  Subject: <the post's title>
+
+  ```
+
+  A blank line ends it. The page leaves the header out, but the served file includes it. The
+  generator stops with an error if a field is missing or out of order, or if the subject isn't the
+  post's title. The file must have no tabs or trailing spaces, which the generator doesn't check:
+  for a line break in Markdown, end the line with a backslash.
 - `post.md.sig`, optionally: a detached signature of `post.md`, served beside it and linked from
-  the page. Sign the file as checked out (with LF line endings), and sign it again whenever it
-  changes, since the generator doesn't check the signature.
+  the page. It is an SLH-DSA-SHAKE-128s signature in base64, which readers can check with OpenSSL or
+  a short Python script. `tasks/script-verifiable-signatures.md` in the ai-planning repository
+  describes the format, which is still a draft, and gives the commands. Sign the file as checked out
+  (with LF line endings). Whenever it changes, update the header's date and sign it again, since the
+  generator doesn't check the signature.
 - `before_break.txt` and `after_break.txt`, in older posts, instead of `post.md`: the body split
   at the break, in two files. These posts have no source or signature served.
 - `published_date.txt`: when the post was published, in local (Paris) time, in the form
