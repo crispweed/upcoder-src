@@ -20,7 +20,7 @@ If a key can sign only one message, the obvious answer is to make lots of keys, 
 their public keys. But with the one-time keys from the last post, a thousand public keys is a list of
 at least 2 MB, and everyone who wants to check our signatures needs the whole list.
 
-Merkle's answer is to hash the list down to a single value, with a tree. Each one-time public key is
+Merkle's answer is to hash the list down to a single value, with a tree.[^merkle] Each one-time public key is
 hashed to give a *leaf*, a single 32-byte value that stands in for it. The leaves are hashed together in
 pairs, then the results in pairs, and so on, until a single hash is left, the *root*:
 
@@ -130,6 +130,11 @@ build?**
 SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] does exactly that.
 
 (To catch the next post when it comes out, you could follow my [RSS Feed](/feed).)
+
+[^merkle]: Ralph Merkle,
+    [A Certified Digital Signature](https://www.ralphmerkle.com/papers/Certified1979.pdf), written in
+    1979 and published at Crypto '89. The authentication path, and generating all the one-time keys
+    from a single seed, are in there too.
 
 [^stateful]: NIST SP 800-208,
     [Recommendation for Stateful Hash-Based Signature Schemes](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf)
