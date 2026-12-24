@@ -133,8 +133,7 @@ SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] doe
 
 [^merkle]: Ralph Merkle,
     [A Certified Digital Signature](https://www.ralphmerkle.com/papers/Certified1979.pdf), written in
-    1979 and published at Crypto '89. The authentication path, and generating all the one-time keys
-    from a single seed, are in there too.
+    1979 and published at Crypto '89.
 
 [^stateful]: NIST SP 800-208,
     [Recommendation for Stateful Hash-Based Signature Schemes](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf)
