@@ -131,6 +131,8 @@ SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] doe
 
 (To catch the next post when it comes out, you could follow my [RSS Feed](/feed).)
 
+[Discussion on Hacker News](https://news.ycombinator.com/item?id=50990518).
+
 [^merkle]: Ralph Merkle,
     [A Certified Digital Signature](https://www.ralphmerkle.com/papers/Certified1979.pdf), written in
     1979 and published at Crypto '89.
