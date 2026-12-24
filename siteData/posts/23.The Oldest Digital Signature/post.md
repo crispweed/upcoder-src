@@ -47,7 +47,7 @@ Lamport's scheme appears in Diffie and
 Hellman's "New Directions in Cryptography" (1976), the paper that brought public-key cryptography
 into the open, in just this form: a pair of secrets for each bit of the message, with their images
 under a one-way function published. They note that "the receiver is incapable of forging a change
-in even one bit".
+in even one bit".[^lamport]
 
 To sign the bits in the message directly we would need keys as long as the message, so in practice we
 sign a hash of the message instead.
@@ -202,7 +202,7 @@ That makes 67 chains in all, and a signature of 67 values, about 2 KB, a quarter
 price is more hashing: generating the key computes every chain to its end, a thousand hashes, and
 signing and verifying share that between them. The idea comes to us through Ralph Merkle's paper
 "A Certified Digital Signature", finished in December 1979, which says that Winternitz, of
-Stanford's mathematics department, suggested it "shortly before publication". The same chains,
+Stanford's mathematics department, suggested it "shortly before publication".[^merkle] The same chains,
 with these same numbers, are at the heart of SLH-DSA.
 
 !!! note "SLH-DSA turns this around"
@@ -239,12 +239,12 @@ quantum computer.
 
 Hash functions fare far better. The best known quantum attack on a hash, Grover's search, only
 speeds up trying inputs, from about 2<sup>256</sup> tries to about 2<sup>128</sup>, and it's known
-that no quantum algorithm can do fundamentally better at search. A 256-bit hash keeps about 128
+that no quantum algorithm can do fundamentally better at search.[^search] A 256-bit hash keeps about 128
 bits of security against a quantum computer, which is still more than enough.
 
 So a signature that rests on nothing but a hash function is about the safest bet we have. The
 scheme Lamport thought up over coffee, half a century ago, is the most conservative choice there
-is, and it's the foundation of SLH-DSA, the hash-based signature standard NIST published in 2024.
+is, and it's the foundation of SLH-DSA, the hash-based signature standard NIST published in 2024.[^slh-dsa]
 
 # Next
 
@@ -254,3 +254,20 @@ how Ralph Merkle turned one-time keys into a single public key for many messages
 together in a tree.
 
 [Discussion on Hacker News](https://news.ycombinator.com/item?id=50904975).
+
+[^lamport]: Whitfield Diffie and Martin Hellman,
+    [New Directions in Cryptography](https://www-ee.stanford.edu/~hellman/publications/24.pdf) (1976),
+    pages 650-651. The story of the coffee house is from Lamport's note on
+    [his 1979 report](https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/).
+
+[^merkle]: Ralph Merkle,
+    [A Certified Digital Signature](https://www.ralphmerkle.com/papers/Certified1979.pdf), written in
+    1979 and published at Crypto '89.
+
+[^search]: Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani,
+    [Strengths and Weaknesses of Quantum Computing](https://arxiv.org/abs/quant-ph/9701001) (1997).
+    The proof is for search that treats the function as a black box.
+
+[^slh-dsa]: NIST FIPS 205,
+    [Stateless Hash-Based Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
+    (2024).
