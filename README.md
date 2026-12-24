@@ -50,6 +50,11 @@ title is the one shown on the site, with characters a directory name can't hold 
   is written as an admonition: a line `!!! note "Title"`, followed by the note's paragraphs
   indented by four spaces. The note ends at the first line that isn't indented.
 
+  A footnote, such as for a source, is a reference `[^name]` in the text, and a paragraph starting
+  `[^name]:` at the end of the file, with any further lines indented by four spaces. The page
+  numbers the footnotes and links them both ways. Put references only after the `<!-- more -->`
+  line, since the front page shows what comes before it without the footnotes.
+
   A post to be signed starts with a header, which puts what the post is inside the signed bytes:
 
   ```

@@ -29,9 +29,13 @@ def MarkupBody(text, url_prefix=''):
     return markdown.markdown(
         _ExpandImageReferences(text, url_prefix),
         # Admonitions are boxed notes set apart from the main text, such as a note on a series.
-        extensions=['admonition', 'codehilite', 'fenced_code', 'toc'],
-        # Posts use '#' for their top level of heading, which goes under the page's h1 title.
-        extension_configs={'toc': {'baselevel': 2}},
+        extensions=['admonition', 'codehilite', 'fenced_code', 'footnotes', 'toc'],
+        extension_configs={
+            # In brackets, as in older posts' hand-written footnotes.
+            'footnotes': {'SUPERSCRIPT_TEXT': '[{}]'},
+            # Posts use '#' for their top level of heading, which goes under the page's h1 title.
+            'toc': {'baselevel': 2},
+        },
     )
 
 

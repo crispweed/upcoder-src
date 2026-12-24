@@ -99,7 +99,7 @@ out of date as soon as we sign something else, and dangerous to use.
 !!! note "Stateful signatures"
     Schemes like this are called *stateful*. Two are standardised, XMSS and LMS, and they are used for
     jobs such as signing firmware. NIST currently approves them only inside hardware modules that don't
-    let the private key out, which prevents these mistakes, but also prevents ordinary backups.
+    let the private key out, which prevents these mistakes, but also prevents ordinary backups.[^stateful]
 
 # Can we get rid of the counter?
 
@@ -127,6 +127,15 @@ building it, how can we know its root? And without its root, we have no public k
 That's the puzzle for the next post: **how do you publish the root of a tree that's too big to ever
 build?**
 
-SLH-DSA, the hash-based signature standard NIST published in 2024, does exactly that.
+SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] does exactly that.
 
 (To catch the next post when it comes out, you could follow my [RSS Feed](/feed).)
+
+[^stateful]: NIST SP 800-208,
+    [Recommendation for Stateful Hash-Based Signature Schemes](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf)
+    (2020). XMSS is specified in [RFC 8391](https://www.rfc-editor.org/rfc/rfc8391), and LMS in
+    [RFC 8554](https://www.rfc-editor.org/rfc/rfc8554).
+
+[^slh-dsa]: NIST FIPS 205,
+    [Stateless Hash-Based Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
+    (2024).

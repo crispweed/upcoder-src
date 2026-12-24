@@ -88,9 +88,9 @@ Those working on AI safety, particularly at frontier AI companies, must then gra
 
 The arguments presented in this essay lead to an uncomfortable but inescapable conclusion: many well-intentioned efforts to make AI systems more controllable may be actively hastening the arrival of unprecedented mechanisms of social control.
 This is not merely a theoretical concern about future scenarios—it is already manifesting in the development of increasingly sophisticated surveillance and influence systems.
-<sup id="a2">[[3]](#f3)</sup>
-<sup id="a3">[[4]](#f4)</sup>
-<sup id="a4">[[5]](#f5)</sup>
+<sup id="a3">[[3]](#f3)</sup>
+<sup id="a4">[[4]](#f4)</sup>
+<sup id="a5">[[5]](#f5)</sup>
 
 The alignment trap presents itself most insidiously not through malicious intent, but through the gradual optimization of systems toward ever more perfect control. Each incremental advance in AI capabilities and controllability—each apparent success in alignment—may be taking us further down a path from which there is no return.
 
