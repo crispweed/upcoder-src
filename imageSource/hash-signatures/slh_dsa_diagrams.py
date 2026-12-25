@@ -1,5 +1,6 @@
-"""Generates the diagrams for "SLH-DSA: Signatures Without State": slh-hypertree.svg,
-slh-digest.svg and slh-fors.svg, in the style of the Merkle tree diagrams.
+"""Generates tree-of-trees.svg, for "A Tree of Trees: Signing Without a Counter", and slh-hypertree.svg,
+slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA: Signatures Without State", in the style of the
+Merkle tree diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
 
@@ -113,8 +114,12 @@ def MiniTree(cx, top_y, computed, chosen_leaf=None):
     return body
 
 
-def Hypertree():
-    chosen = [2, 1, 3]  # the leaf used in the top, middle and bottom trees
+CHOSEN = [2, 1, 3]  # the leaf used in the top, middle and bottom trees
+
+
+def TreeLayers():
+    """The three layers of trees and the links between them, without what the bottom layer signs."""
+    chosen = CHOSEN
     body = []
     # Dashed lines: each one-time key in a tree signs the root of a tree in the layer below.
     top_leaf_y = MiniLeafY(LAYER_YS[0]) + 8
@@ -129,21 +134,6 @@ def Hypertree():
         body.append(Line(MiniLeafX(middle_x, i), middle_leaf_y, TREE_XS[i],
                          LAYER_YS[2] - MINI_R - 2, LINE if on_path else FAINT,
                          1.4 if on_path else 1.2, dashed=True))
-    bottom_x = TREE_XS[chosen[1]]
-    bottom_leaf_y = MiniLeafY(LAYER_YS[2]) + 8
-    for i in range(4):
-        on_path = i == chosen[2]
-        x = MiniLeafX(bottom_x, i)
-        fors_x = bottom_x + (i - 1.5) * 44
-        body.append(Line(x, bottom_leaf_y, fors_x, FORS_Y - 10, LINE if on_path else FAINT,
-                         1.4 if on_path else 1.2, dashed=True))
-        if on_path:
-            body.append(Box(fors_x - 17, FORS_Y - 10, 34, 20, SIGNED, LINE, 1.6))
-        else:
-            body.append(Box(fors_x - 15, FORS_Y - 9, 30, 18, "#ffffff", FAINT))
-        body.append(Text(fors_x, FORS_Y + 4, "FORS", size=10,
-                         fill=TEXT if on_path else FAINT))
-
     body += MiniTree(TOP_X, LAYER_YS[0], True, chosen[0])
     for i, x in enumerate(TREE_XS):
         body += MiniTree(x, LAYER_YS[1], i == chosen[0], chosen[1] if i == chosen[0] else None)
@@ -158,12 +148,56 @@ def Hypertree():
                      ("bottom layer", LAYER_YS[2])]:
         body.append(Text(20, y + MINI_LEVEL_GAP + 5, label, anchor="start", style="italic",
                          fill=NODE_TEXT))
+    for i, line in enumerate(["and 12", "more", "trees"]):
+        body.append(Text(TREE_XS[3] + 62, LAYER_YS[2] + 16 + 16 * i, line, anchor="start", size=12,
+                         style="italic", fill=NODE_TEXT))
+    return body
+
+
+def TreeOfTrees():
+    """The bottom layer's keys sign the message's digest, whose bits also pick the path."""
+    body = TreeLayers()
+    digits = [format(i, "02b") for i in CHOSEN]
+    for y, bits, index in zip(LAYER_YS, digits, CHOSEN):
+        body.append(Text(20, y + MINI_LEVEL_GAP + 24, f"digest bits {bits}: key {index}",
+                         anchor="start", size=12, fill=NODE_TEXT))
+    x = MiniLeafX(TREE_XS[CHOSEN[1]], CHOSEN[2])
+    digest_y = 420
+    w, h = 230, 28
+    body.append(Line(x, MiniLeafY(LAYER_YS[2]) + 8, x, digest_y - h / 2, LINE, 1.4, dashed=True))
+    body.append(Box(x - w / 2, digest_y - h / 2, w, h, PUBLIC, LINE, 1.4))
+    body.append(Text(x, digest_y + 5, f"the message's digest: {' '.join(digits)}"))
+    legend_y = 480
+    body += Legend(190, legend_y, [
+        (COMPUTED, LINE, "a tree built for this signature"),
+        ("#ffffff", FAINT, "a tree this signature doesn't need"),
+        (SIGNED, LINE, "the one-time keys that sign, picked by the digest"),
+    ])
+    body.append(Line(190, legend_y + 78, 212, legend_y + 78, LINE, 1.4, dashed=True))
+    body.append(Text(224, legend_y + 82, "a one-time key signs the root of the tree below it, "
+                     "or the digest", anchor="start"))
+    return Svg(WIDTH, legend_y + 104, body)
+
+
+def Hypertree():
+    """The bottom layer's keys sign few-time keys, as in SLH-DSA."""
+    body = TreeLayers()
+    bottom_x = TREE_XS[CHOSEN[1]]
+    bottom_leaf_y = MiniLeafY(LAYER_YS[2]) + 8
+    for i in range(4):
+        on_path = i == CHOSEN[2]
+        x = MiniLeafX(bottom_x, i)
+        fors_x = bottom_x + (i - 1.5) * 44
+        body.append(Line(x, bottom_leaf_y, fors_x, FORS_Y - 10, LINE if on_path else FAINT,
+                         1.4 if on_path else 1.2, dashed=True))
+        if on_path:
+            body.append(Box(fors_x - 17, FORS_Y - 10, 34, 20, SIGNED, LINE, 1.6))
+        else:
+            body.append(Box(fors_x - 15, FORS_Y - 9, 30, 18, "#ffffff", FAINT))
+        body.append(Text(fors_x, FORS_Y + 4, "FORS", size=10,
+                         fill=TEXT if on_path else FAINT))
     body.append(Text(20, FORS_Y + 5, "few-time keys", anchor="start", style="italic",
                      fill=NODE_TEXT))
-    body.append(Text(TREE_XS[3] + 60, LAYER_YS[2] + MINI_LEVEL_GAP + 5, "and 12 more trees",
-                     anchor="start", size=12, style="italic", fill=NODE_TEXT))
-    body.append(Text(TREE_XS[3] + 60, LAYER_YS[2] + MINI_LEVEL_GAP + 21, "at this layer",
-                     anchor="start", size=12, style="italic", fill=NODE_TEXT))
 
     legend_y = 480
     body += Legend(190, legend_y, [
@@ -280,7 +314,7 @@ def Fors():
 
 if __name__ == "__main__":
     out_dir = sys.argv[1]
-    for name, svg in [("slh-hypertree", Hypertree()), ("slh-digest", Digest()),
-                      ("slh-fors", Fors())]:
+    for name, svg in [("tree-of-trees", TreeOfTrees()), ("slh-hypertree", Hypertree()),
+                      ("slh-digest", Digest()), ("slh-fors", Fors())]:
         with open(f"{out_dir}/{name}.svg", "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)
