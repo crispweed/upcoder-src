@@ -25,6 +25,18 @@ def _AddElement(generator, name, text):
     generator.endElement(name)
 
 
+def _AddPreviewImage(generator, image_name):
+    """Media RSS elements, for feed readers that show an image beside a post in their lists. Which of
+    the two a reader looks for varies."""
+    url = '{}/static/image/posts/{}'.format(SITE_URL, image_name)
+    # Loading the posts checks that a preview image is one or the other.
+    image_type = 'image/png' if image_name.lower().endswith('.png') else 'image/jpeg'
+    generator.startElement('media:content', {'url': url, 'medium': 'image', 'type': image_type})
+    generator.endElement('media:content')
+    generator.startElement('media:thumbnail', {'url': url})
+    generator.endElement('media:thumbnail')
+
+
 def _FeedPosts(posts):
     """The most recent posts, leaving out the About the Author page."""
     return [post for post in reversed(posts) if post.id != 0][:_ITEM_COUNT]
@@ -51,7 +63,8 @@ def FeedXml(posts):
     out = io.BytesIO()
     generator = XMLGenerator(out, 'utf-8', short_empty_elements=False)
     generator.startDocument()
-    generator.startElement('rss', {'version': '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom'})
+    generator.startElement('rss', {'version': '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom',
+                                   'xmlns:media': 'http://search.yahoo.com/mrss/'})
     generator.startElement('channel', {})
     _AddElement(generator, 'title', 'Upcoder')
     _AddElement(generator, 'link', FEED_URL)
@@ -69,6 +82,8 @@ def FeedXml(posts):
         _AddElement(generator, 'description', MarkupBody(post.body, SITE_URL, styled=False))
         _AddElement(generator, 'pubDate', _Rfc2822(post.created))
         _AddElement(generator, 'guid', link)
+        if post.preview_image is not None:
+            _AddPreviewImage(generator, post.preview_image)
         generator.endElement('item')
     generator.endElement('channel')
     generator.endElement('rss')

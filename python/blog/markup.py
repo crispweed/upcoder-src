@@ -60,13 +60,41 @@ class _NotesAsQuotesExtension(Extension):
         md.treeprocessors.register(_NotesAsQuotesProcessor(md), 'notes_as_quotes', 12)
 
 
+class _SiteLinksProcessor(Treeprocessor):
+    """Puts a prefix before links to the site's own pages, which posts write from the site's root."""
+
+    def __init__(self, md, url_prefix):
+        super().__init__(md)
+        self.url_prefix_ = url_prefix
+
+    def run(self, root):
+        for link in root.iter('a'):
+            href = link.get('href', '')
+            # Two slashes start a link to another site.
+            if href.startswith('/') and not href.startswith('//'):
+                link.set('href', self.url_prefix_ + href)
+
+
+class _SiteLinksExtension(Extension):
+    def __init__(self, url_prefix):
+        super().__init__()
+        self.url_prefix_ = url_prefix
+
+    def extendMarkdown(self, md):
+        # After inline markup is processed (20), which is what makes the links.
+        md.treeprocessors.register(_SiteLinksProcessor(md, self.url_prefix_), 'site_links', 11)
+
+
 def MarkupBody(text, url_prefix='', styled=True):
-    """HTML for a post body. url_prefix goes before image URLs, for use outside the site. Without
-    styled, the HTML is for showing without the site's style sheet, as feed readers do."""
+    """HTML for a post body. url_prefix goes before the URLs of images and of links to the site's
+    own pages, for use outside the site. Without styled, the HTML is for showing without the site's
+    style sheet, as feed readers do."""
     # Admonitions are boxed notes set apart from the main text, such as a note on a series.
     extensions = ['admonition', 'codehilite', 'fenced_code', 'footnotes', 'toc']
     if not styled:
         extensions.append(_NotesAsQuotesExtension())
+    if url_prefix:
+        extensions.append(_SiteLinksExtension(url_prefix))
     return markdown.markdown(
         _ExpandImageReferences(text, url_prefix),
         extensions=extensions,
