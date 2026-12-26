@@ -1,10 +1,11 @@
-The [last post](/24/merkle-trees-one-key-for-many-signatures/) in
-[this series](/series/4/hash-based-signatures/) ended on a puzzle. We can hash lots of one-time keys
-together into a tree, and publish just its root. But then the signer has to keep count of which keys
-are used, and one slip can be enough for a forger.
+This post builds on two earlier ones, in [a series](/series/4/hash-based-signatures/) where I work
+through the mechanisms behind SLH-DSA. That's a standard for digital signatures based on nothing but a
+hash function, which promises to stay secure even if AI or quantum computers break the signatures most
+of us rely on today.
 
-With a big enough tree we could do without the counter. But that tree would take millions of years
-to build. So how do you publish the root of a tree that's too big to ever build?
+This time we get to one of its main parts, a tree of trees. We'll use it to make a key that can sign as
+many messages as we like, with nothing to keep track of from one signature to the next. The full tree is
+far too big to ever build, but it turns out that we don't need to.
 
 <!-- more -->
 
@@ -14,6 +15,28 @@ to build. So how do you publish the root of a tree that's too big to ever build?
 
     I'm also using Claude to draft the posts, with a lot of reworking and editing to get to something that communicates the subject well and reads cleanly.
     (I think this works out really well. It helps me understand the subject better myself, and the posts end up much better than either Claude or I would have written alone.)
+
+# The story so far
+
+[The first post](/23/the-oldest-digital-signature/) built a signature out of nothing but a hash
+function. The private key is a set of secrets, the public key is made from their hashes, and signing a
+message reveals part of what's secret. The catch is that each key can sign only one message. Signing a
+second reveals more, and can be enough for a forger to sign messages of their own.
+
+[The second post](/24/merkle-trees-one-key-for-many-signatures/) hashed lots of these one-time keys
+together into a *Merkle tree*. The root of the tree is a single, short public key for all of them, and
+each signature includes a short *authentication path*, to show that its one-time key belongs to the tree.
+
+But now the signer has to remember which one-time keys are used. This is called *state*, and it's easy
+to get wrong. Restore a backup, or run two copies of the signer, and the same one-time key can end up
+signing two different messages.
+
+With a big enough tree, we could do without the state, since we could pick keys at random and practically
+never pick the same one twice. But the signer has to build the whole tree to find its root, and for a tree
+that big, that would take millions of years.
+
+So that's the problem for this post: **how do you publish the root of a tree that's too big to ever
+build?**
 
 # Only build the top
 
@@ -82,12 +105,12 @@ the key we arrive at is the one that signs it.
 Two messages arrive at the same key only if their digests match in every bit. And then the key is
 signing the same digest, so it's still only signing one thing.
 
-Now the rule holds everywhere in the tree, and there's nothing to keep track of.
+Now the rule holds everywhere in the tree, without the signer having to remember which keys are used.
 
-# No more counter
+# No more state
 
-The private key is now just the seed, and it never changes. So all the things that were dangerous in
-the last post are safe again. We can restore the key from a backup, use it on two servers at once, or
+The signer has no state left to keep. The private key is now just the seed, and it never changes. So all
+the things that were dangerous in the last post are safe again. We can restore the key from a backup, use it on two servers at once, or
 revert a virtual machine to an old snapshot. Signing the same message will always follow the same path,
 to the same key, and give the same signature.
 

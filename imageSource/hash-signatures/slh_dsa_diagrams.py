@@ -1,4 +1,4 @@
-"""Generates tree-of-trees.svg, for "A Tree of Trees: Signing Without a Counter", and slh-hypertree.svg,
+"""Generates tree-of-trees.svg, for "A Tree of Trees: Signing Without State", and slh-hypertree.svg,
 slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA: Signatures Without State", in the style of the
 Merkle tree diagrams.
 
