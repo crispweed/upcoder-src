@@ -1,5 +1,5 @@
-"""Generates top-tree.svg, tree-of-trees.svg and tree-of-trees-key.svg, for "A Tree of Trees: Signing
-Without State", and slh-hypertree.svg, slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA:
+"""Generates top-tree.svg, tree-of-trees.svg, tree-of-trees-key.svg and shared-tree.svg, for "A Tree
+of Trees: Signing Without State", and slh-hypertree.svg, slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA:
 Signatures Without State", in the style of the Merkle tree diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
@@ -231,7 +231,7 @@ def TreeOfTrees():
     w, h = 170, 28
     body += SigningArrow(x, MiniLeafY(LAYER_YS[2]), x, digest_y - h / 2)
     body.append(Box(x - w / 2, digest_y - h / 2, w, h, "#ffffff", LINE, 1.4))
-    body.append(Text(x, digest_y + 5, "the message's digest"))
+    body.append(Text(x, digest_y + 5, "the message digest"))
     return Svg(WIDTH, digest_y + 32, body)
 
 
@@ -250,6 +250,77 @@ def TreeOfTreesKey():
     body.append(Text(signing_x + 42, row_y + 2, "one-time key signs another root, or the digest",
                      anchor="start"))
     return Svg(WIDTH, y + h + 4, body)
+
+
+# Two signatures whose paths share a middle tree. Trees below the top one are drawn as boxes, naming
+# what they are generated from in place of their structure.
+
+SHARED_TOP_Y = 24
+SHARED_MIDDLE_Y = 156
+SHARED_BOTTOM_Y = 284
+SHARED_DIGEST_Y = 404
+SHARED_SECOND_PATH = [2, 3, 0]
+BOX_TREE_W = 156
+BOX_TREE_H = 58
+BOX_LEAF_SPACING = 32
+SHARED_BAND = "#eaf5ee"
+
+
+def BoxLeafX(cx, i):
+    return cx + (i - 1.5) * BOX_LEAF_SPACING
+
+
+def KeyNumbers(xs, y):
+    return [Text(x, y + 3.5, str(i), size=10) for i, x in enumerate(xs)]
+
+
+def BoxTree(cx, top_y, position):
+    """A generated tree: its root on the top edge of a box, and its one-time keys along the bottom."""
+    leaf_xs = [BoxLeafX(cx, i) for i in range(4)]
+    leaf_y = top_y + BOX_TREE_H
+    body = [Box(cx - BOX_TREE_W / 2, top_y, BOX_TREE_W, BOX_TREE_H, COMPUTED, LINE, 1.4, rx=8),
+            Circle(cx, top_y, MINI_R, COMPUTED),
+            Text(cx, top_y + 29, f"seed + position {position}", size=12.5, weight="bold")]
+    for x in leaf_xs:
+        body.append(Box(x - 8, leaf_y - 8, 16, 16, "#ffffff", LINE, 1.2, rx=2))
+    return body + KeyNumbers(leaf_xs, leaf_y)
+
+
+def SharedPath(cx, path, digest_label):
+    """One signature, from the top tree to the digest. The bottom tree is placed to the side of the
+    middle tree that its key is on, so that the two paths visibly part."""
+    top_key, middle_key, bottom_key = path
+    middle_x = cx + 20
+    bottom_x = middle_x + (middle_key - 1.5) * 36
+    top_leaf_xs = [MiniLeafX(cx, i) for i in range(4)]
+    digest_x = BoxLeafX(bottom_x, bottom_key)
+    w, h = 176, 28
+
+    body = MiniTree(cx, SHARED_TOP_Y, True, fill=BUILT_EARLIER)
+    body += KeyNumbers(top_leaf_xs, MiniLeafY(SHARED_TOP_Y))
+    body.append(Circle(cx, SHARED_TOP_Y, MINI_R + 1, PUBLIC_ROOT, LINE, 1.6))
+    body.append(Text(cx + 16, SHARED_TOP_Y + 5, "root: the public key", size=12, anchor="start"))
+    body += BoxTree(middle_x, SHARED_MIDDLE_Y, f"[{top_key}]")
+    body += BoxTree(bottom_x, SHARED_BOTTOM_Y, f"[{top_key}, {middle_key}]")
+    body += SigningArrow(top_leaf_xs[top_key], MiniLeafY(SHARED_TOP_Y),
+                         middle_x, SHARED_MIDDLE_Y - MINI_R - 2)
+    body += SigningArrow(BoxLeafX(middle_x, middle_key), SHARED_MIDDLE_Y + BOX_TREE_H,
+                         bottom_x, SHARED_BOTTOM_Y - MINI_R - 2)
+    body += SigningArrow(digest_x, SHARED_BOTTOM_Y + BOX_TREE_H, digest_x, SHARED_DIGEST_Y - h / 2)
+    body.append(Box(digest_x - w / 2, SHARED_DIGEST_Y - h / 2, w, h, "#ffffff", LINE, 1.4))
+    body.append(Text(digest_x, SHARED_DIGEST_Y + 5, digest_label))
+    return body
+
+
+def SharedTree():
+    band_y = SHARED_MIDDLE_Y - 20
+    body = SIGNING_MARKERS + [
+        Box(20, band_y, WIDTH - 40, BOX_TREE_H + 40, SHARED_BAND, PATH, 1.4, rx=12)]
+    body += SharedPath(190, CHOSEN, "one message digest")
+    body += SharedPath(590, SHARED_SECOND_PATH, "another message digest")
+    body.append(Text(410, SHARED_MIDDLE_Y + 24, "same seed and position,", size=14, weight="bold"))
+    body.append(Text(410, SHARED_MIDDLE_Y + 43, "so the same root", size=14, weight="bold"))
+    return Svg(WIDTH, SHARED_DIGEST_Y + 30, body)
 
 
 def Hypertree():
@@ -388,7 +459,7 @@ def Fors():
 if __name__ == "__main__":
     out_dir = sys.argv[1]
     for name, svg in [("top-tree", TopTree()), ("tree-of-trees", TreeOfTrees()),
-                      ("tree-of-trees-key", TreeOfTreesKey()),
+                      ("tree-of-trees-key", TreeOfTreesKey()), ("shared-tree", SharedTree()),
                       ("slh-hypertree", Hypertree()), ("slh-digest", Digest()), ("slh-fors", Fors())]:
         with open(f"{out_dir}/{name}.svg", "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)

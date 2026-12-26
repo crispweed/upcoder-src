@@ -152,5 +152,5 @@
   <circle cx="409.0" cy="356.0" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
   <line x1="409.0" y1="369.0" x2="409.0" y2="406.0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#signing-arrow)"/>
   <rect x="324.0" y="406.0" width="170" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.4"/>
-  <text x="409.0" y="425" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">the message's digest</text>
+  <text x="409.0" y="425" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">the message digest</text>
 </svg>

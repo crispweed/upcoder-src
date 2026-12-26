@@ -1,11 +1,14 @@
-This post builds on two earlier ones, in [a series](/series/4/hash-based-signatures/) where I work
-through the mechanisms behind SLH-DSA. That's a standard for digital signatures based on nothing but a
-hash function, which promises to stay secure even if AI or quantum computers break the signatures most
+This post builds on two others in [a series](/series/4/hash-based-signatures/) where I work
+through and try to understand the mechanisms behind SLH-DSA.
+
+SLH-DSA is a standard for digital signatures whose security rests entirely on hash functions.
+That means it should hold up even if AI or quantum computers break the signatures most
 of us rely on today.
 
-This time we get to one of its main parts, a tree of trees. We'll use it to make a key that can sign as
-many messages as we like, with nothing to keep track of from one signature to the next. The full tree is
-far too big to ever build, but it turns out that we don't need to.
+This time we'll be using a tree of trees to make a key that can sign as
+many messages as we like, with no signing state tracked from one signature to the next.
+
+The full tree would be too big to ever build but we set things up so we only need to construct one path through the tree for any signature.
 
 <!-- more -->
 
@@ -18,48 +21,54 @@ far too big to ever build, but it turns out that we don't need to.
 
 # The story so far
 
-[The first post](/23/the-oldest-digital-signature/) built a signature out of nothing but a hash
+In [the first post](/23/the-oldest-digital-signature/) we built a signature out of nothing but a hash
 function. The private key is a set of secrets, the public key is made from their hashes, and signing a
-message reveals part of what's secret. The catch is that each key can sign only one message. Signing a
-second reveals more, and can be enough for a forger to sign messages of their own.
+message reveals part of what's secret. The catch is that each key can sign only one message.
 
-[The second post](/24/merkle-trees-one-key-for-many-signatures/) hashed lots of these one-time keys
-together into a *Merkle tree*. The root of the tree is a single, short public key for all of them, and
+In [the second post](/24/merkle-trees-one-key-for-many-signatures/) we hashed lots of these one-time keys
+together into a *Merkle tree*. The root of the tree gives us a single, short public key for all of them, and
 each signature includes a short *authentication path*, to show that its one-time key belongs to the tree.
 
-But now the signer has to remember which one-time keys are used. This is called *state*, and it's easy
-to get wrong. Restore a backup, or run two copies of the signer, and the same one-time key can end up
-signing two different messages.
+But now the signer has to keep track of some *state* (e.g. a counter) to remember which one-time keys have been used,
+and this makes the resulting signing setup fragile.
+Restore a backup, or run two copies of the signer, and you can end up reusing a one-time key and compromising the mechanism.
 
-With a big enough tree, we could do without the state, since we could pick keys at random and practically
-never pick the same one twice. But the signer has to build the whole tree to find its root, and for a tree
-that big, that would take millions of years.
+With a big enough tree we could do without state, and just pick keys at random.
+But the signer has to build the whole tree to find its root, and for a tree
+big enough for random key selection to be secure, that would take millions of years.
 
-So that's the problem for this post: **how do you publish the root of a tree that's too big to ever
+So the problem for this post is: **how do you publish the root of a tree that's too big to ever
 build?**
 
-# Only build the top
+# One tree to rule them all
 
-Start with a small tree, of the kind we saw in the last post. The diagrams here have just four one-time
-keys in each tree, to keep them readable, but let's say it's really 256:
+Start with a small tree, of the kind we saw in the last post.
 
 %%top-tree.svg|A small Merkle tree, with four one-time keys along the bottom. They are hashed together in
 pairs, up to a single root at the top, which is labelled as the public key.%%
 
-That takes a fraction of a second to build. Its root is our public key, and we can publish it already.
+The trick is to build just this one tree initially,
+in preparation for a larger structure that can be built on demand.
 
-We won't sign messages with the keys in this tree. Instead, each of them will sign the root of *another*
-tree. But we don't need to build those other trees yet, because we can make a one-time key now, and
-decide what to sign with it later.
+This is possible because we can make a one-time key now, and decide what to sign with it later.
 
-# Build the rest when we sign
+So we generate keys for the leaves, and hash up to the root, as described in the previous post.
+The root of this top tree is then our public key, and we can go ahead and publish it.
 
-Some time later, we have a message to sign. That's when we build more trees:
+!!! note "Larger trees"
+
+    The diagrams here show just four one-time
+    keys in each tree, to keep things readable, but imagine there are actually 256.
+
+# Build more on demand
+
+When we come to sign a message, we don't sign the message directly with the keys in the top tree.
+Instead, these keys each sign the root of *another* tree:
 
 - We choose one of the keys in the top tree, build a new tree to go below it, and sign the new tree's
   root with that key.
-- We choose one of the keys in the new tree, and do the same again, for as many layers as we want.
-- When we get to the bottom layer, the key we choose there signs the message's digest.
+- We choose one of the keys in the leaves of the new tree, and do the same again, recursively, for as many layers as we want.
+- When we get to the bottom layer, the key we choose there signs the message digest.
 
 With three layers, it looks like this:
 
@@ -69,7 +78,7 @@ built. Its root is the public key. Each of its one-time keys can sign the root o
 one of four trees in the middle layer, and each of their one-time keys can sign the root of a tree in the
 bottom layer, though only the four trees below one of the middle trees are shown. Red arrows show what is signed, each from a circled
 one-time key to the thing it signs: key 2 in the top tree signs the root of a middle tree, key 1 in
-that tree signs the root of a bottom tree, and key 3 in that tree signs the message's digest. The middle
+that tree signs the root of a bottom tree, and key 3 in that tree signs the message digest. The middle
 and bottom trees on this path are in a second colour, for trees built at signing time. All the other
 trees are drawn faint, as they haven't been built.%%
 
@@ -92,25 +101,45 @@ Each layer we add multiplies the number of keys by 256, so eight layers are enou
 keys. As a single tree, that would take tens of millions of years to build. This way, we build one small
 tree to publish the public key, and a few more each time we sign.
 
-# Isn't that reusing keys?
+# Deterministic trees
 
-There seems to be a problem with this. Every signature goes through the top tree, which has only 256
-keys. After a few hundred signatures, we must have used some of them twice.
+Remember that the keys in all of these trees are *one-time* keys. Each signature reveals some of a key's
+secrets, and signing something *different* reveals more of them. Signing the *same* thing again is fine,
+though. It just gives the same signature, and a forger learns nothing new.
 
-But think about why reusing a one-time key is dangerous. Each signature reveals some of the key's
-secrets, and signing something *different* reveals more of them. Signing the *same* thing again just
-gives the same signature, and a forger learns nothing new.
+So the rule we need to follow is this: **a one-time key must never sign two different things.**
 
-So the rule we really need is this: **a one-time key must never sign two different things.**
+But every signature goes through the top tree, which has only 256 keys. After a few hundred signatures,
+we must have used some of them more than once. That's only safe if the key signs the same root each time,
+so whenever we come back to a position in the tree of trees, we need to build exactly the same tree there.
 
-A key in the top tree only ever signs one thing, the root of the tree below it. As long as that tree
-is always the same, we can use the key as often as we like.
+We can do this by making the trees *deterministic*, with nothing chosen at random when we build them.
+As in the last post, all the secrets come from a single secret seed. To get each one, we hash the seed
+together with the secret's position: which tree it's in, which key in that tree, and which of the key's
+secrets it is.
 
-And we can make sure it is always the same. As in the last post, the one-time keys are all generated
-from a single secret seed. We hash the seed together with a key's position, meaning which layer, which
-tree and which key, to get that key's secrets. So whenever we need a tree, we build it from the seed,
-use it, and throw it away. The next time, we get exactly the same tree, with the same root. That goes for
-the top tree too, so we don't even need to keep that one.
+A tree's own position is just the path that leads to it. If we number the keys in each tree from 0, then
+the tree at position [2] is the one below key 2 in the top tree, and the tree at position [2, 1] is the one
+below key 1 in *that* tree. We know this before we build the tree, and together with the seed it
+determines everything in the tree, right up to the root.
+
+Here are two signatures with paths that start out the same way:
+
+%%shared-tree.svg|Two signatures side by side, each a path down through three layers of trees. The trees
+in the middle and bottom layers are drawn as boxes, each with a root at the top, four one-time keys
+numbered 0 to 3 along the bottom, and a label saying what it is generated from. In both signatures, key 2
+in the top tree signs the root of the middle tree labelled "seed + position 2". A band across both marks
+these two trees with "same seed and position, so the same root". In the first signature, key 1 in that tree signs the root of the
+tree labelled "seed + position 2, 1", where key 3 signs one message digest. In the second, key 3
+signs the root of the tree labelled "seed + position 2, 3", where key 0 signs another message digest.%%
+
+Both go through the tree at position [2]. It's built from the same seed and the same position each time, so
+it has the same root, and key 2 in the top tree signs the same thing twice. After that the paths part.
+Two different keys in the shared tree sign two different roots, and that's fine too.
+
+The message we're signing affects which trees we build, but not what's in them. So we can build each tree
+when we need it, use it, and throw it away. That goes for the top tree too: we don't even need to keep
+that one.
 
 # Let the message choose
 
@@ -120,13 +149,14 @@ messages are all different. How do we make sure that one of these keys never sig
 We could pick a key at random, and make a repeat unlikely. But there's a neater way, which is to
 let the message choose the key.
 
-We sign the message's digest, as always. With SHA-256, that's 256 bits. Take the first 8 bits, a number
+We sign the message digest, as always. With SHA-256, that's 256 bits. Take the first 8 bits, a number
 from 0 to 255, and use it to pick a key in the top tree. That key leads to a tree in the next layer,
 where the next 8 bits pick a key, and so on down. With 32 layers, that uses up the whole digest, and
 the key we arrive at is the one that signs it.
 
-In the diagram above, with only four keys in each tree, two bits are enough to pick one. The path shown
-there is the one for the digest 10 01 11: key 2 in the top tree, counting from 0, then key 1, then key 3.
+In the diagram above, with only four keys in each tree, two bits are enough to pick one. The first path
+shown there is the one for the digest 10 01 11: key 2 in the top tree, then key 1, then key 3. The second
+is the one for 10 11 00.
 
 Two messages arrive at the same key only if their digests match in every bit. And then the key is
 signing the same digest, so it's still only signing one thing.
