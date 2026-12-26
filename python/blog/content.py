@@ -25,6 +25,8 @@ _AFTER_BREAK_FILE = 'after_break.txt'
 
 _PREVIEW_IMAGE_FILE = 'preview_image.txt'
 _PREVIEW_IMAGE_TYPES = ('.png', '.jpg', '.jpeg')
+# Added to an SVG's name, in place of its extension, for the PNG rendered from it.
+_RENDERED_PREVIEW_SUFFIX = '-preview.png'
 
 # A line of its own in post.md, where the front page cuts the post off. As an HTML comment, it
 # shows nothing if it ever reaches a Markdown renderer.
@@ -69,6 +71,8 @@ class Post:
     # File name in static/image/posts of the image shown when a link to the post is shared. None
     # where the post has none.
     preview_image: str | None
+    # The SVG to render that image from. None where the image is a file of its own.
+    preview_image_svg_path: str | None
 
     @property
     def slug(self):
@@ -158,6 +162,28 @@ def _HasBody(post_dir):
             or path.exists(path.join(post_dir, _BEFORE_BREAK_FILE)))
 
 
+def _LoadPreviewImage(site_data_dir, post_dir):
+    """The preview image's file name, and the path of the SVG to render it from, each None where there
+    is none."""
+    name = _ReadOptionalText(path.join(post_dir, _PREVIEW_IMAGE_FILE))
+    if name is None:
+        return None, None
+    name = name.strip()
+    images_dir = path.join(site_data_dir, 'static', 'image', 'posts')
+    image_path = path.join(images_dir, name)
+    assert path.isfile(image_path), 'no preview image at ' + image_path
+    stem, extension = path.splitext(name)
+    if extension.lower() == '.svg':
+        rendered_name = stem + _RENDERED_PREVIEW_SUFFIX
+        # Copying the static files would write over the rendered image.
+        assert not path.exists(path.join(images_dir, rendered_name)), \
+            '{} is rendered from {}, but is also in {}'.format(rendered_name, name, images_dir)
+        return rendered_name, image_path
+    assert extension.lower() in _PREVIEW_IMAGE_TYPES, \
+        'preview image not SVG, PNG or JPEG: ' + image_path
+    return name, None
+
+
 def LoadPosts(site_data_dir, include_unpublished):
     """Posts in order of creation. Unpublished posts are dated now."""
     posts = []
@@ -201,14 +227,7 @@ def LoadPosts(site_data_dir, include_unpublished):
             source_path = None
             before_break = _ReadText(path.join(post_dir, _BEFORE_BREAK_FILE))
             after_break = _ReadText(path.join(post_dir, _AFTER_BREAK_FILE))
-        preview_image = _ReadOptionalText(path.join(post_dir, _PREVIEW_IMAGE_FILE))
-        if preview_image is not None:
-            preview_image = preview_image.strip()
-            image_path = path.join(site_data_dir, 'static', 'image', 'posts', preview_image)
-            assert path.isfile(image_path), 'no preview image at ' + image_path
-            # Sites showing link previews, such as LinkedIn, don't accept SVG.
-            assert path.splitext(preview_image)[1].lower() in _PREVIEW_IMAGE_TYPES, \
-                'preview image not PNG or JPEG: ' + image_path
+        preview_image, preview_image_svg_path = _LoadPreviewImage(site_data_dir, post_dir)
         posts.append(Post(
             id=post_id,
             title=title,
@@ -221,6 +240,7 @@ def LoadPosts(site_data_dir, include_unpublished):
             source_path=source_path,
             signature_path=signature_path if path.exists(signature_path) else None,
             preview_image=preview_image,
+            preview_image_svg_path=preview_image_svg_path,
         ))
     posts.sort(key=lambda post: post.created)
     return posts

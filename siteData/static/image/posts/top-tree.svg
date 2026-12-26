@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="142" viewBox="0 0 800 142">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+  </defs>
+  <rect width="800" height="142" fill="#ffffff"/>
+  <line x1="406.0" y1="96.0" x2="419.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
+  <line x1="432.0" y1="96.0" x2="419.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
+  <line x1="458.0" y1="96.0" x2="471.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
+  <line x1="484.0" y1="96.0" x2="471.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
+  <line x1="419.0" y1="68.0" x2="445.0" y2="40.0" stroke="#444444" stroke-width="1.2"/>
+  <line x1="471.0" y1="68.0" x2="445.0" y2="40.0" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="419.0" cy="68.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="471.0" cy="68.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="445.0" cy="40.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="399.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="425.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="451.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="477.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="438.0" y="33.0" width="14" height="14" rx="7" fill="#7fa3d1" stroke="#444444" stroke-width="1.6"/>
+  <text x="461.0" y="45" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222">root: the public key</text>
+  <text x="445.0" y="126" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555555">one-time keys</text>
+</svg>

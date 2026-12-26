@@ -40,35 +40,57 @@ build?**
 
 # Only build the top
 
-Start with a tree we can build: the one from the last post, with a million one-time keys, which takes
-a minute or so. Its root is our public key.
+Start with a small tree, of the kind we saw in the last post. The diagrams here have just four one-time
+keys in each tree, to keep them readable, but let's say it's really 256:
 
-Now, instead of signing messages with those keys, we use each of them to sign the root of *another*
-tree, with a million keys of its own. The keys in these lower trees are the ones that sign messages.
+%%top-tree.svg|A small Merkle tree, with four one-time keys along the bottom. They are hashed together in
+pairs, up to a single root at the top, which is labelled as the public key.%%
 
-That gives us a million times a million keys, or about 2<sup>40</sup>. As a single tree, that would
-take a couple of years to build. But to publish our public key, we only need the root of the top tree,
-and that still takes a minute. The lower trees can wait until we need them.
+That takes a fraction of a second to build. Its root is our public key, and we can publish it already.
 
-To check a signature, a verifier starts at the bottom. The message's signature leads them to the root of
-a lower tree, as in the last post. A one-time key in the top tree has signed that root, and this second
-signature leads them to the root of the top tree, which is the public key.
+We won't sign messages with the keys in this tree. Instead, each of them will sign the root of *another*
+tree. But we don't need to build those other trees yet, because we can make a one-time key now, and
+decide what to sign with it later.
 
-We can go on adding layers in the same way:
+# Build the rest when we sign
 
-%%tree-of-trees.svg|A tree of trees, with three layers of trees of four one-time keys each. At the top
-is a single tree, whose root is the public key. Each of its one-time keys signs the root of one of four
-trees in the middle layer, and each of their one-time keys signs the root of a tree in the bottom
-layer. One path is highlighted, from the public key down to a one-time key in the bottom layer, which
-signs the message's digest, 10 01 11. The first two bits of the digest pick key 2 in the top tree, the
-next two pick key 1 in the middle tree, and the last two pick key 3 in the bottom tree. Only the three
-trees on this path are built for the signature. The others are drawn faint.%%
+Some time later, we have a message to sign. That's when we build more trees:
 
-The trees don't need to be large. With just 256 keys in each, a tree takes a fraction of a second to
-build, and eight layers are enough for 2<sup>64</sup> keys.
+- We choose one of the keys in the top tree, build a new tree to go below it, and sign the new tree's
+  root with that key.
+- We choose one of the keys in the new tree, and do the same again, for as many layers as we want.
+- When we get to the bottom layer, the key we choose there signs the message's digest.
 
-So that's the answer to the puzzle: the public key is the root of a small tree at the top, and most of the
-rest never gets built at all.
+With three layers, it looks like this:
+
+%%tree-of-trees.svg|A tree of trees, with three layers of trees of four one-time keys each. At the top is
+the same tree as in the last diagram, in the same colour, with a frame around it, labelled as already
+built. Its root is the public key. Each of its one-time keys can sign the root of
+one of four trees in the middle layer, and each of their one-time keys can sign the root of a tree in the
+bottom layer, though only the four trees below one of the middle trees are shown. Red arrows show what is signed, each from a circled
+one-time key to the thing it signs: key 2 in the top tree signs the root of a middle tree, key 1 in
+that tree signs the root of a bottom tree, and key 3 in that tree signs the message's digest. The middle
+and bottom trees on this path are in a second colour, for trees built at signing time. All the other
+trees are drawn faint, as they haven't been built.%%
+
+%%tree-of-trees-key.svg|The key to the diagram. Cream: built now to sign this message. Faint: not needed,
+not yet built. A red circle and arrow: a one-time key signs another root, or the digest.%%
+
+The tree at the top is the one we already had. The other two solid trees are built now, at signing time.
+The faded trees aren't needed for this signature, and if it's the first one we make, they have never been
+built at all.
+
+To check the signature, a verifier starts at the bottom. The signature on the message leads them to the
+root of the bottom tree, as in the last post. The signature on that root leads them to the root of the
+tree above, and so on up to the root of the top tree, which is the public key.
+
+So why couldn't we do this with a single big tree? There, each node is a hash of what's below it, so we
+can't work out the root until everything below it exists. Here, the trees are linked by signatures
+instead, and a signature can be added later.
+
+Each layer we add multiplies the number of keys by 256, so eight layers are enough for 2<sup>64</sup>
+keys. As a single tree, that would take tens of millions of years to build. This way, we build one small
+tree to publish the public key, and a few more each time we sign.
 
 # Isn't that reusing keys?
 
@@ -87,7 +109,8 @@ is always the same, we can use the key as often as we like.
 And we can make sure it is always the same. As in the last post, the one-time keys are all generated
 from a single secret seed. We hash the seed together with a key's position, meaning which layer, which
 tree and which key, to get that key's secrets. So whenever we need a tree, we build it from the seed,
-use it, and throw it away. The next time, we get exactly the same tree, with the same root.
+use it, and throw it away. The next time, we get exactly the same tree, with the same root. That goes for
+the top tree too, so we don't even need to keep that one.
 
 # Let the message choose
 
@@ -101,6 +124,9 @@ We sign the message's digest, as always. With SHA-256, that's 256 bits. Take the
 from 0 to 255, and use it to pick a key in the top tree. That key leads to a tree in the next layer,
 where the next 8 bits pick a key, and so on down. With 32 layers, that uses up the whole digest, and
 the key we arrive at is the one that signs it.
+
+In the diagram above, with only four keys in each tree, two bits are enough to pick one. The path shown
+there is the one for the digest 10 01 11: key 2 in the top tree, counting from 0, then key 1, then key 3.
 
 Two messages arrive at the same key only if their digests match in every bit. And then the key is
 signing the same digest, so it's still only signing one thing.

@@ -85,11 +85,11 @@ title is the one shown on the site, with characters a directory name can't hold 
   `2024-10-27_13.25.00`. **A post without this file is unpublished**: it appears in previews, but
   not on the site. Adding it is what publishes the post.
 - `tagline.txt`, optionally: a subtitle, shown in brackets after the title.
-- `preview_image.txt`, optionally: the name of a PNG or JPEG in `siteData/static/image/posts/`,
+- `preview_image.txt`, optionally: the name of an SVG, PNG or JPEG in `siteData/static/image/posts/`,
   shown where a link to the post is shared, such as on LinkedIn, and given in the feed for readers
   that show an image beside each post. Sites that show link previews don't accept SVG, and show
-  images at about 1.91 to 1, so make one from an SVG diagram with
-  `.venv\Scripts\python.exe python/RenderPreviewImage.py <image.svg> <preview.png>`, which needs
+  images at about 1.91 to 1, so the generator renders an SVG to a PNG of that shape, trimming its
+  blank borders. `name.svg` becomes `name-preview.png`, in the generated site only. This needs
   Microsoft Edge. The shared link's description is the post's first paragraph.
 - `comments.xml`, optionally: archived comments from when the blog had them, shown as they are.
 
@@ -185,3 +185,7 @@ content, converts Markdown and writes the RSS feed.
 - **Package versions are pinned**, since a new version of Markdown or Pygments can change the
   generated HTML. After upgrading one, regenerate and check the diff in the upcoder clone before
   publishing.
+- **Preview images are rendered only when their source changes.** Edge may write different bytes for
+  the same picture on another machine or after an update, so each rendered PNG records a hash of
+  what it was made from, and one already in the output with the right hash is left alone. To render
+  one again regardless, delete it from the output.

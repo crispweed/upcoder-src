@@ -1,6 +1,6 @@
-"""Generates tree-of-trees.svg, for "A Tree of Trees: Signing Without State", and slh-hypertree.svg,
-slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA: Signatures Without State", in the style of the
-Merkle tree diagrams.
+"""Generates top-tree.svg, tree-of-trees.svg and tree-of-trees-key.svg, for "A Tree of Trees: Signing
+Without State", and slh-hypertree.svg, slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA:
+Signatures Without State", in the style of the Merkle tree diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
 
@@ -9,6 +9,7 @@ Run with Python 3 from the repository root, writing over the published images:
 The post's alternative text for each image describes it, so update that with any change here.
 """
 
+import math
 import sys
 
 FONT = 'font-family="Arial, sans-serif"'
@@ -20,6 +21,12 @@ SIGNED = "#f0a040"
 COMPUTED = "#fdf0dc"
 PATH = "#a8d5b5"
 PUBLIC = "#d8e2f0"
+BUILT_EARLIER = "#d8e2f0"
+PUBLIC_ROOT = "#7fa3d1"
+FRAME = "#4a74a8"
+SIGNING = "#c0392b"
+KEY_BACKGROUND = "#f3f6fa"
+KEY_BORDER = "#d5dde8"
 WIDTH = 800
 
 
@@ -87,11 +94,12 @@ def MiniLeafY(top_y):
     return top_y + 2 * MINI_LEVEL_GAP
 
 
-def MiniTree(cx, top_y, computed, chosen_leaf=None):
-    """A tree of four one-time keys, drawn solid if it is computed for the signature, and faint if
-    not, with the one-time key that signs highlighted."""
+def MiniTree(cx, top_y, computed, chosen_leaf=None, fill=COMPUTED):
+    """A tree of four one-time keys, drawn solid if it is computed, and faint if not, with the
+    one-time key that signs highlighted."""
     color = LINE if computed else FAINT
-    fill = COMPUTED if computed else "#ffffff"
+    if not computed:
+        fill = "#ffffff"
     level_xs = [[MiniLeafX(cx, i) for i in range(4)]]
     level_xs.append([(level_xs[0][2 * i] + level_xs[0][2 * i + 1]) / 2 for i in range(2)])
     level_xs.append([cx])
@@ -117,66 +125,131 @@ def MiniTree(cx, top_y, computed, chosen_leaf=None):
 CHOSEN = [2, 1, 3]  # the leaf used in the top, middle and bottom trees
 
 
-def TreeLayers():
-    """The three layers of trees and the links between them, without what the bottom layer signs."""
-    chosen = CHOSEN
-    body = []
-    # Dashed lines: each one-time key in a tree signs the root of a tree in the layer below.
-    top_leaf_y = MiniLeafY(LAYER_YS[0]) + 8
-    for i in range(4):
-        on_path = i == chosen[0]
-        body.append(Line(MiniLeafX(TOP_X, i), top_leaf_y, TREE_XS[i], LAYER_YS[1] - MINI_R - 2,
-                         LINE if on_path else FAINT, 1.4 if on_path else 1.2, dashed=True))
-    middle_x = TREE_XS[chosen[0]]
-    middle_leaf_y = MiniLeafY(LAYER_YS[1]) + 8
-    for i in range(4):
-        on_path = i == chosen[1]
-        body.append(Line(MiniLeafX(middle_x, i), middle_leaf_y, TREE_XS[i],
-                         LAYER_YS[2] - MINI_R - 2, LINE if on_path else FAINT,
-                         1.4 if on_path else 1.2, dashed=True))
-    body += MiniTree(TOP_X, LAYER_YS[0], True, chosen[0])
-    for i, x in enumerate(TREE_XS):
-        body += MiniTree(x, LAYER_YS[1], i == chosen[0], chosen[1] if i == chosen[0] else None)
-    for i, x in enumerate(TREE_XS):
-        body += MiniTree(x, LAYER_YS[2], i == chosen[1], chosen[2] if i == chosen[1] else None)
+def PublicRoot(fill):
+    return [Box(TOP_X - MINI_R - 1, LAYER_YS[0] - MINI_R - 1, 2 * MINI_R + 2, 2 * MINI_R + 2,
+                fill, LINE, 1.6, rx=7),
+            Text(TOP_X + 16, LAYER_YS[0] + 5, "root: the public key", anchor="start",
+                 weight="bold")]
 
-    body.append(Box(TOP_X - MINI_R - 1, LAYER_YS[0] - MINI_R - 1, 2 * MINI_R + 2, 2 * MINI_R + 2,
-                    PUBLIC, LINE, 1.6, rx=7))
-    body.append(Text(TOP_X + 16, LAYER_YS[0] + 5, "root: the public key", anchor="start",
-                     weight="bold"))
+
+SIGNING_RING_R = 13
+
+
+def SigningMarker(name, color):
+    return (f'  <defs>\n    <marker id="{name}" viewBox="0 0 10 10" refX="9" refY="5" '
+            'markerWidth="6" markerHeight="6" orient="auto">\n'
+            f'      <path d="M 0 0 L 10 5 L 0 10 z" fill="{color}"/>\n    </marker>\n  </defs>')
+
+
+SIGNING_MARKERS = [SigningMarker("signing-arrow", SIGNING), SigningMarker("faint-arrow", FAINT)]
+
+
+def SigningArrow(key_x, key_y, x, y, ring_r=SIGNING_RING_R, signs=True):
+    """A ring around a one-time key, and an arrow from it to what the key signs. The colour sets signing
+    apart from the plain lines within a tree, which are hashing. If the key doesn't sign here, the arrow
+    is faint, and starts where it would with a ring, but the ring is left out. Needs SIGNING_MARKERS in
+    the image."""
+    length = math.hypot(x - key_x, y - key_y)
+    start_x = key_x + (x - key_x) * ring_r / length
+    start_y = key_y + (y - key_y) * ring_r / length
+    color, width, marker = ((SIGNING, 1.8, "signing-arrow") if signs else
+                            (FAINT, 1.4, "faint-arrow"))
+    body = [Circle(key_x, key_y, ring_r, "none", SIGNING, 2.2)] if signs else []
+    body.append(f'  <line x1="{start_x:.1f}" y1="{start_y:.1f}" x2="{x:.1f}" y2="{y:.1f}" '
+                f'stroke="{color}" stroke-width="{width}" stroke-dasharray="5 4" '
+                f'marker-end="url(#{marker})"/>')
+    return body
+
+
+def SigningArrows(tree_x, layer):
+    """The arrows from each key of a tree to the roots of the trees in the layer below."""
+    body = []
+    for i in range(4):
+        body += SigningArrow(MiniLeafX(tree_x, i), MiniLeafY(LAYER_YS[layer]),
+                             TREE_XS[i], LAYER_YS[layer + 1] - MINI_R - 2, signs=i == CHOSEN[layer])
+    return body
+
+
+def TreeLinks():
+    """Dashed lines: each one-time key in a tree signs the root of a tree in the layer below."""
+    body = []
+    for layer, tree_x in [(0, TOP_X), (1, TREE_XS[CHOSEN[0]])]:
+        for i in range(4):
+            on_path = i == CHOSEN[layer]
+            body.append(Line(MiniLeafX(tree_x, i), MiniLeafY(LAYER_YS[layer]) + 8, TREE_XS[i],
+                             LAYER_YS[layer + 1] - MINI_R - 2, LINE if on_path else FAINT,
+                             1.4 if on_path else 1.2, dashed=True))
+    return body
+
+
+def TreeLayers(top_fill=COMPUTED, root_fill=PUBLIC, signing_arrows=False):
+    """The three layers of trees and the links between them, without what the bottom layer signs. The
+    links are plain lines from highlighted keys, or signing arrows, which need SIGNING_MARKERS."""
+    chosen = CHOSEN
+    marked = [None] * 3 if signing_arrows else chosen
+    if signing_arrows:
+        body = SigningArrows(TOP_X, 0) + SigningArrows(TREE_XS[chosen[0]], 1)
+    else:
+        body = TreeLinks()
+    body += MiniTree(TOP_X, LAYER_YS[0], True, marked[0], top_fill)
+    for i, x in enumerate(TREE_XS):
+        body += MiniTree(x, LAYER_YS[1], i == chosen[0], marked[1] if i == chosen[0] else None)
+    for i, x in enumerate(TREE_XS):
+        body += MiniTree(x, LAYER_YS[2], i == chosen[1], marked[2] if i == chosen[1] else None)
+
+    body += PublicRoot(root_fill)
     for label, y in [("top layer", LAYER_YS[0]), ("middle layer", LAYER_YS[1]),
                      ("bottom layer", LAYER_YS[2])]:
         body.append(Text(20, y + MINI_LEVEL_GAP + 5, label, anchor="start", style="italic",
                          fill=NODE_TEXT))
-    for i, line in enumerate(["and 12", "more", "trees"]):
-        body.append(Text(TREE_XS[3] + 62, LAYER_YS[2] + 16 + 16 * i, line, anchor="start", size=12,
-                         style="italic", fill=NODE_TEXT))
     return body
 
 
+def TopTree():
+    """The top tree alone, as built to make the key. It is drawn as it is in the tree of trees, so that
+    the reader recognises it there."""
+    body = MiniTree(TOP_X, LAYER_YS[0], True, fill=BUILT_EARLIER)
+    body += PublicRoot(PUBLIC_ROOT)
+    body.append(Text(TOP_X, MiniLeafY(LAYER_YS[0]) + 30, "one-time keys", size=12, style="italic",
+                     fill=NODE_TEXT))
+    return Svg(WIDTH, MiniLeafY(LAYER_YS[0]) + 46, body)
+
+
 def TreeOfTrees():
-    """The bottom layer's keys sign the message's digest, whose bits also pick the path."""
-    body = TreeLayers()
-    digits = [format(i, "02b") for i in CHOSEN]
-    for y, bits, index in zip(LAYER_YS, digits, CHOSEN):
-        body.append(Text(20, y + MINI_LEVEL_GAP + 24, f"digest bits {bits}: key {index}",
-                         anchor="start", size=12, fill=NODE_TEXT))
+    """The first signature: the top tree is already built, and one tree in each layer below is built
+    to sign. The bottom layer's key signs the message's digest."""
+    frame_w = 330
+    frame_y = LAYER_YS[0] - 22
+    body = SIGNING_MARKERS + [
+        Box(TOP_X - frame_w / 2, frame_y, frame_w, MiniLeafY(LAYER_YS[0]) + 18 - frame_y,
+            "#ffffff", FRAME, 2, rx=12)]
+    body += TreeLayers(top_fill=BUILT_EARLIER, root_fill=PUBLIC_ROOT, signing_arrows=True)
+    body.append(Text(TOP_X + frame_w / 2 + 14, LAYER_YS[0] + MINI_LEVEL_GAP + 5, "already built",
+                     anchor="start", weight="bold", fill=FRAME))
     x = MiniLeafX(TREE_XS[CHOSEN[1]], CHOSEN[2])
     digest_y = 420
-    w, h = 230, 28
-    body.append(Line(x, MiniLeafY(LAYER_YS[2]) + 8, x, digest_y - h / 2, LINE, 1.4, dashed=True))
-    body.append(Box(x - w / 2, digest_y - h / 2, w, h, PUBLIC, LINE, 1.4))
-    body.append(Text(x, digest_y + 5, f"the message's digest: {' '.join(digits)}"))
-    legend_y = 480
-    body += Legend(190, legend_y, [
-        (COMPUTED, LINE, "a tree built for this signature"),
-        ("#ffffff", FAINT, "a tree this signature doesn't need"),
-        (SIGNED, LINE, "the one-time keys that sign, picked by the digest"),
+    w, h = 170, 28
+    body += SigningArrow(x, MiniLeafY(LAYER_YS[2]), x, digest_y - h / 2)
+    body.append(Box(x - w / 2, digest_y - h / 2, w, h, "#ffffff", LINE, 1.4))
+    body.append(Text(x, digest_y + 5, "the message's digest"))
+    return Svg(WIDTH, digest_y + 32, body)
+
+
+def TreeOfTreesKey():
+    """The key to the tree of trees, as an image of its own, so that a preview image made from the
+    diagram doesn't include it."""
+    x, y, w, h = 80, 4, 640, 68
+    row_y = y + 24
+    body = SIGNING_MARKERS + [Box(x, y, w, h, KEY_BACKGROUND, KEY_BORDER, 1, rx=8)]
+    body += Legend(x + 24, row_y, [
+        (COMPUTED, LINE, "built now to sign this message"),
+        ("#ffffff", FAINT, "not needed, not yet built"),
     ])
-    body.append(Line(190, legend_y + 78, 212, legend_y + 78, LINE, 1.4, dashed=True))
-    body.append(Text(224, legend_y + 82, "a one-time key signs the root of the tree below it, "
-                     "or the digest", anchor="start"))
-    return Svg(WIDTH, legend_y + 104, body)
+    signing_x, signing_y = x + 300, row_y - 3
+    body += SigningArrow(signing_x, signing_y, signing_x + 32, signing_y, ring_r=7)
+    body.append(Text(signing_x + 42, row_y + 2, "one-time key signs another root, or the digest",
+                     anchor="start"))
+    return Svg(WIDTH, y + h + 4, body)
 
 
 def Hypertree():
@@ -314,7 +387,8 @@ def Fors():
 
 if __name__ == "__main__":
     out_dir = sys.argv[1]
-    for name, svg in [("tree-of-trees", TreeOfTrees()), ("slh-hypertree", Hypertree()),
-                      ("slh-digest", Digest()), ("slh-fors", Fors())]:
+    for name, svg in [("top-tree", TopTree()), ("tree-of-trees", TreeOfTrees()),
+                      ("tree-of-trees-key", TreeOfTreesKey()),
+                      ("slh-hypertree", Hypertree()), ("slh-digest", Digest()), ("slh-fors", Fors())]:
         with open(f"{out_dir}/{name}.svg", "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)

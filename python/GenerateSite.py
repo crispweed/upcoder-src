@@ -16,6 +16,7 @@ from markupsafe import Markup
 from blog.content import LoadBlogRoll, LoadPosts, LoadSeries
 from blog.feed import SITE_URL, FeedPreviewHtml, FeedXml
 from blog.markup import MarkupBody, PlainTextSummary
+from blog.preview_image import UpdatePreviewImage
 
 REPO_ROOT = path.dirname(path.dirname(path.abspath(__file__)))
 SITE_DATA_DIR = path.join(REPO_ROOT, 'siteData')
@@ -117,6 +118,10 @@ def Generate(output_dir, include_unpublished):
         _WriteFile(path.join(output_dir, 'feed-preview.html'), FeedPreviewHtml(posts))
     shutil.copytree(path.join(SITE_DATA_DIR, 'static'), path.join(output_dir, 'static'),
                     dirs_exist_ok=True)
+    for post in posts:
+        if post.preview_image_svg_path is not None:
+            UpdatePreviewImage(post.preview_image_svg_path,
+                               path.join(output_dir, 'static', 'image', 'posts', post.preview_image))
 
 
 def Main():

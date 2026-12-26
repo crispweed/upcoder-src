@@ -1,31 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="584" viewBox="0 0 800 584">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="452" viewBox="0 0 800 452">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
     </marker>
   </defs>
-  <rect width="800" height="584" fill="#ffffff"/>
-  <line x1="406.0" y1="104.0" x2="220.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="432.0" y1="104.0" x2="370.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="458.0" y1="104.0" x2="520.0" y2="162.0" stroke="#444444" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <line x1="484.0" y1="104.0" x2="670.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="481.0" y1="234.0" x2="220.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="507.0" y1="234.0" x2="370.0" y2="292.0" stroke="#444444" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <line x1="533.0" y1="234.0" x2="520.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="559.0" y1="234.0" x2="670.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect width="800" height="452" fill="#ffffff"/>
+  <defs>
+    <marker id="signing-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <defs>
+    <marker id="faint-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#bbbbbb"/>
+    </marker>
+  </defs>
+  <rect x="280.0" y="18.0" width="330" height="96" rx="12" fill="#ffffff" stroke="#4a74a8" stroke-width="2"/>
+  <line x1="393.7" y1="100.3" x2="220.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
+  <line x1="423.1" y1="105.5" x2="370.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
+  <circle cx="458.0" cy="96.0" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="466.9" y1="105.5" x2="520.0" y2="162.0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#signing-arrow)"/>
+  <line x1="496.3" y1="100.3" x2="670.0" y2="162.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
+  <line x1="468.4" y1="229.2" x2="220.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
+  <circle cx="507.0" cy="226.0" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="495.3" y1="231.6" x2="370.0" y2="292.0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#signing-arrow)"/>
+  <line x1="530.5" y1="238.8" x2="520.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
+  <line x1="570.2" y1="232.6" x2="670.0" y2="292.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#faint-arrow)"/>
   <line x1="406.0" y1="96.0" x2="419.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
   <line x1="432.0" y1="96.0" x2="419.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
   <line x1="458.0" y1="96.0" x2="471.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
   <line x1="484.0" y1="96.0" x2="471.0" y2="68.0" stroke="#444444" stroke-width="1.2"/>
   <line x1="419.0" y1="68.0" x2="445.0" y2="40.0" stroke="#444444" stroke-width="1.2"/>
   <line x1="471.0" y1="68.0" x2="445.0" y2="40.0" stroke="#444444" stroke-width="1.2"/>
-  <circle cx="419.0" cy="68.0" r="6" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <circle cx="471.0" cy="68.0" r="6" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <circle cx="445.0" cy="40.0" r="6" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <rect x="399.0" y="89.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <rect x="425.0" y="89.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <rect x="450.0" y="88.0" width="16" height="16" rx="2" fill="#f0a040" stroke="#444444" stroke-width="1.6"/>
-  <rect x="477.0" y="89.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="419.0" cy="68.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="471.0" cy="68.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <circle cx="445.0" cy="40.0" r="6" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="399.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="425.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="451.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
+  <rect x="477.0" y="89.0" width="14" height="14" rx="2" fill="#d8e2f0" stroke="#444444" stroke-width="1.2"/>
   <line x1="181.0" y1="226.0" x2="194.0" y2="198.0" stroke="#bbbbbb" stroke-width="1.2"/>
   <line x1="207.0" y1="226.0" x2="194.0" y2="198.0" stroke="#bbbbbb" stroke-width="1.2"/>
   <line x1="233.0" y1="226.0" x2="246.0" y2="198.0" stroke="#bbbbbb" stroke-width="1.2"/>
@@ -62,7 +75,7 @@
   <circle cx="546.0" cy="198.0" r="6" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <circle cx="520.0" cy="170.0" r="6" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <rect x="474.0" y="219.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <rect x="499.0" y="218.0" width="16" height="16" rx="2" fill="#f0a040" stroke="#444444" stroke-width="1.6"/>
+  <rect x="500.0" y="219.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <rect x="526.0" y="219.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <rect x="552.0" y="219.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <line x1="631.0" y1="226.0" x2="644.0" y2="198.0" stroke="#bbbbbb" stroke-width="1.2"/>
@@ -103,7 +116,7 @@
   <rect x="324.0" y="349.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <rect x="350.0" y="349.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <rect x="376.0" y="349.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
-  <rect x="401.0" y="348.0" width="16" height="16" rx="2" fill="#f0a040" stroke="#444444" stroke-width="1.6"/>
+  <rect x="402.0" y="349.0" width="14" height="14" rx="2" fill="#fdf0dc" stroke="#444444" stroke-width="1.2"/>
   <line x1="481.0" y1="356.0" x2="494.0" y2="328.0" stroke="#bbbbbb" stroke-width="1.2"/>
   <line x1="507.0" y1="356.0" x2="494.0" y2="328.0" stroke="#bbbbbb" stroke-width="1.2"/>
   <line x1="533.0" y1="356.0" x2="546.0" y2="328.0" stroke="#bbbbbb" stroke-width="1.2"/>
@@ -130,26 +143,14 @@
   <rect x="650.0" y="349.0" width="14" height="14" rx="2" fill="#ffffff" stroke="#bbbbbb" stroke-width="1.2"/>
   <rect x="676.0" y="349.0" width="14" height="14" rx="2" fill="#ffffff" stroke="#bbbbbb" stroke-width="1.2"/>
   <rect x="702.0" y="349.0" width="14" height="14" rx="2" fill="#ffffff" stroke="#bbbbbb" stroke-width="1.2"/>
-  <rect x="438.0" y="33.0" width="14" height="14" rx="7" fill="#d8e2f0" stroke="#444444" stroke-width="1.6"/>
+  <rect x="438.0" y="33.0" width="14" height="14" rx="7" fill="#7fa3d1" stroke="#444444" stroke-width="1.6"/>
   <text x="461.0" y="45" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222">root: the public key</text>
   <text x="20" y="73" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">top layer</text>
   <text x="20" y="203" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">middle layer</text>
   <text x="20" y="333" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">bottom layer</text>
-  <text x="732" y="316" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">and 12</text>
-  <text x="732" y="332" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">more</text>
-  <text x="732" y="348" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#555555">trees</text>
-  <text x="20" y="92" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">digest bits 10: key 2</text>
-  <text x="20" y="222" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">digest bits 01: key 1</text>
-  <text x="20" y="352" font-family="Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555555">digest bits 11: key 3</text>
-  <line x1="409.0" y1="364.0" x2="409.0" y2="406.0" stroke="#444444" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="294.0" y="406.0" width="230" height="28" rx="3" fill="#d8e2f0" stroke="#444444" stroke-width="1.4"/>
-  <text x="409.0" y="425" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">the message's digest: 10 01 11</text>
-  <rect x="190.0" y="469.0" width="22" height="16" rx="3" fill="#fdf0dc" stroke="#444444" stroke-width="1"/>
-  <text x="224" y="482" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">a tree built for this signature</text>
-  <rect x="190.0" y="495.0" width="22" height="16" rx="3" fill="#ffffff" stroke="#bbbbbb" stroke-width="1"/>
-  <text x="224" y="508" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">a tree this signature doesn't need</text>
-  <rect x="190.0" y="521.0" width="22" height="16" rx="3" fill="#f0a040" stroke="#444444" stroke-width="1"/>
-  <text x="224" y="534" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">the one-time keys that sign, picked by the digest</text>
-  <line x1="190.0" y1="558.0" x2="212.0" y2="558.0" stroke="#444444" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="224" y="562" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222">a one-time key signs the root of the tree below it, or the digest</text>
+  <text x="624.0" y="73" font-family="Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" font-style="normal" fill="#4a74a8">already built</text>
+  <circle cx="409.0" cy="356.0" r="13" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <line x1="409.0" y1="369.0" x2="409.0" y2="406.0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#signing-arrow)"/>
+  <rect x="324.0" y="406.0" width="170" height="28" rx="3" fill="#ffffff" stroke="#444444" stroke-width="1.4"/>
+  <text x="409.0" y="425" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222">the message's digest</text>
 </svg>
