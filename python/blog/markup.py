@@ -2,8 +2,11 @@
 
 import html
 import re
+import xml.etree.ElementTree as etree
 
 import markdown
+from markdown.extensions import Extension
+from markdown.treeprocessors import Treeprocessor
 
 # Posts refer to an image in static/image/posts by its file name between double percent signs,
 # optionally followed by '|' and a description of the image, as its alternative text. The
@@ -24,12 +27,49 @@ def _ExpandImageReferences(text, url_prefix):
     return _IMAGE_REFERENCE.sub(Replace, text)
 
 
-def MarkupBody(text, url_prefix=''):
-    """HTML for a post body. url_prefix goes before image URLs, for use outside the site."""
+class _NotesAsQuotesProcessor(Treeprocessor):
+    """Turns boxed notes into block quotes, with the kind of note and its title in bold."""
+
+    def run(self, root):
+        for note in root.iter('div'):
+            classes = note.get('class', '').split()
+            if 'admonition' not in classes:
+                continue
+            kind = classes[1].capitalize()
+            note.tag = 'blockquote'
+            del note.attrib['class']
+            title = note.find("p[@class='admonition-title']")
+            if title is None:
+                continue
+            del title.attrib['class']
+            strong = etree.Element('strong')
+            # A note written without a title has its kind as the title.
+            label = 'Side note' if kind == 'Note' else kind
+            strong.text = label if title.text == kind else '{}: {}'.format(label, title.text or '')
+            strong.extend(list(title))
+            for child in list(title):
+                title.remove(child)
+            title.text = None
+            title.append(strong)
+
+
+class _NotesAsQuotesExtension(Extension):
+    def extendMarkdown(self, md):
+        # After inline markup is processed (20), so that a title's own markup is kept, and before
+        # the output is laid out in lines (10).
+        md.treeprocessors.register(_NotesAsQuotesProcessor(md), 'notes_as_quotes', 12)
+
+
+def MarkupBody(text, url_prefix='', styled=True):
+    """HTML for a post body. url_prefix goes before image URLs, for use outside the site. Without
+    styled, the HTML is for showing without the site's style sheet, as feed readers do."""
+    # Admonitions are boxed notes set apart from the main text, such as a note on a series.
+    extensions = ['admonition', 'codehilite', 'fenced_code', 'footnotes', 'toc']
+    if not styled:
+        extensions.append(_NotesAsQuotesExtension())
     return markdown.markdown(
         _ExpandImageReferences(text, url_prefix),
-        # Admonitions are boxed notes set apart from the main text, such as a note on a series.
-        extensions=['admonition', 'codehilite', 'fenced_code', 'footnotes', 'toc'],
+        extensions=extensions,
         extension_configs={
             # In brackets, as in older posts' hand-written footnotes.
             'footnotes': {'SUPERSCRIPT_TEXT': '[{}]'},

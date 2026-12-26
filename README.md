@@ -48,7 +48,9 @@ title is the one shown on the site, with characters a directory name can't hold 
 
   A note set apart from the main text in a box, such as one about the series a post belongs to,
   is written as an admonition: a line `!!! note "Title"`, followed by the note's paragraphs
-  indented by four spaces. The note ends at the first line that isn't indented.
+  indented by four spaces. The note ends at the first line that isn't indented. Feed readers don't
+  load the site's CSS, so in the feed a note is a block quote instead, starting "Side note: Title"
+  in bold.
 
   A footnote, such as for a source, is a reference `[^name]` in the text, and a paragraph starting
   `[^name]:` at the end of the file, with any further lines indented by four spaces. The page
@@ -114,6 +116,11 @@ While it runs, it regenerates the preview within a second or so of any change in
 refreshing a page shows the change. It tells the browser not to cache anything, so a plain refresh
 shows changed images too. A change to the generator's own code needs a restart. If generating
 fails, it prints the error and goes on serving the last preview.
+
+To see roughly how posts look in a feed reader, browse to
+`http://localhost:8006/feed-preview.html`. It shows the unpublished posts, then the
+posts in the published feed, without the site's CSS. It is made only for previews. Feed readers
+each add their own styling, so the real thing varies.
 
 To generate the preview without serving it:
 

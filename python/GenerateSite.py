@@ -14,7 +14,7 @@ import jinja2
 from markupsafe import Markup
 
 from blog.content import LoadBlogRoll, LoadPosts, LoadSeries
-from blog.feed import SITE_URL, FeedXml
+from blog.feed import SITE_URL, FeedPreviewHtml, FeedXml
 from blog.markup import MarkupBody, PlainTextSummary
 
 REPO_ROOT = path.dirname(path.dirname(path.abspath(__file__)))
@@ -113,6 +113,8 @@ def Generate(output_dir, include_unpublished):
     _WriteFile(path.join(output_dir, 'index.html'), page)
 
     _WriteFile(path.join(output_dir, 'feed'), FeedXml(posts))
+    if include_unpublished:
+        _WriteFile(path.join(output_dir, 'feed-preview.html'), FeedPreviewHtml(posts))
     shutil.copytree(path.join(SITE_DATA_DIR, 'static'), path.join(output_dir, 'static'),
                     dirs_exist_ok=True)
 
