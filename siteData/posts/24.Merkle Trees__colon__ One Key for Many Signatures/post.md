@@ -124,12 +124,11 @@ building it, how can we know its root? And without its root, we have no public k
 
 # Next
 
-That's the puzzle for the next post: **how do you publish the root of a tree that's too big to ever
-build?**
+That's the puzzle for the next post,
+[A Tree of Trees: Signing Without State](/25/a-tree-of-trees-signing-without-state/): **how do you
+publish the root of a tree that's too big to ever build?**
 
 SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] does exactly that.
-
-(To catch the next post when it comes out, you could follow my [RSS Feed](/feed).)
 
 [Discussion on Hacker News](https://news.ycombinator.com/item?id=50990518).
 
