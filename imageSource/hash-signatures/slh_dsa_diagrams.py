@@ -1,7 +1,7 @@
 """Generates top-tree.svg, tree-of-trees.svg, tree-of-trees-key.svg and shared-tree.svg, for "A Tree
-of Trees: Signing Without State", and slh-fors-share.svg, slh-fors-repeat.svg, slh-fors.svg and
-slh-tree-of-trees.svg, for "Few-Time Signatures: Keys That Survive Reuse", in the style of the Merkle
-tree diagrams.
+of Trees: Signing Without State"; slh-fors-share.svg, slh-fors-repeat.svg and slh-fors.svg, for
+"Surviving Key Reuse with a Forest of Secrets"; and slh-tree-of-trees.svg, for "SLH-DSA: Putting It All
+Together". They are in the style of the Merkle tree diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
 
@@ -332,8 +332,7 @@ def SharedTree():
     return Svg(WIDTH, SHARED_DIGEST_Y + 30, body)
 
 
-# A few-time signature: three trees of eight secrets, a small stand-in for SLH-DSA-SHAKE-128s's 14 trees
-# of 4,096.
+# A few-time signature: three trees of eight secrets, a small stand-in for the post's 16 trees of 65,536.
 
 FORS_TREES_X = [150, 400, 650]
 FORS_LEAF_SPACING = 30
@@ -387,11 +386,7 @@ def ForsTree(cx, revealed):
 def Fors():
     revealed = [5, 3, 6]
     pk_w, pk_h = 150, 30
-    key_x = 150
-    body = SIGNING_MARKERS + [Box(key_x - 8, FORS_PK_Y - 8, 16, 16, COMPUTED, LINE, 1.2, rx=2)]
-    body += SigningArrow(key_x, FORS_PK_Y, 400 - pk_w / 2 - 2, FORS_PK_Y)
-    body.append(Text(key_x - 22, FORS_PK_Y - 2, "one-time key", size=12, anchor="end"))
-    body.append(Text(key_x - 22, FORS_PK_Y + 13, "in the bottom layer", size=12, anchor="end"))
+    body = []
     for cx in FORS_TREES_X:
         body.append(Line(cx, FORS_LEVEL_YS[3] - FORS_R, 400 + (cx - 400) * 0.3,
                          FORS_PK_Y + pk_h / 2 + 2, LINE, 1.2, arrow=True))
@@ -408,29 +403,33 @@ def Fors():
     return Svg(WIDTH, legend_y + 70, body)
 
 
-# The same 12 bits of digest, signed with Lamport's pairs of secrets and with one FORS set, drawn with
-# all of its secrets.
+# The same 16 bits of digest, signed with Lamport's pairs of secrets and with one FORS set. All of the
+# set's secrets are drawn to scale, too small to make out, with a few of them magnified below.
 
-SHARE_BITS = "101100100110"  # starts like the digest in the Lamport diagram
-SHARE_BIT_XS = [400 + (i - 5.5) * 54 for i in range(len(SHARE_BITS))]
-GRID_COLUMNS = 128
+SHARE_BITS = "1011001001100101"  # starts like the digest in the Lamport diagram
+SHARE_BIT_XS = [400 + (i - (len(SHARE_BITS) - 1) / 2) * 41 for i in range(len(SHARE_BITS))]
+GRID_COLUMNS = 512
 GRID_ROWS = 2 ** len(SHARE_BITS) // GRID_COLUMNS
-GRID_CELL = 5
+GRID_CELL = 1.25
+ZOOM_COLUMNS = 15
+ZOOM_ROWS = 5
+ZOOM_CELL = 18
 
 
 def ShareBits(y):
     return [Text(x, y, bit, size=15, weight="bold") for x, bit in zip(SHARE_BIT_XS, SHARE_BITS)]
 
 
-def SecretGrid(x0, y0):
-    w, h = GRID_COLUMNS * GRID_CELL, GRID_ROWS * GRID_CELL
-    lines = [f"M{x0 + i * GRID_CELL} {y0}v{h}" for i in range(GRID_COLUMNS + 1)]
-    lines += [f"M{x0} {y0 + i * GRID_CELL}h{w}" for i in range(GRID_ROWS + 1)]
-    return f'  <path d="{"".join(lines)}" fill="none" stroke="{FAINT}" stroke-width="0.7"/>'
+def GridLines(x0, y0, columns, rows, cell, width):
+    lines = [f"M{x0 + i * cell:g} {y0:g}v{rows * cell:g}" for i in range(columns + 1)]
+    lines += [f"M{x0:g} {y0 + i * cell:g}h{columns * cell:g}" for i in range(rows + 1)]
+    return f'  <path d="{"".join(lines)}" fill="none" stroke="{FAINT}" stroke-width="{width}"/>'
 
 
 def ForsShare():
-    left = 400 - GRID_COLUMNS * GRID_CELL // 2
+    grid_w, grid_h = GRID_COLUMNS * GRID_CELL, GRID_ROWS * GRID_CELL
+    left = 400 - grid_w / 2
+    count = len(SHARE_BITS)
     body = [Text(left, 26, "Lamport: a pair of secrets for each bit", size=15, anchor="start",
                  weight="bold")]
     body += ShareBits(56)
@@ -441,27 +440,40 @@ def ForsShare():
             body.append(Box(x - 13, y - 9, 26, 18, SIGNED if revealed else "#ffffff",
                             LINE if revealed else FAINT, 1.2, rx=2))
             body.append(Text(x, y + 4, value, size=11, fill=TEXT if revealed else NODE_TEXT))
-    body.append(Text(400, 138, "reveals 12 secrets out of 24"))
+    body.append(Text(400, 138, f"reveals {count} secrets out of {2 * count}"))
     body.append(Line(20, 158, WIDTH - 20, 158, FAINT, 1.2))
 
-    body.append(Text(left, 188, "FORS: one set of 4,096 secrets for all 12 bits", size=15,
+    body.append(Text(left, 188, f"FORS: one set of {2 ** count:,} secrets for all {count} bits", size=15,
                      anchor="start", weight="bold"))
     body += ShareBits(218)
     x1, x2, y = SHARE_BIT_XS[0] - 10, SHARE_BIT_XS[-1] + 10, 230
     body += [Line(x1, y, x2, y, LINE, 1.2), Line(x1, y, x1, y - 6, LINE, 1.2),
              Line(x2, y, x2, y - 6, LINE, 1.2)]
     number = int(SHARE_BITS, 2)
-    number_y, grid_y = 250, 264
-    body.append(Text(400, number_y, f"the number {number:,}"))
-    body.append(SecretGrid(left, grid_y))
+    grid_y = 266
+    body.append(Text(400, 251, f"the number {number:,}"))
+    body.append(GridLines(left, grid_y, GRID_COLUMNS, GRID_ROWS, GRID_CELL, 0.4))
     row, column = divmod(number, GRID_COLUMNS)
-    cell_x = left + (column + 0.5) * GRID_CELL
-    cell_y = grid_y + (row + 0.5) * GRID_CELL
-    body.append(Line(396, number_y + 6, cell_x + 5, cell_y - 5, LINE, 1.6, arrow=True))
-    body.append(Box(cell_x - 4.5, cell_y - 4.5, 9, 9, SIGNED, LINE, 1.4, rx=1))
-    end_y = grid_y + GRID_ROWS * GRID_CELL
-    body.append(Text(400, end_y + 24, "reveals 1 secret out of 4,096"))
-    return Svg(WIDTH, end_y + 40, body)
+
+    zoom_w, zoom_h = ZOOM_COLUMNS * ZOOM_CELL, ZOOM_ROWS * ZOOM_CELL
+    zoom_x, zoom_y = 400 - zoom_w / 2, grid_y + grid_h + 34
+    source_x = left + (column - ZOOM_COLUMNS // 2) * GRID_CELL
+    source_y = grid_y + (row - ZOOM_ROWS // 2) * GRID_CELL
+    source_w, source_h = ZOOM_COLUMNS * GRID_CELL, ZOOM_ROWS * GRID_CELL
+    body += [Line(source_x, source_y + source_h, zoom_x, zoom_y, LINE, 1),
+             Line(source_x + source_w, source_y + source_h, zoom_x + zoom_w, zoom_y, LINE, 1),
+             Box(source_x, source_y, source_w, source_h, "#ffffff", LINE, 1, rx=0),
+             Box(left + column * GRID_CELL, grid_y + row * GRID_CELL, GRID_CELL, GRID_CELL, SIGNED,
+                 SIGNED, 0.5, rx=0),
+             Box(zoom_x, zoom_y, zoom_w, zoom_h, "#ffffff", LINE, 1.4, rx=0),
+             GridLines(zoom_x, zoom_y, ZOOM_COLUMNS, ZOOM_ROWS, ZOOM_CELL, 1),
+             Box(zoom_x + ZOOM_COLUMNS // 2 * ZOOM_CELL, zoom_y + ZOOM_ROWS // 2 * ZOOM_CELL, ZOOM_CELL,
+                 ZOOM_CELL, SIGNED, LINE, 1.4, rx=1),
+             Text(zoom_x + zoom_w + 16, zoom_y + zoom_h / 2 + 5, "magnified", anchor="start",
+                  style="italic", fill=NODE_TEXT)]
+    end_y = zoom_y + zoom_h
+    body.append(Text(400, end_y + 26, f"reveals 1 secret out of {2 ** count:,}"))
+    return Svg(WIDTH, int(end_y + 42), body)
 
 
 # What a repeat gives away: the secrets revealed by two signatures with the same FORS key, and what a
