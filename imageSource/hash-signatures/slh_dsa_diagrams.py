@@ -1,12 +1,13 @@
 """Generates top-tree.svg, tree-of-trees.svg, tree-of-trees-key.svg and shared-tree.svg, for "A Tree
-of Trees: Signing Without State", and slh-hypertree.svg, slh-digest.svg and slh-fors.svg, for the draft "SLH-DSA:
-Signatures Without State", in the style of the Merkle tree diagrams.
+of Trees: Signing Without State", and slh-fors-share.svg, slh-fors-repeat.svg, slh-fors.svg and
+slh-tree-of-trees.svg, for "Few-Time Signatures: Keys That Survive Reuse", in the style of the Merkle
+tree diagrams.
 
 Run with Python 3 from the repository root, writing over the published images:
 
     python imageSource/hash-signatures/slh_dsa_diagrams.py siteData/static/image/posts
 
-The post's alternative text for each image describes it, so update that with any change here.
+The posts' alternative text for each image describes it, so update that with any change here.
 """
 
 import math
@@ -74,8 +75,7 @@ def Legend(x, y, items):
     return body
 
 
-# The tree of trees: three layers of trees with four leaves each, a small stand-in for SLH-DSA's
-# eight layers of trees with 256 leaves each.
+# The tree of trees: three layers of trees with four leaves each, a small stand-in for the real ones.
 
 MINI_LEAF_SPACING = 26
 MINI_LEVEL_GAP = 28
@@ -83,7 +83,6 @@ MINI_R = 6
 TREE_XS = [220, 370, 520, 670]
 TOP_X = sum(TREE_XS) / len(TREE_XS)
 LAYER_YS = [40, 170, 300]
-FORS_Y = 420
 
 
 def MiniLeafX(cx, i):
@@ -94,9 +93,8 @@ def MiniLeafY(top_y):
     return top_y + 2 * MINI_LEVEL_GAP
 
 
-def MiniTree(cx, top_y, computed, chosen_leaf=None, fill=COMPUTED):
-    """A tree of four one-time keys, drawn solid if it is computed, and faint if not, with the
-    one-time key that signs highlighted."""
+def MiniTree(cx, top_y, computed, fill=COMPUTED):
+    """A tree of four one-time keys, drawn solid if it is computed, and faint if not."""
     color = LINE if computed else FAINT
     if not computed:
         fill = "#ffffff"
@@ -114,11 +112,8 @@ def MiniTree(cx, top_y, computed, chosen_leaf=None, fill=COMPUTED):
         for x in level_xs[level]:
             body.append(Circle(x, y, MINI_R, fill, color))
     leaf_y = MiniLeafY(top_y)
-    for i, x in enumerate(level_xs[0]):
-        if i == chosen_leaf:
-            body.append(Box(x - 8, leaf_y - 8, 16, 16, SIGNED, LINE, 1.6, rx=2))
-        else:
-            body.append(Box(x - 7, leaf_y - 7, 14, 14, fill, color, 1.2, rx=2))
+    for x in level_xs[0]:
+        body.append(Box(x - 7, leaf_y - 7, 14, 14, fill, color, 1.2, rx=2))
     return body
 
 
@@ -170,34 +165,16 @@ def SigningArrows(tree_x, layer):
     return body
 
 
-def TreeLinks():
-    """Dashed lines: each one-time key in a tree signs the root of a tree in the layer below."""
-    body = []
-    for layer, tree_x in [(0, TOP_X), (1, TREE_XS[CHOSEN[0]])]:
-        for i in range(4):
-            on_path = i == CHOSEN[layer]
-            body.append(Line(MiniLeafX(tree_x, i), MiniLeafY(LAYER_YS[layer]) + 8, TREE_XS[i],
-                             LAYER_YS[layer + 1] - MINI_R - 2, LINE if on_path else FAINT,
-                             1.4 if on_path else 1.2, dashed=True))
-    return body
+def TreeLayers():
+    """The three layers of trees and the signing arrows between them, without what the bottom layer
+    signs. Needs SIGNING_MARKERS in the image."""
+    body = SigningArrows(TOP_X, 0) + SigningArrows(TREE_XS[CHOSEN[0]], 1)
+    body += MiniTree(TOP_X, LAYER_YS[0], True, BUILT_EARLIER)
+    for layer in (1, 2):
+        for i, x in enumerate(TREE_XS):
+            body += MiniTree(x, LAYER_YS[layer], i == CHOSEN[layer - 1])
 
-
-def TreeLayers(top_fill=COMPUTED, root_fill=PUBLIC, signing_arrows=False):
-    """The three layers of trees and the links between them, without what the bottom layer signs. The
-    links are plain lines from highlighted keys, or signing arrows, which need SIGNING_MARKERS."""
-    chosen = CHOSEN
-    marked = [None] * 3 if signing_arrows else chosen
-    if signing_arrows:
-        body = SigningArrows(TOP_X, 0) + SigningArrows(TREE_XS[chosen[0]], 1)
-    else:
-        body = TreeLinks()
-    body += MiniTree(TOP_X, LAYER_YS[0], True, marked[0], top_fill)
-    for i, x in enumerate(TREE_XS):
-        body += MiniTree(x, LAYER_YS[1], i == chosen[0], marked[1] if i == chosen[0] else None)
-    for i, x in enumerate(TREE_XS):
-        body += MiniTree(x, LAYER_YS[2], i == chosen[1], marked[2] if i == chosen[1] else None)
-
-    body += PublicRoot(root_fill)
+    body += PublicRoot(PUBLIC_ROOT)
     for label, y in [("top layer", LAYER_YS[0]), ("middle layer", LAYER_YS[1]),
                      ("bottom layer", LAYER_YS[2])]:
         body.append(Text(20, y + MINI_LEVEL_GAP + 5, label, anchor="start", style="italic",
@@ -215,23 +192,55 @@ def TopTree():
     return Svg(WIDTH, MiniLeafY(LAYER_YS[0]) + 46, body)
 
 
-def TreeOfTrees():
-    """The first signature: the top tree is already built, and one tree in each layer below is built
-    to sign. The bottom layer's key signs the message's digest."""
+def BuiltLayers():
+    """The layers of trees when signing: the top tree, framed, is already built, and one tree in each
+    layer below is built to sign."""
     frame_w = 330
     frame_y = LAYER_YS[0] - 22
     body = SIGNING_MARKERS + [
         Box(TOP_X - frame_w / 2, frame_y, frame_w, MiniLeafY(LAYER_YS[0]) + 18 - frame_y,
             "#ffffff", FRAME, 2, rx=12)]
-    body += TreeLayers(top_fill=BUILT_EARLIER, root_fill=PUBLIC_ROOT, signing_arrows=True)
+    body += TreeLayers()
     body.append(Text(TOP_X + frame_w / 2 + 14, LAYER_YS[0] + MINI_LEVEL_GAP + 5, "already built",
                      anchor="start", weight="bold", fill=FRAME))
+    return body
+
+
+def DigestBox(x, y):
+    w, h = 170, 28
+    return [Box(x - w / 2, y - h / 2, w, h, "#ffffff", LINE, 1.4),
+            Text(x, y + 5, "the message digest")]
+
+
+def TreeOfTrees():
+    """The bottom layer's key signs the message's digest."""
     x = MiniLeafX(TREE_XS[CHOSEN[1]], CHOSEN[2])
     digest_y = 420
-    w, h = 170, 28
-    body += SigningArrow(x, MiniLeafY(LAYER_YS[2]), x, digest_y - h / 2)
-    body.append(Box(x - w / 2, digest_y - h / 2, w, h, "#ffffff", LINE, 1.4))
-    body.append(Text(x, digest_y + 5, "the message digest"))
+    body = BuiltLayers()
+    body += SigningArrow(x, MiniLeafY(LAYER_YS[2]), x, digest_y - 14)
+    body += DigestBox(x, digest_y)
+    return Svg(WIDTH, digest_y + 32, body)
+
+
+def TreeOfTreesWithFors():
+    """The bottom layer's keys each sign a few-time key, and the few-time key signs the digest."""
+    bottom_x = TREE_XS[CHOSEN[1]]
+    fors_y, digest_y = 428, 500
+    w, h = 56, 26
+    body = BuiltLayers()
+    for i in range(4):
+        chosen = i == CHOSEN[2]
+        x = bottom_x + (i - 1.5) * 70
+        body += SigningArrow(MiniLeafX(bottom_x, i), MiniLeafY(LAYER_YS[2]), x, fors_y - h / 2 - 1,
+                             signs=chosen)
+        body.append(Box(x - w / 2, fors_y - h / 2, w, h, SIGNED if chosen else "#ffffff",
+                        LINE if chosen else FAINT, 1.6 if chosen else 1.2))
+        body.append(Text(x, fors_y + 4.5, "FORS", weight="bold" if chosen else "normal",
+                         fill=TEXT if chosen else FAINT))
+        if chosen:
+            body += SigningArrow(x, fors_y, x, digest_y - 14, ring_r=h / 2)[1:]
+            body += DigestBox(x, digest_y)
+    body.append(Text(20, fors_y + 5, "few-time keys", anchor="start", style="italic", fill=NODE_TEXT))
     return Svg(WIDTH, digest_y + 32, body)
 
 
@@ -323,69 +332,8 @@ def SharedTree():
     return Svg(WIDTH, SHARED_DIGEST_Y + 30, body)
 
 
-def Hypertree():
-    """The bottom layer's keys sign few-time keys, as in SLH-DSA."""
-    body = TreeLayers()
-    bottom_x = TREE_XS[CHOSEN[1]]
-    bottom_leaf_y = MiniLeafY(LAYER_YS[2]) + 8
-    for i in range(4):
-        on_path = i == CHOSEN[2]
-        x = MiniLeafX(bottom_x, i)
-        fors_x = bottom_x + (i - 1.5) * 44
-        body.append(Line(x, bottom_leaf_y, fors_x, FORS_Y - 10, LINE if on_path else FAINT,
-                         1.4 if on_path else 1.2, dashed=True))
-        if on_path:
-            body.append(Box(fors_x - 17, FORS_Y - 10, 34, 20, SIGNED, LINE, 1.6))
-        else:
-            body.append(Box(fors_x - 15, FORS_Y - 9, 30, 18, "#ffffff", FAINT))
-        body.append(Text(fors_x, FORS_Y + 4, "FORS", size=10,
-                         fill=TEXT if on_path else FAINT))
-    body.append(Text(20, FORS_Y + 5, "few-time keys", anchor="start", style="italic",
-                     fill=NODE_TEXT))
-
-    legend_y = 480
-    body += Legend(190, legend_y, [
-        (COMPUTED, LINE, "a tree computed for this signature"),
-        ("#ffffff", FAINT, "a tree this signature doesn't need"),
-        (SIGNED, LINE, "the keys that sign, chosen by the message's digest"),
-    ])
-    body.append(Line(190, legend_y + 78, 212, legend_y + 78, LINE, 1.4, dashed=True))
-    body.append(Text(224, legend_y + 82, "a one-time key signs the root of a tree below it, "
-                     "or a few-time key", anchor="start"))
-    return Svg(WIDTH, legend_y + 104, body)
-
-
-# How the digest is split up, for SLH-DSA-SHAKE-256s.
-
-def Digest():
-    body = []
-    x0, y, h = 40, 70, 44
-    fors_w, layer_w = 312, 52
-    body.append(Box(x0, y, fors_w, h, COMPUTED, LINE, 1.4, rx=0))
-    body.append(Text(x0 + fors_w / 2, y + 19, "22 FORS indices", weight="bold"))
-    body.append(Text(x0 + fors_w / 2, y + 36, "of 14 bits each: 308 bits", size=12,
-                     fill=NODE_TEXT))
-    for i in range(8):
-        layer = 7 - i
-        x = x0 + fors_w + i * layer_w
-        body.append(Box(x, y, layer_w, h, "#ffffff", LINE, 1.4, rx=0))
-        body.append(Text(x + layer_w / 2, y + 19, str(layer), weight="bold"))
-        body.append(Text(x + layer_w / 2, y + 36, "8 bits", size=11, fill=NODE_TEXT))
-    layers_x = x0 + fors_w
-    layers_end = layers_x + 8 * layer_w
-    body.append(Text(x0 + fors_w / 2, y - 14, "which few-time secrets to reveal"))
-    body.append(Line(layers_x + 2, y - 10, layers_end - 2, y - 10, LINE, 1.2))
-    body.append(Line(layers_x + 2, y - 10, layers_x + 2, y - 4, LINE, 1.2))
-    body.append(Line(layers_end - 2, y - 10, layers_end - 2, y - 4, LINE, 1.2))
-    body.append(Text((layers_x + layers_end) / 2, y - 18, "which leaf in each layer, "
-                     "from the top (7) to the bottom (0)"))
-    body.append(Text(layers_x + 4 * layer_w, y + h + 24, "the path through the tree of trees: "
-                     "64 bits", size=12, style="italic", fill=NODE_TEXT))
-    return Svg(WIDTH, y + h + 40, body)
-
-
-# A few-time signature: three trees of eight secrets, a small stand-in for SLH-DSA-SHAKE-256s's
-# 22 trees of 16,384.
+# A few-time signature: three trees of eight secrets, a small stand-in for SLH-DSA-SHAKE-128s's 14 trees
+# of 4,096.
 
 FORS_TREES_X = [150, 400, 650]
 FORS_LEAF_SPACING = 30
@@ -438,8 +386,12 @@ def ForsTree(cx, revealed):
 
 def Fors():
     revealed = [5, 3, 6]
-    body = []
     pk_w, pk_h = 150, 30
+    key_x = 150
+    body = SIGNING_MARKERS + [Box(key_x - 8, FORS_PK_Y - 8, 16, 16, COMPUTED, LINE, 1.2, rx=2)]
+    body += SigningArrow(key_x, FORS_PK_Y, 400 - pk_w / 2 - 2, FORS_PK_Y)
+    body.append(Text(key_x - 22, FORS_PK_Y - 2, "one-time key", size=12, anchor="end"))
+    body.append(Text(key_x - 22, FORS_PK_Y + 13, "in the bottom layer", size=12, anchor="end"))
     for cx in FORS_TREES_X:
         body.append(Line(cx, FORS_LEVEL_YS[3] - FORS_R, 400 + (cx - 400) * 0.3,
                          FORS_PK_Y + pk_h / 2 + 2, LINE, 1.2, arrow=True))
@@ -456,10 +408,108 @@ def Fors():
     return Svg(WIDTH, legend_y + 70, body)
 
 
+# The same 12 bits of digest, signed with Lamport's pairs of secrets and with one FORS set, drawn with
+# all of its secrets.
+
+SHARE_BITS = "101100100110"  # starts like the digest in the Lamport diagram
+SHARE_BIT_XS = [400 + (i - 5.5) * 54 for i in range(len(SHARE_BITS))]
+GRID_COLUMNS = 128
+GRID_ROWS = 2 ** len(SHARE_BITS) // GRID_COLUMNS
+GRID_CELL = 5
+
+
+def ShareBits(y):
+    return [Text(x, y, bit, size=15, weight="bold") for x, bit in zip(SHARE_BIT_XS, SHARE_BITS)]
+
+
+def SecretGrid(x0, y0):
+    w, h = GRID_COLUMNS * GRID_CELL, GRID_ROWS * GRID_CELL
+    lines = [f"M{x0 + i * GRID_CELL} {y0}v{h}" for i in range(GRID_COLUMNS + 1)]
+    lines += [f"M{x0} {y0 + i * GRID_CELL}h{w}" for i in range(GRID_ROWS + 1)]
+    return f'  <path d="{"".join(lines)}" fill="none" stroke="{FAINT}" stroke-width="0.7"/>'
+
+
+def ForsShare():
+    left = 400 - GRID_COLUMNS * GRID_CELL // 2
+    body = [Text(left, 26, "Lamport: a pair of secrets for each bit", size=15, anchor="start",
+                 weight="bold")]
+    body += ShareBits(56)
+    for x, bit in zip(SHARE_BIT_XS, SHARE_BITS):
+        for value in "01":
+            y = 80 + 22 * int(value)
+            revealed = value == bit
+            body.append(Box(x - 13, y - 9, 26, 18, SIGNED if revealed else "#ffffff",
+                            LINE if revealed else FAINT, 1.2, rx=2))
+            body.append(Text(x, y + 4, value, size=11, fill=TEXT if revealed else NODE_TEXT))
+    body.append(Text(400, 138, "reveals 12 secrets out of 24"))
+    body.append(Line(20, 158, WIDTH - 20, 158, FAINT, 1.2))
+
+    body.append(Text(left, 188, "FORS: one set of 4,096 secrets for all 12 bits", size=15,
+                     anchor="start", weight="bold"))
+    body += ShareBits(218)
+    x1, x2, y = SHARE_BIT_XS[0] - 10, SHARE_BIT_XS[-1] + 10, 230
+    body += [Line(x1, y, x2, y, LINE, 1.2), Line(x1, y, x1, y - 6, LINE, 1.2),
+             Line(x2, y, x2, y - 6, LINE, 1.2)]
+    number = int(SHARE_BITS, 2)
+    number_y, grid_y = 250, 264
+    body.append(Text(400, number_y, f"the number {number:,}"))
+    body.append(SecretGrid(left, grid_y))
+    row, column = divmod(number, GRID_COLUMNS)
+    cell_x = left + (column + 0.5) * GRID_CELL
+    cell_y = grid_y + (row + 0.5) * GRID_CELL
+    body.append(Line(396, number_y + 6, cell_x + 5, cell_y - 5, LINE, 1.6, arrow=True))
+    body.append(Box(cell_x - 4.5, cell_y - 4.5, 9, 9, SIGNED, LINE, 1.4, rx=1))
+    end_y = grid_y + GRID_ROWS * GRID_CELL
+    body.append(Text(400, end_y + 24, "reveals 1 secret out of 4,096"))
+    return Svg(WIDTH, end_y + 40, body)
+
+
+# What a repeat gives away: the secrets revealed by two signatures with the same FORS key, and what a
+# forger would need for another message.
+
+REPEAT_SETS_X = [300, 490, 680]
+REPEAT_SPACING = 21
+REPEAT_FIRST = [5, 3, 6]
+REPEAT_SECOND = [1, 7, 2]
+REPEAT_NEEDED = [1, 3, 4]
+
+
+def SecretRow(y, label, chosen, ringed=None):
+    """One row of the three sets of secrets. chosen holds the highlighted ones in each set. ringed, if
+    given, holds one in each set that a forger needs: in red if it isn't highlighted."""
+    body = [Text(20, y + 5, label, anchor="start")]
+    for s, cx in enumerate(REPEAT_SETS_X):
+        for i in range(8):
+            x = cx + (i - 3.5) * REPEAT_SPACING
+            known = i in chosen[s]
+            body.append(Box(x - 9, y - 9, 18, 18, SIGNED if known else "#ffffff",
+                            LINE if known else FAINT, 1.2, rx=2))
+            body.append(Text(x, y + 4, str(i), size=11, fill=TEXT if known else NODE_TEXT))
+        if ringed:
+            x = cx + (ringed[s] - 3.5) * REPEAT_SPACING
+            known = ringed[s] in chosen[s]
+            body.append(Circle(x, y, 15, "none", LINE if known else SIGNING, 2.4))
+            body.append(Text(x, y + 32, "has it" if known else "missing", size=12, weight="bold",
+                             fill=TEXT if known else SIGNING))
+    return body
+
+
+def ForsRepeat():
+    known = [{a, b} for a, b in zip(REPEAT_FIRST, REPEAT_SECOND)]
+    body = [Text(cx, 24, f"set {s + 1}", style="italic", fill=NODE_TEXT)
+            for s, cx in enumerate(REPEAT_SETS_X)]
+    body += SecretRow(50, "first signature reveals", [{i} for i in REPEAT_FIRST])
+    body += SecretRow(86, "second signature reveals", [{i} for i in REPEAT_SECOND])
+    body.append(Line(20, 112, WIDTH - 20, 112, FAINT, 1.2))
+    body += SecretRow(142, "a forger's message needs", known, REPEAT_NEEDED)
+    return Svg(WIDTH, 190, body)
+
+
 if __name__ == "__main__":
     out_dir = sys.argv[1]
     for name, svg in [("top-tree", TopTree()), ("tree-of-trees", TreeOfTrees()),
                       ("tree-of-trees-key", TreeOfTreesKey()), ("shared-tree", SharedTree()),
-                      ("slh-hypertree", Hypertree()), ("slh-digest", Digest()), ("slh-fors", Fors())]:
+                      ("slh-tree-of-trees", TreeOfTreesWithFors()), ("slh-fors", Fors()),
+                      ("slh-fors-share", ForsShare()), ("slh-fors-repeat", ForsRepeat())]:
         with open(f"{out_dir}/{name}.svg", "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)
