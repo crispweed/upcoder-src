@@ -45,15 +45,39 @@ them are magnified below, with a single one highlighted. That reveals 1 secret o
 A SHA-256 digest is 256 bits, so we need to split this into 16 numbers, each with its own set of 65,536 secrets.
 A signature then reveals 16 secrets out of about a million.
 
+# A forest of secrets
+
 That's a lot more secrets than Lamport's scheme needs, but we don't have to store them. As in the previous
 posts, they can all be generated from one secret seed.
+
+The public key needs to cover the hashes of a million secrets, which would come to 32 MB. But we know what to do
+about that, from [the second post](/24/merkle-trees-one-key-for-many-signatures/). We hash each set into a Merkle
+tree, and then hash the 16 roots together. That gives us a public key of just 32 bytes.
+
+So the key is a whole forest, of 16 trees, with the secrets at their leaves. And that's where the name comes from:
+FORS stands for "forest of random subsets", the random subset being the few secrets that each signature
+reveals.[^fors]
+
+Here's a signature, with three sets of eight secrets, in place of 16 sets of 65,536:
+
+%%slh-fors.svg|Three Merkle trees side by side, each with eight secrets at the bottom, numbered 0 to 7. Their
+roots are hashed together into the FORS public key at the top. Below each tree are three bits of the digest,
+which pick the secret to reveal: 1 0 1 picks secret 5 in the first tree, 0 1 1 picks secret 3 in the second,
+and 1 1 0 picks secret 6 in the third. The revealed secrets are highlighted, and so is each one's
+authentication path, three hashes per tree. From these, the verifier computes the nodes on the way up to each
+tree's root, and from the three roots, the FORS public key.%%
+
+The signature carries each revealed secret, with its authentication path. From those, the verifier works out
+the 16 roots, hashes them together, and checks that the result is the public key.
+
+So that's the key. Now, what happens when we sign with it twice?
 
 # What a second signature gives away
 
 Suppose we sign two messages with the same key. A forger who sees both signatures knows two secrets in each set.
 
-To sign a message of their own, they need to know the secret it picks in *every* set. Here's how that looks
-with three sets of eight secrets, in place of 16 sets of 65,536:
+To sign a message of their own, they need to know the secret it picks in *every* set. Here's how that looks,
+again with three sets of eight. The first signature is the one from the last diagram:
 
 %%slh-fors-repeat.svg|Three sets of eight secrets, numbered 0 to 7, in three rows. In the first row, the first
 signature reveals secret 5 from set 1, secret 3 from set 2 and secret 6 from set 3. In the second row, the
@@ -95,36 +119,14 @@ signed it. So trying out different wordings gets them nowhere, and we're back to
 
 This isn't state. The signer uses each random value once, and doesn't have to remember it.
 
-# A forest of secrets
+# The limit
 
-The public key needs to cover the hashes of a million secrets, which would come to 32 MB. But we know what to do
-about that, from [the second post](/24/merkle-trees-one-key-for-many-signatures/). We hash each set into a Merkle
-tree, and then hash the 16 roots together. That gives us a public key of just 32 bytes.
-
-So the key is a whole forest, of 16 trees, with the secrets at their leaves. And that's where the name comes from:
-FORS stands for "forest of random subsets", the random subset being the few secrets that each signature
-reveals.[^fors]
-
-Here's a signature, again with three sets of eight:
-
-%%slh-fors.svg|Three Merkle trees side by side, each with eight secrets at the bottom, numbered 0 to 7. Their
-roots are hashed together into the FORS public key at the top. Below each tree are three bits of the digest,
-which pick the secret to reveal: 1 0 1 picks secret 5 in the first tree, 0 1 1 picks secret 3 in the second,
-and 1 1 0 picks secret 6 in the third. The revealed secrets are highlighted, and so is each one's
-authentication path, three hashes per tree. From these, the verifier computes the nodes on the way up to each
-tree's root, and from the three roots, the FORS public key.%%
-
-The signature carries each revealed secret, with its authentication path. From those, the verifier works out
-the 16 roots, hashes them together, and checks that the result is the public key.
-
-With the real sizes, that's 16 secrets, each with a path of 16 hashes, and the random value. It comes to
+With the real sizes, a signature is 16 secrets, each with a path of 16 hashes, and the random value. It comes to
 **8,736 bytes**, about the same as a Lamport signature. A Lamport key can sign once, and this one can sign hundreds
 of times.
 
-# The limit
-
-There's no state to track here, and no tree of trees. The signatures are about a ninth of the size of the ones
-in [the last post](/25/a-tree-of-trees-signing-without-state/). So why not just use this?
+That's also about a ninth of the size of the signatures in
+[the last post](/25/a-tree-of-trees-signing-without-state/), with no tree of trees. So why not just use this?
 
 The catch is that a FORS key still wears out. For someone who only signs now and then, a few hundred signatures might
 be plenty. But a key that's safe up to a limit needs someone to keep count, and that brings back a kind of state.
