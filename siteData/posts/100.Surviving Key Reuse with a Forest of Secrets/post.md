@@ -47,18 +47,18 @@ A signature then reveals 16 secrets out of about a million.
 
 # A forest of secrets
 
-That's a lot more secrets than Lamport's scheme needs, but we don't have to store them. As in the previous
-posts, they can all be generated from one secret seed.
+That's a lot more secrets than Lamport's scheme needs, and putting hashes for all of these secrets into a public key
+would make the key unusably large. (The hashes of a million secrets would come to 32 MB.)
 
-The public key needs to cover the hashes of a million secrets, which would come to 32 MB. But we know what to do
-about that, from [the second post](/24/merkle-trees-one-key-for-many-signatures/). We hash each set into a Merkle
+Instead we'll use a trick we already covered in a [previous post](/24/merkle-trees-one-key-for-many-signatures/).
+
+We hash each set into a Merkle
 tree, and then hash the 16 roots together. That gives us a public key of just 32 bytes.
 
-So the key is a whole forest, of 16 trees, with the secrets at their leaves. And that's where the name comes from:
-FORS stands for "forest of random subsets", the random subset being the few secrets that each signature
-reveals.[^fors]
+So we end up with a forest of 16 trees, with the secrets at their leaves. And that's where the name comes from.
+FORS stands for "forest of random subsets".[^fors]
 
-Here's a signature, with three sets of eight secrets, in place of 16 sets of 65,536:
+Here's a signature, scaled down to three sets of eight secrets:
 
 %%slh-fors.svg|Three Merkle trees side by side, each with eight secrets at the bottom, numbered 0 to 7. Their
 roots are hashed together into the FORS public key at the top. Below each tree are three bits of the digest,
@@ -70,9 +70,11 @@ tree's root, and from the three roots, the FORS public key.%%
 The signature carries each revealed secret, with its authentication path. From those, the verifier works out
 the 16 roots, hashes them together, and checks that the result is the public key.
 
-So that's the key. Now, what happens when we sign with it twice?
+!!! note "Generating secrets"
+    We don't have to store the secrets in our private key. As in the previous
+    posts, they can all be generated from one secret seed.
 
-# What a second signature gives away
+# What reuse gives away
 
 Suppose we sign two messages with the same key. A forger who sees both signatures knows two secrets in each set.
 
