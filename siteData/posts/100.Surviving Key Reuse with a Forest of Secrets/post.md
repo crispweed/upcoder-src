@@ -24,13 +24,17 @@ and after four signatures, a forger can find a message to sign in under an hour.
 
 # Revealing less
 
-So here's the trick: **reveal a much smaller share.**
+So here's the trick: **reveal less of your secrets.**
 
-Instead of one bit at a time, take the digest 16 bits at a time. Sixteen bits make a number from 0 to 65,535,
-so instead of a pair of secrets, we have a set of 65,536. The signature reveals just the one secret that the
-number picks out.
+In Lamport's scheme we signed the digest one bit at a time, with a pair of secrets prepared for each bit.
 
-Here are the same 16 bits of a digest, signed both ways:
+With FORS we'll combine bits together into values that index into many more prepared secrets.
+
+Take the digest 16 bits at a time. Sixteen bits make a number from 0 to 65,535.
+So we have 65,536 secrets prepared, the number indexes into these prepared secrets,
+and we reveal the single secret at that position.
+
+Here are 16 bits of digest, signed both ways:
 
 %%slh-fors-share.svg|The same 16 bits of a digest, 1 0 1 1 0 0 1 0 0 1 1 0 0 1 0 1, signed in two ways. At the
 top, with Lamport's scheme, each bit has a pair of secrets, one for 0 and one for 1, and the one for that bit is
@@ -38,7 +42,8 @@ highlighted. That reveals 16 secrets out of 32. Below, with FORS, the 16 bits ar
 45,669. Under it is a grid of 65,536 cells, one for each secret in the set, too small to make out. A few of
 them are magnified below, with a single one highlighted. That reveals 1 secret out of 65,536.%%
 
-A SHA-256 digest is 256 bits, so we need 16 of these sets. A signature reveals 16 secrets, out of about a million.
+A SHA-256 digest is 256 bits, so we need to split this into 16 numbers, each with its own set of 65,536 secrets.
+A signature then reveals 16 secrets out of about a million.
 
 That's a lot more secrets than Lamport's scheme needs, but we don't have to store them. As in the previous
 posts, they can all be generated from one secret seed.
