@@ -141,8 +141,8 @@ wears out in practice, we're back to trees that are too big to build.
 
 # Next
 
-So now we have two ways to sign without state, and each has its own problem. The tree of trees never wears out, but its
-signatures are huge. FORS has much smaller signatures, but only a limited number of them.
+We have two approaches to the problem of signing state now, but each has its own problem. The tree of trees never wears out, but its
+signatures are huge. FORS can provide smaller signatures, but only a limited number of them.
 
 In the next post, we'll put the two together, and that gives us SLH-DSA.
 (To catch it when it comes out, you could follow my [RSS Feed](/feed).)

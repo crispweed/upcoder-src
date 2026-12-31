@@ -187,12 +187,8 @@ What if there was something at the bottom that could stand being used more than 
 
 That's how SLH-DSA, the hash-based signature standard NIST published in 2024,[^slh-dsa] gets its
 signatures down to a more practical size. It uses the tree of trees from this post, with fewer
-layers, and a different kind of signature at the bottom, which is the subject of the next post.
-(To catch it when it comes out, you could follow my [RSS Feed](/feed).)
-
-If you'd rather not wait, or want to read about SLH-DSA in more detail,
-[SLH-DSA: signatures from nothing but a hash function](https://blog.1k0.in/posts/5/slh_dsa) goes through
-the whole scheme, with interactive examples.
+layers, and a different kind of signature at the bottom, which is the subject of the next post,
+[Surviving Key Reuse with a Forest of Secrets](/26/surviving-key-reuse-with-a-forest-of-secrets/).
 
 [^goldreich]: As credited in the
     [slides](https://csrc.nist.gov/csrc/media/events/workshop-on-cybersecurity-in-a-post-quantum-world/documents/presentations/session5-bernstein-dan.pdf)

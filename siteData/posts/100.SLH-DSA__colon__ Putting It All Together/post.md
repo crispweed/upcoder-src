@@ -107,6 +107,10 @@ For a web server, that's a lot. For signing something like a blog post, it hardl
 
 That completes the mechanism, from Lamport's pairs of secrets up to a standard that anyone can use today.[^slh-dsa]
 
+For the details of how each part works,
+[SLH-DSA: signatures from nothing but a hash function](https://blog.1k0.in/posts/5/slh_dsa) goes through
+the whole scheme, with interactive examples.
+
 In the next post, I'll set out the signature scheme I've settled on, and the reasons for choosing it.
 (To catch it when it comes out, you could follow my [RSS Feed](/feed).)
 
