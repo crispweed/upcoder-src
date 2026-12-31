@@ -28,7 +28,9 @@ This is done once per machine.
 
    When `requirements.txt` changes, run the second command again.
 
-Commands below are run from the root of `upcoder-src`, in PowerShell.
+Commands below are run from the root of `upcoder-src`, in PowerShell. On Linux, write
+`.venv/bin/python` in place of `.venv\Scripts\python.exe`. On Debian, `sudo apt install chromium`
+installs a browser for rendering preview images, if there isn't one that will do.
 
 ## Writing a Post
 
@@ -90,7 +92,7 @@ title is the one shown on the site, with characters a directory name can't hold 
   that show an image beside each post. Sites that show link previews don't accept SVG, and show
   images at about 1.91 to 1, so the generator renders an SVG to a PNG of that shape, trimming its
   blank borders. `name.svg` becomes `name-preview.png`, in the generated site only. This needs
-  Microsoft Edge. The shared link's description is the post's first paragraph.
+  Microsoft Edge, Chromium or Google Chrome. The shared link's description is the post's first paragraph.
 - `comments.xml`, optionally: archived comments from when the blog had them, shown as they are.
 
 Other content:
@@ -185,7 +187,7 @@ content, converts Markdown and writes the RSS feed.
 - **Package versions are pinned**, since a new version of Markdown or Pygments can change the
   generated HTML. After upgrading one, regenerate and check the diff in the upcoder clone before
   publishing.
-- **Preview images are rendered only when their source changes.** Edge may write different bytes for
+- **Preview images are rendered only when their source changes.** A browser may write different bytes for
   the same picture on another machine or after an update, so each rendered PNG records a hash of
   what it was made from, and one already in the output with the right hash is left alone. To render
   one again regardless, delete it from the output.

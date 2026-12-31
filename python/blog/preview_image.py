@@ -1,4 +1,6 @@
-"""Renders an SVG image as a PNG for a post's link preview, using Microsoft Edge in headless mode.
+"""Renders an SVG image as a PNG for a post's link preview, using a headless browser.
+
+The browser is Microsoft Edge, Chromium or Google Chrome, which all take the same options.
 
 Sites that show a preview of a shared link, such as LinkedIn, don't accept SVG, and show images at
 an aspect ratio of about 1.91 to 1. This trims the image's own blank borders, so that its text is as
@@ -7,6 +9,7 @@ large as possible, and centres it on a white background of that shape.
 
 import hashlib
 import os
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -14,7 +17,9 @@ import zlib
 from os import path
 from pathlib import Path
 
-_EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+# Edge isn't on the path on Windows. The others are the commands their Linux packages install.
+_BROWSERS = (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+             'chromium', 'google-chrome', 'microsoft-edge')
 _TIMEOUT_SECONDS = 60
 _WIDTH = 1200
 _HEIGHT = 628
@@ -54,19 +59,27 @@ def _HashChunk(page):
             + struct.pack('>I', zlib.crc32(typed_data)))
 
 
+def _FindBrowser():
+    for browser in _BROWSERS:
+        found = shutil.which(browser)
+        if found is not None:
+            return found
+    raise SystemExit('Rendering a preview image needs one of these browsers: ' + ', '.join(_BROWSERS))
+
+
 def _Render(page):
     """The bytes of a PNG screenshot of the page."""
-    assert path.isfile(_EDGE), 'rendering a preview image needs Microsoft Edge, at ' + _EDGE
+    browser = _FindBrowser()
     with tempfile.TemporaryDirectory() as temp_dir:
         page_path = path.join(temp_dir, 'page.html')
         png_path = path.join(temp_dir, 'page.png')
         with open(page_path, 'w', encoding='utf-8') as f:
             f.write(page)
-        subprocess.run([_EDGE, '--headless', '--disable-gpu', '--hide-scrollbars',
+        subprocess.run([browser, '--headless', '--disable-gpu', '--hide-scrollbars',
                         f'--window-size={_WIDTH},{_HEIGHT}', f'--screenshot={png_path}',
                         Path(page_path).as_uri()],
                        check=True, capture_output=True, timeout=_TIMEOUT_SECONDS)
-        assert path.isfile(png_path), 'Edge wrote no screenshot'
+        assert path.isfile(png_path), 'the browser wrote no screenshot'
         with open(png_path, 'rb') as f:
             return f.read()
 
@@ -74,7 +87,7 @@ def _Render(page):
 def UpdatePreviewImage(svg_path, png_path):
     """Renders the SVG to the PNG, unless the PNG there was already rendered from the same source.
 
-    Edge may write different bytes for the same picture on another machine or after an update, so
+    A browser may write different bytes for the same picture on another machine or after an update, so
     rendering every time would show changes in the published site where there are none."""
     with open(svg_path, encoding='utf-8') as f:
         page = _Page(f.read())
@@ -86,7 +99,7 @@ def UpdatePreviewImage(svg_path, png_path):
         if existing[chunk_start:] == hash_chunk:
             return
     png = _Render(page)
-    assert png.startswith(_PNG_SIGNATURE), 'Edge wrote something other than a PNG'
+    assert png.startswith(_PNG_SIGNATURE), 'the browser wrote something other than a PNG'
     os.makedirs(path.dirname(png_path), exist_ok=True)
     with open(png_path, 'wb') as f:
         f.write(png[:chunk_start] + hash_chunk + png[chunk_start:])
