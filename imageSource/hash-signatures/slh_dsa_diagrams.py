@@ -47,10 +47,10 @@ def Svg(width, height, body):
         + body + ["</svg>", ""])
 
 
-def Line(x1, y1, x2, y2, color=LINE, width=1.4, arrow=False, dashed=False):
+def Line(x1, y1, x2, y2, color=LINE, width=1.4, arrow=False, dotted=False):
     extra = ' marker-end="url(#arrow)"' if arrow else ""
-    if dashed:
-        extra += ' stroke-dasharray="5 4"'
+    if dotted:
+        extra += ' stroke-dasharray="2 3"'
     return (f'  <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" '
             f'stroke-width="{width}"{extra}/>')
 
@@ -484,23 +484,32 @@ REPEAT_SPACING = 21
 REPEAT_FIRST = [5, 3, 6]
 REPEAT_SECOND = [1, 7, 2]
 REPEAT_NEEDED = [1, 3, 4]
+REPEAT_FIRST_Y = 50
+REPEAT_SECOND_Y = 92
+REPEAT_NEEDED_Y = 164
+REPEAT_RING_R = 15
+ALREADY_REVEALED = "#fbe0bd"  # fainter than SIGNED: known from an earlier signature, not revealed here
 
 
-def SecretRow(y, label, chosen, ringed=None):
+def RepeatSecretX(s, i):
+    return REPEAT_SETS_X[s] + (i - 3.5) * REPEAT_SPACING
+
+
+def SecretRow(y, label, chosen, fill=SIGNED, ringed=None):
     """One row of the three sets of secrets. chosen holds the highlighted ones in each set. ringed, if
     given, holds one in each set that a forger needs: in red if it isn't highlighted."""
     body = [Text(20, y + 5, label, anchor="start")]
-    for s, cx in enumerate(REPEAT_SETS_X):
+    for s in range(len(REPEAT_SETS_X)):
         for i in range(8):
-            x = cx + (i - 3.5) * REPEAT_SPACING
+            x = RepeatSecretX(s, i)
             known = i in chosen[s]
-            body.append(Box(x - 9, y - 9, 18, 18, SIGNED if known else "#ffffff",
+            body.append(Box(x - 9, y - 9, 18, 18, fill if known else "#ffffff",
                             LINE if known else FAINT, 1.2, rx=2))
             body.append(Text(x, y + 4, str(i), size=11, fill=TEXT if known else NODE_TEXT))
         if ringed:
-            x = cx + (ringed[s] - 3.5) * REPEAT_SPACING
+            x = RepeatSecretX(s, ringed[s])
             known = ringed[s] in chosen[s]
-            body.append(Circle(x, y, 15, "none", LINE if known else SIGNING, 2.4))
+            body.append(Circle(x, y, REPEAT_RING_R, "none", LINE if known else SIGNING, 2.4))
             body.append(Text(x, y + 32, "has it" if known else "missing", size=12, weight="bold",
                              fill=TEXT if known else SIGNING))
     return body
@@ -510,11 +519,18 @@ def ForsRepeat():
     known = [{a, b} for a, b in zip(REPEAT_FIRST, REPEAT_SECOND)]
     body = [Text(cx, 24, f"set {s + 1}", style="italic", fill=NODE_TEXT)
             for s, cx in enumerate(REPEAT_SETS_X)]
-    body += SecretRow(50, "first signature reveals", [{i} for i in REPEAT_FIRST])
-    body += SecretRow(86, "second signature reveals", [{i} for i in REPEAT_SECOND])
-    body.append(Line(20, 112, WIDTH - 20, 112, FAINT, 1.2))
-    body += SecretRow(142, "a forger's message needs", known, REPEAT_NEEDED)
-    return Svg(WIDTH, 190, body)
+    body.append(Line(20, 122, WIDTH - 20, 122, FAINT, 1.2))
+    # Drawn before the rows, so that the first signature's arrows pass behind the second's boxes.
+    for y, revealed in [(REPEAT_FIRST_Y, REPEAT_FIRST), (REPEAT_SECOND_Y, REPEAT_SECOND)]:
+        for s, i in enumerate(revealed):
+            x = RepeatSecretX(s, i)
+            top = REPEAT_RING_R + 1 if i == REPEAT_NEEDED[s] else 9
+            body.append(Line(x, y + 9, x, REPEAT_NEEDED_Y - top - 1, LINE, 1.4, arrow=True, dotted=True))
+    body += SecretRow(REPEAT_FIRST_Y, "first signature reveals", [{i} for i in REPEAT_FIRST])
+    body += SecretRow(REPEAT_SECOND_Y, "second signature reveals", [{i} for i in REPEAT_SECOND])
+    body += SecretRow(REPEAT_NEEDED_Y, "a forger's message needs", known, ALREADY_REVEALED,
+                      REPEAT_NEEDED)
+    return Svg(WIDTH, REPEAT_NEEDED_Y + 48, body)
 
 
 if __name__ == "__main__":

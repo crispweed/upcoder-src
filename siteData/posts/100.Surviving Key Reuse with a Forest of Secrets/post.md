@@ -83,9 +83,10 @@ again with three sets of eight. The first signature is the one from the last dia
 
 %%slh-fors-repeat.svg|Three sets of eight secrets, numbered 0 to 7, in three rows. In the first row, the first
 signature reveals secret 5 from set 1, secret 3 from set 2 and secret 6 from set 3. In the second row, the
-second signature reveals secrets 1, 7 and 2. The third row shows both signatures' secrets together, with a
-circle around the ones a forger's message needs: secret 1 from set 1 and secret 3 from set 2, which the
-forger has, and secret 4 from set 3, circled in red, which is missing.%%
+second signature reveals secrets 1, 7 and 2. Dotted arrows lead from each of these down to the third row, where
+the same secrets are highlighted more faintly, as already known. There, a circle marks the ones a forger's
+message needs: secret 1 from set 1 and secret 3 from set 2, which the forger has, and secret 4 from set 3,
+circled in red, which is missing.%%
 
 With the real sizes, a message picks a known secret from any one set with a chance of 2 in 65,536. The
 forger needs that to happen 16 times over, so they can expect to try about 2<sup>240</sup> messages.
