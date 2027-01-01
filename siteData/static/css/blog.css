@@ -133,6 +133,23 @@ h3
     color: #673a7b;
 }
 
+/* tables written in Markdown; older posts' HTML tables have a border attribute, and keep their look */
+.body table:not([border])
+{
+    border-collapse: collapse;
+    margin: 1.2em 0;
+}
+.body table:not([border]) th, .body table:not([border]) td
+{
+    border: 1px solid #c9bfd6;
+    padding: 0.3em 0.7em;
+    text-align: left;
+}
+.body table:not([border]) th
+{
+    background: #f4f1f8;
+}
+
 .postList
 {
     padding-left: 30px;

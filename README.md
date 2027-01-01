@@ -54,6 +54,8 @@ title is the one shown on the site, with characters a directory name can't hold 
   load the site's CSS, so in the feed a note is a block quote instead, starting "Side note: Title"
   in bold.
 
+  A table is written with `|` between the cells, and a line such as `|---|---|` under its headings.
+
   A footnote, such as for a source, is a reference `[^name]` in the text, and a paragraph starting
   `[^name]:` at the end of the file, with any further lines indented by four spaces. The page
   numbers the footnotes and links them both ways. Put references only after the `<!-- more -->`

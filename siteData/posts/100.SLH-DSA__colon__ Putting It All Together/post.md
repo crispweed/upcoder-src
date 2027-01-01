@@ -2,8 +2,8 @@ This post builds on four others in [a series](/series/4/hash-based-signatures/) 
 through and try to understand the mechanisms behind SLH-DSA, a standard for digital signatures whose
 security rests entirely on hash functions.
 
-We now have all the parts. This time we'll put them together, and end up with signatures of under 8 KB, from a key
-that nobody has to keep count for.
+We now have all the main parts. This time we'll put them together, and then look at how the same parts can be
+put together in different ways.
 
 <!-- more -->
 
@@ -21,8 +21,9 @@ into a *tree of trees*, where one-time keys in each sub-tree sign the roots of t
 gives us as many keys as we like, without having to build them all. But to be sure that no one-time key ever
 signed two different messages, we needed 32 layers, and signatures of 77 KB.
 
-In the last post we saw FORS, a *few-time* key that can sign more than once. But each signature wears it down, so it
-only lasts for a limited number of them.
+In [the last post](/26/surviving-key-reuse-with-a-forest-of-secrets/) we saw FORS, a *few-time* key that can
+sign more than once. Its signatures are much smaller, but each one wears the key down, so it only lasts for a
+limited number of them.
 
 Each of these solves the other's problem.
 
@@ -35,7 +36,7 @@ Part of the digest still chooses the path, but now it only takes 63 bits. So two
 arrive at the same key.
 
 It won't happen often. By the same birthday problem we met in the second post, a repeat only becomes likely
-after about 3.6 billion signatures. But a standard has to work for busy servers as well as for the rest of
+after about 3.6 billion signatures. But we'd like a key that works for busy servers as well as for the rest of
 us. SLH-DSA allows a key to sign up to 2<sup>64</sup> messages, and by then each of our bottom keys would
 have been used twice, on average.
 
@@ -54,69 +55,104 @@ key, and the one-time key above it always signs the same thing.
 Now *every* one-time key in the structure signs just one thing, forever, however many messages we sign. The only
 keys that ever sign two different things are the FORS keys, and those are built to take it.
 
-# SLH-DSA
+# What we get
 
-And that's SLH-DSA. More exactly, with these numbers it's a setting called SLH-DSA-SHAKE-128s. Other settings
-have different numbers of layers and sets, but they all work the same way.
-
-Its FORS keys are smaller than the one in the last post, with 14 sets of 4,096 secrets, since each one only
-has to survive a few signatures.
-
-There's one more saving in this setting. The posts so far have used hashes of 32 bytes, and here they are 16
-bytes. That makes everything in the signature half the size, and halves the number of digits
-that each one-time key has to sign, too.
-
+Let's use the FORS key from the last post, just as it was, and the same 32-byte hashes as before.[^digest]
 A signature then has:
 
-- the FORS signature: 14 secrets, each with a path of 12 hashes, for 2,912 bytes;
-- seven layers, each with a one-time signature and an authentication path, at 704 bytes a layer, for 4,928 bytes;
-- 16 bytes for the random value that is hashed with the message.
+- the FORS signature, at 8,736 bytes, including the random value that is hashed with the message;
+- seven layers, each with a one-time signature and an authentication path, at 2,432 bytes a layer.
 
-That's **7,856 bytes**, about a tenth of what we had with the tree of trees alone.
+That comes to 25,760 bytes, or about **26 KB**. It's a third of what we had with the tree of trees alone.
 
-As in the last post, the random value stops a forger from choosing which secrets we reveal. Here it also stops
-them from steering lots of messages to the same FORS key, to wear it down on purpose.
+And the key no longer wears out in practice. The FORS key on its own was in trouble after 10,000 signatures. Here,
+the signatures are spread over so many FORS keys that after 2<sup>64</sup> of them, a forger would still have
+to try about 2<sup>215</sup> messages.[^wear] So nobody has to keep count.
 
-The public key is just 32 bytes: 16 for the root, and 16 for a *public seed*, a random value that is mixed into
-the hashes.
+The random value has an extra job now. In the last post it stopped a forger from choosing which secrets
+we reveal. Here it also stops them from steering lots of messages to the same FORS key, to wear it down on purpose.
 
-!!! note "Are 16-byte hashes enough?"
-    Reversing a 16-byte hash takes about 2<sup>128</sup> tries, which is far out of reach.
+This is how SLH-DSA works. The standard adds some refinements, but these are its main parts, and this is how they fit together.
 
-    In the first post, we saw that a quantum computer could in theory search in the square root of that, so
-    2<sup>64</sup> steps. But those steps have to be done one after another, and splitting the search between
-    many quantum computers helps very little. NIST rates this setting as about as hard to break as AES-128.
+# Turning the dials
 
-    Finding two inputs with the *same* 16-byte hash is easier, at about 2<sup>64</sup> tries, and in the second
-    post, that was enough for a forgery. SLH-DSA closes this off, by mixing the public seed and the position in
-    the structure into every hash. Finding just any two inputs that match is then no use. A forger has to
-    match one particular hash, in one particular place.
+I chose the numbers above to keep things simple, and they aren't the only ones that work.
 
-# What it costs
+Take the number of layers. The path needs 63 bits, and we split them into 7 layers of 9 bits. We could have 21
+layers of 3 bits instead, with just 8 keys in each sub-tree. There are just as many keys at the bottom, but now:
 
-SLH-DSA still wears down with use. But after the full 2<sup>64</sup> signatures, a forger would still have to
-try more than 2<sup>128</sup> messages.[^wear] Nobody has to keep count.
+- **Signatures are bigger.** Each layer adds a one-time signature, so 21 layers bring us to about 56 KB.
+- **Signing the layers is much faster.** For each signature we build 21 sub-trees of 8 keys, so 168 one-time keys, where
+  before it was 7 sub-trees of 512, so 3,584.
 
-What we pay is size and time. A signature is 7,856 bytes, where Ed25519 needs 64. And signing builds seven
-sub-trees and a FORS key, which is about two million hashes. On one core of an ordinary desktop computer that takes about
-half a second, though checking a signature takes less than a millisecond.
+The FORS key has dials of its own. Bigger sets of secrets make it last longer, but it takes more work to
+build. More sets also make it last longer, but each one adds to the signature.
 
-For a web server, that's a lot. For signing something like a blog post, it hardly matters.
+And then there's the length of the hashes. Nearly everything in a signature is a hash, or a secret of the same
+length, so shorter hashes make everything smaller. They also leave a forger with less work to do.
+
+SLH-DSA doesn't leave us to choose all of these for ourselves. It gives a fixed list, with three
+lengths of hash, and a *small* and a *fast* version for each:[^slh-dsa]
+
+| Name | Hashes | Layers | Keys in each sub-tree | FORS sets | Signature |
+|---|---|---|---|---|---|
+| 128s | 16 bytes | 7 | 512 | 14 of 4,096 | 7,856 bytes |
+| 128f | 16 bytes | 22 | 8 | 33 of 64 | 17,088 bytes |
+| 192s | 24 bytes | 7 | 512 | 17 of 16,384 | 16,224 bytes |
+| 192f | 24 bytes | 22 | 8 | 33 of 256 | 35,664 bytes |
+| 256s | 32 bytes | 8 | 256 | 22 of 16,384 | 29,792 bytes |
+| 256f | 32 bytes | 17 | 16 | 35 of 512 | 49,856 bytes |
+
+The number in the name is the length of the hashes in bits, and the letter is for small or fast. Each of these
+comes in two versions, one for each of two families of hash function, SHA-2 and SHAKE. So that's twelve settings in
+all, with names like SLH-DSA-SHA2-128s.
+
+# Rearranging the parts
+
+We can also put the parts together differently, if we know something about how the key will be used.
+
+**If the key won't sign very often,** it doesn't need so many FORS keys at the bottom, and a shallower structure will do.
+NIST has drafted some extra settings for SLH-DSA along these lines, for keys that sign up to 2<sup>24</sup> messages, or about 17
+million.[^limited] They go all the way down to one layer, so the tree of trees becomes a single tree, with FORS keys
+below it. The smallest signatures are then 3,856 bytes, about half the size of the smallest in the table.
+
+**If the signer can keep count,** we don't need FORS. The signer uses each key in the bottom layer once, in order,
+to sign a message directly. Nothing gets reused, so we can have a tree of trees with just a few layers, and much
+smaller signatures. But then we're back to keeping state, with the risks we saw in
+[the second post](/24/merkle-trees-one-key-for-many-signatures/). The two standard schemes that work like
+this, XMSS and LMS, both have versions with a tree of trees.[^stateful]
+
+So these are all built from the same few parts: one-time keys, Merkle trees, trees of trees, and, where a key might
+get used more than once, a forest of secrets.
 
 # Next
 
-That completes the mechanism, from Lamport's pairs of secrets up to a standard that anyone can use today.[^slh-dsa]
+That takes us from Lamport's pairs of secrets up to a standard that anyone can use today.
 
-For the details of how each part works,
+There's more to look at. For example, the smallest signatures in the table depend on 16-byte hashes, half the
+length of the ones we've been using. Is that really enough? And with all these settings, which one should you
+choose? I'll come back to these in future posts.
+(To catch them when they come out, you could follow my [RSS Feed](/feed).)
+
+In the meantime, if you'd like to see the details of one setting,
 [SLH-DSA: signatures from nothing but a hash function](https://blog.1k0.in/posts/5/slh_dsa) goes through
-the whole scheme, with interactive examples.
+the whole of SLH-DSA-SHA2-128s, with interactive examples.
 
-In the next post, I'll set out the signature scheme I've settled on, and the reasons for choosing it.
-(To catch it when it comes out, you could follow my [RSS Feed](/feed).)
+[^digest]: There's one change. We need 63 bits of digest to choose the path, and 256 for the FORS key, so 319 bits
+    altogether. That's more than SHA-256 gives us, so the digest has to come from a hash function with a longer
+    output, such as SHA-512.
 
 [^wear]: This comes from a simple calculation of how often each FORS key is likely to have been used, and the chance that a
-    new message picks only secrets that are already known. It isn't the standard's own security proof.
+    new message picks only secrets that are already known. It isn't a security proof, and it counts tries on
+    ordinary computers, not quantum ones.
 
 [^slh-dsa]: NIST FIPS 205,
     [Stateless Hash-Based Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf)
-    (2024).
+    (2024). The settings are in Table 2.
+
+[^limited]: NIST SP 800-230,
+    [Additional SLH-DSA Parameter Sets for Limited Signature Use Cases](https://csrc.nist.gov/pubs/sp/800/230/ipd)
+    (initial public draft, 2026).
+
+[^stateful]: These are called XMSS<sup>MT</sup>, in [RFC 8391](https://www.rfc-editor.org/rfc/rfc8391), and HSS, in
+    [RFC 8554](https://www.rfc-editor.org/rfc/rfc8554).

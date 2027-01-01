@@ -90,7 +90,7 @@ def MarkupBody(text, url_prefix='', styled=True):
     own pages, for use outside the site. Without styled, the HTML is for showing without the site's
     style sheet, as feed readers do."""
     # Admonitions are boxed notes set apart from the main text, such as a note on a series.
-    extensions = ['admonition', 'codehilite', 'fenced_code', 'footnotes', 'toc']
+    extensions = ['admonition', 'codehilite', 'fenced_code', 'footnotes', 'tables', 'toc']
     if not styled:
         extensions.append(_NotesAsQuotesExtension())
     if url_prefix:
